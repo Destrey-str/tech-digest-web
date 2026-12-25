@@ -14,7 +14,7 @@ https://<你的用户名>.github.io/<仓库名>/
 
 | 路径 | 说明 |
 | --- | --- |
-| `AGENTS.md` | 给 Codex / Cursor / Claude Code 的仓库说明：筛选规则、一句话更新指令与工作流 |
+| `AGENTS.md` | 给 Codex / Cursor / Claude Code 的仓库说明：筛选规则、「更新」一句话指令与工作流 |
 | `src/` | 前端源码（Vite + React + Tailwind）。页面数据全部来自 `src/data/digest.json` |
 | `src/data/digest.json` | 当前最新一期数据（迁移时的版本） |
 | `public/404.html` | GitHub Pages 回退页，把旧的路径式详情链接转到哈希路由 |
@@ -98,7 +98,7 @@ LLM_API_KEY=你的Key node scripts/update-weekly-brief.mjs
 
 - **Cursor**：把 `MEMORY.md` 的内容放进项目规则（`.cursor/rules`）或在对话中引用 `@MEMORY.md`，更新时引用 `@migration/routine-weekday-prompt.md` 或 `@migration/routine-weekly-brief-prompt.md`。
 - **Claude Code**：在仓库根目录的 `CLAUDE.md` 中写明“更新热榜前先阅读 MEMORY.md 与 migration/ 下对应的提示词”，然后让它按提示词更新 `src/data/digest.json` 并运行 `bun run build`。
-- **Codex CLI**：打开仓库后会读取根目录 `AGENTS.md`；其中已引用 `MEMORY.md` 与 `migration/` 下的提示词，并写明「更新热榜」「更新每周必知」等一句话指令。
+- **Codex CLI**：打开仓库后会读取根目录 `AGENTS.md`。对它说「更新」或「更新热榜」即可：先更新日常热榜与 GitHub 周榜 / 月榜，再按 `weeklyBrief.weekOf` 判断是否需要一并刷新「每周必知」；若要强制同时刷新周报，说「全部更新」「全量更新」或「强制更新每周必知」。
 - **OpenClaw 等支持定时任务的平台**：按 `CRON_TZ=Asia/Shanghai 0 9 * * 1-5` 和 `CRON_TZ=Asia/Shanghai 17 9 * * 1` 建立两个定时任务，任务内容使用两份提示词全文。
 - 也可以用 cron 直接定时运行 `node scripts/update-digest.mjs`，再提交并推送。
 

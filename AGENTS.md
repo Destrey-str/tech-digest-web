@@ -27,30 +27,30 @@ bun run build      # 先 tsc -b，再 vite build；无 bun 时用 npm run build
 | --- | --- |
 | `MEMORY.md` | 内容筛选偏好与规则 |
 | `migration/DIGEST_SCHEMA.md` | `src/data/digest.json` 的精确数据结构 |
-| `migration/routine-weekday-prompt.md` | 工作日热榜更新提示词 |
-| `migration/routine-weekly-brief-prompt.md` | 周一「每周必知」更新提示词 |
+| `migration/routine-weekday-prompt.md` | 日常热榜与 GitHub 周榜 / 月榜更新提示词 |
+| `migration/routine-weekly-brief-prompt.md` | 「每周必知」更新提示词 |
 
 数据结构以 `migration/DIGEST_SCHEMA.md` 与 `src/types.ts` 为准。缺少必需字段会导致页面异常或 `bun run build` 失败。
 
 ## 3. 一句话更新指令
 
-用户说出下列短句时，按对应流程执行，不要改走其他更新范围。
+用户只需说 **「更新」** 或 **「更新热榜」**。下列旧说法按同一流程执行：「更新今天的热榜」「工作日更新」。
 
-### 「更新今天的热榜」/「更新热榜」/「工作日更新」
+### 「更新」/「更新热榜」
 
 1. 先执行 `git pull --rebase`。
 2. 阅读 `MEMORY.md`、`migration/DIGEST_SCHEMA.md`、`migration/routine-weekday-prompt.md`。
-3. 抓取实时真实数据，更新 `src/data/digest.json`。范围包括周榜、月榜、四个资讯分区、信息差、AI 速览。**必须原样保留现有 `weeklyBrief` 字段，不得改写。**
-4. 运行 `bun run build`（无 bun 时用 `npm run build`），确认 TypeScript / 构建零错误。
-5. 只提交 `src/data/digest.json`（例如 `chore(digest): update YYYY-MM-DD`），并推送到 `main`。
+3. 抓取实时真实数据，更新 `src/data/digest.json` 中的日常内容：GitHub 周榜 / 月榜、四个资讯分区、信息差、AI 速览。
+4. 自动检查 `weeklyBrief.weekOf`（时间以 `Asia/Shanghai` 为准）：
+   - 「最近一个已结束的自然周」= 当前日期所在周的上一周。`weekOf` 惯例写该周周一至周五，格式 `YYYY-MM-DD ~ YYYY-MM-DD`。
+   - 若 `weeklyBrief` 缺失，或 `weekOf` 尚未覆盖该已结束周（例如周一第一次更新，或新的一周已经开始但周报还没刷新），则在同一次运行中按 `migration/routine-weekly-brief-prompt.md` 更新 `weeklyBrief`：5–7 条，每条含「发生了什么 / 为什么重要 / 跟你有什么关系」，另附 1–2 条「本周值得深入」。
+   - 若 `weekOf` 已覆盖该已结束周，保持现有 `weeklyBrief` 不变，以节省时间。
+5. 运行 `bun run build`（无 bun 时用 `npm run build`），确认 TypeScript / 构建零错误。
+6. 只提交 `src/data/digest.json`（例如 `chore(digest): update YYYY-MM-DD`），然后执行 `git push origin main`。
 
-### 「更新每周必知」/「更新周报」
+### 「全部更新」/「全量更新」/「强制更新每周必知」
 
-1. 先执行 `git pull --rebase`。
-2. 阅读 `MEMORY.md`、`migration/DIGEST_SCHEMA.md`、`migration/routine-weekly-brief-prompt.md`。
-3. 只更新 `src/data/digest.json` 中的 `weeklyBrief`：5–7 条，每条含「发生了什么 / 为什么重要 / 跟你有什么关系」，另附 1–2 条「本周值得深入」。其他日常分区保持不变。
-4. 运行 `bun run build`（无 bun 时用 `npm run build`）确认构建通过。
-5. 提交 `src/data/digest.json` 并推送到 `main`。
+无论 `weeklyBrief.weekOf` 是否已覆盖最近一个已结束周，都同时刷新日常热榜和 `weeklyBrief`。其余步骤与「更新」相同：先 `git pull --rebase`，阅读对应规则与两份提示词，构建校验后提交 `src/data/digest.json` 并 `git push origin main`。
 
 仓库里也有自动脚本 `scripts/update-digest.mjs` 与 `scripts/update-weekly-brief.mjs`，以及对应的 GitHub Actions。脚本覆盖面较窄。用户用上面的短句要求更新时，按本节的 Agent 流程执行，以保持多平台精选质量。
 
