@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="UTF-8" />
+    <title>热榜速览</title>
+    <script>
+      // GitHub Pages 对不存在的路径返回本页。把旧的路径式链接
+      // （如 /tech-digest-web/repo/owner/name）转换成哈希路由（#/repo/owner/name）。
+      (function () {
+        var path = window.location.pathname;
+        var idx = path.indexOf('/repo/');
+        var base, hash;
+        if (idx >= 0) {
+          base = path.slice(0, idx + 1);
+          hash = '#' + path.slice(idx);
+        } else {
+          base = path.replace(/[^/]*$/, '');
+          hash = '#/';
+        }
+        window.location.replace(window.location.origin + base + hash + window.location.search);
+      })();
+    </script>
+  </head>
+  <body>
+    <p>正在跳转到 <a href="./">热榜速览</a> …</p>
+  </body>
+</html>

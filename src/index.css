@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Noto Sans SC", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-ink: #e8edf5;
+  --color-ink-muted: #9aa8bc;
+  --color-ink-faint: #6b7a90;
+  --color-canvas: #0b0f16;
+  --color-panel: #121826;
+  --color-panel-hover: #171f30;
+  --color-line: rgba(148, 163, 184, 0.14);
+  --color-accent: #7dd3fc;
+  --color-accent-soft: rgba(125, 211, 252, 0.12);
+  --color-ember: #fbbf24;
+  --color-rose: #fb7185;
+  --color-mint: #34d399;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(56, 189, 248, 0.12), transparent 55%),
+    radial-gradient(900px 500px at 90% 0%, rgba(167, 139, 250, 0.10), transparent 50%),
+    radial-gradient(700px 400px at 50% 100%, rgba(52, 211, 153, 0.06), transparent 45%),
+    var(--color-canvas);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(125, 211, 252, 0.28);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.card-glow {
+  box-shadow:
+    0 0 0 1px var(--color-line),
+    0 10px 30px rgba(0, 0, 0, 0.28);
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.card-glow:hover {
+  transform: translateY(-2px);
+  background: var(--color-panel-hover);
+  box-shadow:
+    0 0 0 1px rgba(125, 211, 252, 0.22),
+    0 16px 40px rgba(0, 0, 0, 0.38);
+}
+
+.pill-active {
+  background: linear-gradient(135deg, rgba(125, 211, 252, 0.22), rgba(167, 139, 250, 0.18));
+  color: #f8fbff;
+  box-shadow: inset 0 0 0 1px rgba(125, 211, 252, 0.35);
+}
+
+.lang-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.fade-in {
+  animation: fadeUp 320ms ease both;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 999px;
+}
+
+
+.doc-h2 {
+  margin-bottom: 1rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #f8fbff;
+}
+
+@media (min-width: 640px) {
+  .doc-h2 {
+    font-size: 1.25rem;
+  }
+}
