@@ -1,0 +1,13 @@
+node_modules
+dist
+.DS_Store
+*.local
+.vite
+.env
+.env.*
+!.env.example
+.tunnel-url
+*.bak-*
+*.tsbuildinfo
+DEPLOY.txt
+screenshots
