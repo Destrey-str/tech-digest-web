@@ -117,10 +117,10 @@ function logoUrl(slug: string): string | null {
 /* Chart geometry (mirrors Trendkiln's aa-chart-svg: 960×380)         */
 /* ------------------------------------------------------------------ */
 
-// Widened canvas (1280×560) with horizontal labels directly under each bar,
+// Widened canvas (1280×500) with horizontal labels directly under each bar,
 // so every score/icon/name maps to exactly one column. Height = 280 × score/max.
 const CHART_W = 1280
-const CHART_H = 560
+const CHART_H = 500
 const BASELINE_Y = 360
 const BAR_MAX_H = 280
 const CHART_COUNT = 24
@@ -413,8 +413,6 @@ function AaBarChart({
             const color = orgColor(e.orgSlug)
             const isHovered = tip?.entry === e
             const url = logoUrl(e.orgSlug)
-            // Alternate rows so long names never collide.
-            const rowOffset = i % 2 === 0 ? 0 : 44
             return (
               <g key={`${e.rank}-${e.name}`}>
                 <a
@@ -483,31 +481,26 @@ function AaBarChart({
                     </g>
                   )}
 
-                  {/* Horizontal name under the icon, alternating rows */}
+                  {/* Name + mode on one line, directly under the icon */}
                   <text
                     x={centerX}
-                    y={BASELINE_Y + 64 + rowOffset}
+                    y={BASELINE_Y + 62}
                     textAnchor="middle"
                     fill="#e4e4e7"
                     fontSize={15}
                     fontWeight={600}
                   >
                     {e.name}
+                    {e.detail && (
+                      <tspan fill="#a1a1aa" fontSize={13} fontWeight={500}>
+                        {' '}
+                        {e.detail}
+                      </tspan>
+                    )}
                   </text>
-                  {e.detail && (
-                    <text
-                      x={centerX}
-                      y={BASELINE_Y + 86 + rowOffset}
-                      textAnchor="middle"
-                      fill="#a1a1aa"
-                      fontSize={13}
-                    >
-                      {e.detail}
-                    </text>
-                  )}
                   <text
                     x={centerX}
-                    y={BASELINE_Y + 108 + rowOffset}
+                    y={BASELINE_Y + 86}
                     textAnchor="middle"
                     fill="#71717a"
                     fontSize={12}
