@@ -164,6 +164,11 @@ export default function Models() {
           {board && <BenchmarkTable board={board} filter={filter} />}
         </section>
 
+        {/* Open-source dedicated leaderboard */}
+        {(data as any).openLeaderboard && (
+          <OpenLeaderboardSection board={(data as any).openLeaderboard} />
+        )}
+
         {/* Full ranking table */}
         <section>
           <div className="mb-4 flex flex-wrap items-center gap-3">
@@ -385,5 +390,118 @@ function BenchmarkTable({
         <p className="p-4 text-center text-ink-faint">该榜单暂无此类型模型</p>
       )}
     </div>
+  )
+}
+
+interface OpenModel {
+  rank: number
+  name: string
+  provider: string
+  blIndex: number
+  priceM: number
+  speed: number | null
+}
+
+function OpenLeaderboardSection({ board }: { board: any }) {
+  if (!board) return null
+  const models: OpenModel[] = board.models || []
+  const maxIdx = Math.max(...models.map((m) => m.blIndex))
+
+  return (
+    <section className="mb-10 rounded-xl border border-mint/20 bg-panel/50 p-5">
+      <div className="mb-1 flex items-center gap-2">
+        <h2 className="text-xl font-bold text-mint">🔓 开源模型专榜</h2>
+        <span className="rounded-full bg-mint/15 px-2 py-0.5 text-xs text-mint">
+          {board.totalTracked}+ 模型追踪
+        </span>
+      </div>
+      <p className="mb-4 text-sm text-ink-muted">{board.subtitle}</p>
+
+      {/* Highlights */}
+      <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+        {board.highlights && (
+          <>
+            <div className="rounded-lg bg-mint/10 p-3 text-xs">
+              <span className="font-semibold text-mint">🏆 综合最强</span>
+              <p className="mt-1 text-ink-muted">{board.highlights.topPick}</p>
+            </div>
+            <div className="rounded-lg bg-ember/10 p-3 text-xs">
+              <span className="font-semibold text-ember">💰 最低价格</span>
+              <p className="mt-1 text-ink-muted">{board.highlights.bestValue}</p>
+            </div>
+            <div className="rounded-lg bg-accent/10 p-3 text-xs">
+              <span className="font-semibold text-accent">⚡ 最快推理</span>
+              <p className="mt-1 text-ink-muted">{board.highlights.fastest}</p>
+            </div>
+          </>
+        )}
+      </div>
+
+      {/* Table */}
+      <div className="overflow-x-auto rounded-lg border border-line">
+        <table className="w-full text-sm">
+          <thead>
+            <tr className="border-b border-line bg-panel text-left text-ink-muted">
+              <th className="px-3 py-2">#</th>
+              <th className="px-3 py-2">模型</th>
+              <th className="px-3 py-2">厂商</th>
+              <th className="px-3 py-2 text-right">Index</th>
+              <th className="px-3 py-2 text-right">$/M</th>
+              <th className="hidden px-3 py-2 text-right sm:table-cell">tok/s</th>
+              <th className="hidden w-1/4 px-3 py-2 sm:table-cell"></th>
+            </tr>
+          </thead>
+          <tbody>
+            {models.map((m) => {
+              const pct = maxIdx > 0 ? (m.blIndex / maxIdx) * 100 : 0
+              return (
+                <tr
+                  key={m.name}
+                  className="border-b border-line/50 hover:bg-panel-hover"
+                >
+                  <td className="px-3 py-2 font-mono text-ink-faint">{m.rank}</td>
+                  <td className="px-3 py-2 font-medium">{m.name}</td>
+                  <td className="px-3 py-2 text-ink-muted">{m.provider}</td>
+                  <td className="px-3 py-2 text-right font-mono font-semibold text-mint">
+                    {m.blIndex.toFixed(1)}
+                  </td>
+                  <td className="px-3 py-2 text-right font-mono text-ink-muted">
+                    ${m.priceM.toFixed(3)}
+                  </td>
+                  <td className="hidden px-3 py-2 text-right font-mono text-ink-muted sm:table-cell">
+                    {m.speed ?? '—'}
+                  </td>
+                  <td className="hidden px-3 py-2 sm:table-cell">
+                    <div className="h-2 rounded-full bg-line">
+                      <div
+                        className="h-2 rounded-full bg-mint"
+                        style={{ width: `${pct}%` }}
+                      />
+                    </div>
+                  </td>
+                </tr>
+              )
+            })}
+          </tbody>
+        </table>
+      </div>
+
+      <div className="mt-3 flex items-center justify-between text-xs text-ink-faint">
+        <span>数据截至 {board.dataAsOf} · 来源：{board.source?.name}</span>
+        {board.highlights?.note && (
+          <span className="italic">{board.highlights.note}</span>
+        )}
+      </div>
+      {board.source && (
+        <a
+          href={board.source.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-2 inline-block text-xs text-accent underline hover:text-ink"
+        >
+          查看完整榜单 →
+        </a>
+      )}
+    </section>
   )
 }

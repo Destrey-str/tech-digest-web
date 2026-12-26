@@ -1303,5 +1303,143 @@
         }
       ]
     }
-  ]
+  ],
+  "openLeaderboard": {
+    "title": "开源模型专榜",
+    "subtitle": "BenchLeader 独立评分（每小时更新）· 仅收录可下载权重的模型",
+    "dataAsOf": "2026-12-26",
+    "source": {
+      "name": "BenchLeader",
+      "url": "https://www.benchleader.com/best/open-weights-llm"
+    },
+    "totalTracked": 210,
+    "highlights": {
+      "topPick": "Kimi K3.1 Pro max — 综合最强",
+      "bestValue": "DeepSeek V4 Flash max — $0.175/M tokens 最低价格",
+      "fastest": "Ergo 1.0 — 330 tok/s 最快推理速度",
+      "note": "中国厂商垄断开源前五中的三席"
+    },
+    "models": [
+      {
+        "rank": 1,
+        "name": "Kimi K3.1 Pro max",
+        "provider": "Moonshot AI",
+        "blIndex": 66.6,
+        "priceM": 4.0,
+        "speed": 33
+      },
+      {
+        "rank": 2,
+        "name": "DeepSeek V4.1 Flash 1214 max",
+        "provider": "DeepSeek",
+        "blIndex": 64.6,
+        "priceM": 0.525,
+        "speed": 213
+      },
+      {
+        "rank": 3,
+        "name": "Kimi K3 max",
+        "provider": "Moonshot AI",
+        "blIndex": 64.6,
+        "priceM": 6.0,
+        "speed": 51
+      },
+      {
+        "rank": 4,
+        "name": "GLM 5.3 Flash",
+        "provider": "Zhipu AI",
+        "blIndex": 64.3,
+        "priceM": 0.238,
+        "speed": 112
+      },
+      {
+        "rank": 5,
+        "name": "Muse Spark Open xhigh",
+        "provider": "Meta",
+        "blIndex": 64.1,
+        "priceM": 2.0,
+        "speed": 193
+      },
+      {
+        "rank": 6,
+        "name": "DeepSeek V4.1 Flash 1017 max",
+        "provider": "DeepSeek",
+        "blIndex": 63.2,
+        "priceM": 0.525,
+        "speed": 252
+      },
+      {
+        "rank": 7,
+        "name": "Mistral 5 Flash max",
+        "provider": "Mistral AI",
+        "blIndex": 62.8,
+        "priceM": 0.308,
+        "speed": 154
+      },
+      {
+        "rank": 8,
+        "name": "Hy4 high",
+        "provider": "Tencent",
+        "blIndex": 62.6,
+        "priceM": 1.25,
+        "speed": 95
+      },
+      {
+        "rank": 9,
+        "name": "Hy4 Preview",
+        "provider": "Tencent",
+        "blIndex": 62.1,
+        "priceM": 1.25,
+        "speed": null
+      },
+      {
+        "rank": 10,
+        "name": "Inkling 2 Small xhigh",
+        "provider": "Thinking Machines",
+        "blIndex": 62.1,
+        "priceM": 0.475,
+        "speed": 130
+      },
+      {
+        "rank": 11,
+        "name": "GLM 5.3 max",
+        "provider": "Zhipu AI",
+        "blIndex": 61.7,
+        "priceM": 2.15,
+        "speed": 94
+      },
+      {
+        "rank": 12,
+        "name": "Ergo 1.0",
+        "provider": "Amazon",
+        "blIndex": 61.2,
+        "priceM": 1.5,
+        "speed": 330
+      },
+      {
+        "rank": 13,
+        "name": "MiMo-V2.6-Pro",
+        "provider": "Xiaomi",
+        "blIndex": 61.2,
+        "priceM": 0.544,
+        "speed": 60
+      },
+      {
+        "rank": 14,
+        "name": "GLM 5.2 max",
+        "provider": "Zhipu AI",
+        "blIndex": 61.0,
+        "priceM": 2.15,
+        "speed": 97
+      },
+      {
+        "rank": 15,
+        "name": "DeepSeek V4 Flash max",
+        "provider": "DeepSeek",
+        "blIndex": 60.8,
+        "priceM": 0.175,
+        "speed": 160
+      }
+    ]
+  }
 }
