@@ -117,7 +117,6 @@ interface ModelsProps {
 
 export default function Models({ embedded = false }: ModelsProps) {
   const [activeKey, setActiveKey] = useState(data.boards[0]?.key ?? 'intelligence')
-  const [orgFilter, setOrgFilter] = useState<string | null>(null)
   const [search, setSearch] = useState('')
 
   const board = useMemo(
@@ -127,7 +126,6 @@ export default function Models({ embedded = false }: ModelsProps) {
 
   const filtered = useMemo(() => {
     let list = board?.entries ?? []
-    if (orgFilter) list = list.filter((e) => e.orgSlug === orgFilter)
     if (search.trim()) {
       const q = search.trim().toLowerCase()
       list = list.filter(
@@ -135,14 +133,9 @@ export default function Models({ embedded = false }: ModelsProps) {
       )
     }
     return list
-  }, [board, orgFilter, search])
+  }, [board, search])
 
   const chartEntries = filtered.slice(0, 25)
-  const orgs = useMemo(() => {
-    const map = new Map<string, string>()
-    ;(board?.entries ?? []).forEach((e) => map.set(e.orgSlug, e.org))
-    return [...map.entries()].sort((a, b) => a[1].localeCompare(b[1]))
-  }, [board])
 
   const higher = board?.higherIsBetter ?? true
 
@@ -192,7 +185,6 @@ export default function Models({ embedded = false }: ModelsProps) {
               aria-selected={b.key === activeKey}
               onClick={() => {
                 setActiveKey(b.key)
-                setOrgFilter(null)
                 setSearch('')
               }}
               className={`rounded-xl px-3 py-1.5 text-sm transition-colors sm:px-4 ${
@@ -212,37 +204,6 @@ export default function Models({ embedded = false }: ModelsProps) {
         <section className="mt-3">
           <AaBarChart board={board} entries={chartEntries} higherIsBetter={higher} />
         </section>
-
-        {/* Org filter chips */}
-        <div className="mt-5 flex flex-wrap gap-2">
-          <button
-            onClick={() => setOrgFilter(null)}
-            className={`rounded-full px-3 py-1 text-xs ring-1 transition-colors ${
-              orgFilter === null
-                ? 'bg-violet-500/25 text-violet-100 ring-violet-400/50'
-                : 'bg-panel text-ink-muted ring-line hover:text-ink'
-            }`}
-          >
-            全部厂商
-          </button>
-          {orgs.map(([slug, label]) => (
-            <button
-              key={slug}
-              onClick={() => setOrgFilter(orgFilter === slug ? null : slug)}
-              className={`rounded-full px-3 py-1 text-xs ring-1 transition-colors ${
-                orgFilter === slug
-                  ? 'bg-violet-500/25 text-violet-100 ring-violet-400/50'
-                  : 'bg-panel text-ink-muted ring-line hover:text-ink'
-              }`}
-            >
-              <span
-                className="mr-1.5 inline-block h-2 w-2 rounded-sm align-middle"
-                style={{ background: orgColor(slug) }}
-              />
-              {label}
-            </button>
-          ))}
-        </div>
 
         {/* Search */}
         <div className="mt-4 flex items-center gap-3">
