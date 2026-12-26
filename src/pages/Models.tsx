@@ -117,12 +117,12 @@ function logoUrl(slug: string): string | null {
 /* Chart geometry (mirrors Trendkiln's aa-chart-svg: 960×380)         */
 /* ------------------------------------------------------------------ */
 
-// Trendkiln draws a FIXED 24 bars on a 960-wide canvas (step 35.33),
-// baseline y=232, bar height = 196 × score/max — no min-height, no inversion.
-const CHART_W = 960
-const CHART_H = 380
-const BASELINE_Y = 232
-const BAR_MAX_H = 196
+// Widened canvas (1280×560) with horizontal labels directly under each bar,
+// so every score/icon/name maps to exactly one column. Height = 280 × score/max.
+const CHART_W = 1280
+const CHART_H = 560
+const BASELINE_Y = 360
+const BAR_MAX_H = 280
 const CHART_COUNT = 24
 
 function formatScore(score: number, unit: string): string {
@@ -385,50 +385,18 @@ function AaBarChart({
     )
   }
 
-  // Fixed geometry, exactly like Trendkiln: step = 848/24, bar 23.83 wide,
-  // height = 196 × score/max (direct proportion — no normalization, no inversion).
+  // Direct proportion: height = 280 × score/max.
   const maxScore = Math.max(...entries.map((e) => e.score))
-  const step = (CHART_W - 112) / CHART_COUNT
-  const barW = 23.8333
-  const logoSize = 22
-
-  const renderBadge = (e: BoardEntry, centerX: number) => {
-    const url = logoUrl(e.orgSlug)
-    if (url) {
-      return (
-        <image
-          href={url}
-          x={centerX - logoSize / 2}
-          y={238}
-          width={logoSize}
-          height={logoSize}
-          preserveAspectRatio="xMidYMid meet"
-          style={{ pointerEvents: 'none' }}
-        />
-      )
-    }
-    return (
-      <g transform={`translate(${centerX}, 249)`}>
-        <circle r={11} fill={orgColor(e.orgSlug)} opacity={0.9} />
-        <text
-          textAnchor="middle"
-          dominantBaseline="central"
-          fill="#fafafa"
-          fontSize={9}
-          fontWeight={700}
-          pointerEvents="none"
-        >
-          {orgInitials(e.org)}
-        </text>
-      </g>
-    )
-  }
+  const step = (CHART_W - 96) / CHART_COUNT
+  const barW = 30
+  const logoSize = 24
+  const dimmed = tip !== null
 
   return (
     <div className="aa-chart-wrap relative rounded-xl border border-line bg-[#0a0a0b] p-2 sm:p-4">
       <div className="overflow-x-auto">
         <svg
-          className="block h-auto w-full"
+          className="block h-auto w-full min-w-[860px]"
           viewBox={`0 0 ${CHART_W} ${CHART_H}`}
           width="100%"
           height={CHART_H}
@@ -436,13 +404,17 @@ function AaBarChart({
           role="img"
           aria-label={`${board.nameCN} 柱状图`}
         >
-          <line x1={56} x2={904} y1={BASELINE_Y} y2={BASELINE_Y} stroke="#3f3f46e6" strokeWidth={1} />
+          <line x1={48} x2={CHART_W - 48} y1={BASELINE_Y} y2={BASELINE_Y} stroke="#3f3f46e6" strokeWidth={1} />
 
           {entries.map((e, i) => {
-            const centerX = 56 + step * (i + 0.5)
+            const centerX = 48 + step * (i + 0.5)
             const h = maxScore > 0 ? (e.score / maxScore) * BAR_MAX_H : 0
             const barY = BASELINE_Y - h
             const color = orgColor(e.orgSlug)
+            const isHovered = tip?.entry === e
+            const url = logoUrl(e.orgSlug)
+            // Alternate rows so long names never collide.
+            const rowOffset = i % 2 === 0 ? 0 : 44
             return (
               <g key={`${e.rank}-${e.name}`}>
                 <a
@@ -461,39 +433,87 @@ function AaBarChart({
                   }}
                   onMouseLeave={() => setTip(null)}
                 >
-                  <rect x={centerX - step / 2} y={28} width={step} height={230} fill="transparent" />
+                  <rect x={centerX - step / 2} y={28} width={step} height={BASELINE_Y - 28} fill="transparent" />
                   <rect
                     x={centerX - barW / 2}
                     y={barY}
                     width={barW}
                     height={h}
-                    rx={4}
+                    rx={5}
                     fill={color}
-                    opacity={0.92}
+                    opacity={isHovered ? 1 : dimmed ? 0.35 : 0.92}
                     style={{ transition: 'opacity .15s ease, filter .15s ease' }}
                   />
                   <text
                     x={centerX}
-                    y={barY - 8}
+                    y={barY - 10}
                     textAnchor="middle"
                     fill="#f4f4f5"
-                    fontSize={13}
-                    fontWeight={600}
+                    fontSize={16}
+                    fontWeight={700}
                     style={{ fontVariantNumeric: 'tabular-nums' }}
                   >
                     {formatScore(e.score, board.unit)}
                   </text>
-                  {renderBadge(e, centerX)}
-                  <g transform={`translate(${centerX}, 270) rotate(-38)`}>
-                    <text x={0} y={0} textAnchor="end" fill="#e4e4e7" fontSize={11} fontWeight={500}>
-                      {e.name}
-                    </text>
-                    {e.detail && (
-                      <text x={0} y={14} textAnchor="end" fill="#a1a1aa" fontSize={10}>
-                        {e.detail}
+
+                  {/* Icon directly under the bar — clearly lit on dark background */}
+                  {url ? (
+                    <image
+                      href={url}
+                      x={centerX - logoSize / 2}
+                      y={BASELINE_Y + 12}
+                      width={logoSize}
+                      height={logoSize}
+                      preserveAspectRatio="xMidYMid meet"
+                      style={{ pointerEvents: 'none' }}
+                    />
+                  ) : (
+                    <g transform={`translate(${centerX}, ${BASELINE_Y + 24})`}>
+                      <circle r={12} fill={color} opacity={0.9} />
+                      <text
+                        textAnchor="middle"
+                        dominantBaseline="central"
+                        fill="#fafafa"
+                        fontSize={10}
+                        fontWeight={700}
+                        pointerEvents="none"
+                      >
+                        {orgInitials(e.org)}
                       </text>
-                    )}
-                  </g>
+                    </g>
+                  )}
+
+                  {/* Horizontal name under the icon, alternating rows */}
+                  <text
+                    x={centerX}
+                    y={BASELINE_Y + 64 + rowOffset}
+                    textAnchor="middle"
+                    fill="#e4e4e7"
+                    fontSize={15}
+                    fontWeight={600}
+                  >
+                    {e.name}
+                  </text>
+                  {e.detail && (
+                    <text
+                      x={centerX}
+                      y={BASELINE_Y + 86 + rowOffset}
+                      textAnchor="middle"
+                      fill="#a1a1aa"
+                      fontSize={13}
+                    >
+                      {e.detail}
+                    </text>
+                  )}
+                  <text
+                    x={centerX}
+                    y={BASELINE_Y + 108 + rowOffset}
+                    textAnchor="middle"
+                    fill="#71717a"
+                    fontSize={12}
+                  >
+                    #{e.rank} · {e.org}
+                  </text>
                 </a>
               </g>
             )
