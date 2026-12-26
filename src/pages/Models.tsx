@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import modelsData from '../data/models.json'
 
@@ -75,7 +75,7 @@ const ORG_COLORS: Record<string, string> = {
   'thinking machines': '#D4D4D8',
 }
 
-/** Two-letter monogram for the org badge (no external logo assets needed). */
+/** Two-letter monogram for the fallback badge when no logo asset exists. */
 function orgInitials(org: string): string {
   const words = org.replace(/[^a-zA-Z ]/g, ' ').trim().split(/\s+/).filter(Boolean)
   if (words.length >= 2) return (words[0][0] + words[1][0]).toUpperCase()
@@ -87,13 +87,43 @@ function orgColor(slug: string): string {
   return ORG_COLORS[slug.toLowerCase()] ?? '#71717A'
 }
 
+/** Map org slug → logo file under public/logos (Simple Icons, CC0). */
+const LOGO_FILES: Record<string, string> = {
+  anthropic: 'anthropic.svg',
+  openai: 'openai.svg',
+  google: 'google.svg',
+  meta: 'meta.svg',
+  deepseek: 'deepseek.svg',
+  alibaba: 'alibaba.svg',
+  'alibaba-ath': 'alibaba.svg',
+  mistral: 'mistralai.svg',
+  xai: 'xai.svg',
+  amazon: 'amazon.svg',
+  nvidia: 'nvidia.svg',
+  github: 'github.svg',
+  microsoft: 'microsoft.svg',
+  bytedance: 'bytedance.svg',
+  tencent: 'tencentqq.svg',
+}
+
+function logoUrl(slug: string): string | null {
+  const file = LOGO_FILES[slug.toLowerCase()]
+  if (!file) return null
+  const base = import.meta.env.BASE_URL || './'
+  return `${base}logos/${file}`
+}
+
 /* ------------------------------------------------------------------ */
 /* Chart geometry (mirrors Trendkiln's aa-chart-svg: 960×380)         */
 /* ------------------------------------------------------------------ */
 
+// Trendkiln draws a FIXED 24 bars on a 960-wide canvas (step 35.33),
+// baseline y=232, bar height = 196 × score/max — no min-height, no inversion.
 const CHART_W = 960
+const CHART_H = 380
 const BASELINE_Y = 232
-const BAR_MAX_H = 196 // top bar height in Trendkiln (y=36 → 232)
+const BAR_MAX_H = 196
+const CHART_COUNT = 24
 
 function formatScore(score: number, unit: string): string {
   if (unit === 'usd') return `$${score.toFixed(2)}`
@@ -135,7 +165,7 @@ export default function Models({ embedded = false }: ModelsProps) {
     return list
   }, [board, search])
 
-  const chartEntries = filtered.slice(0, 25)
+  const chartEntries = filtered.slice(0, CHART_COUNT)
 
   const higher = board?.higherIsBetter ?? true
 
@@ -202,7 +232,7 @@ export default function Models({ embedded = false }: ModelsProps) {
         <p className="mt-3 text-xs text-ink-faint">点击柱或标签打开 Artificial Analysis 来源页</p>
 
         <section className="mt-3">
-          <AaBarChart board={board} entries={chartEntries} higherIsBetter={higher} />
+          <AaBarChart board={board} entries={chartEntries} />
         </section>
 
         {/* Search */}
@@ -245,10 +275,7 @@ export default function Models({ embedded = false }: ModelsProps) {
                       {e.detail && <span className="text-ink-faint">{e.detail}</span>}
                     </td>
                     <td className="px-3 py-2">
-                      <span
-                        className="mr-1.5 inline-block h-2.5 w-2.5 rounded-sm align-middle"
-                        style={{ background: orgColor(e.orgSlug) }}
-                      />
+                      <OrgBadge slug={e.orgSlug} org={e.org} size={16} className="mr-1.5 align-middle" />
                       {e.org}
                     </td>
                     <td className="px-3 py-2 text-right font-mono font-semibold">
@@ -301,16 +328,53 @@ export default function Models({ embedded = false }: ModelsProps) {
 /* SVG bar chart — geometry mirrors Trendkiln's aa-chart-svg          */
 /* ------------------------------------------------------------------ */
 
+/** Small org badge for HTML contexts (table / legend): real logo or monogram fallback. */
+function OrgBadge({
+  slug,
+  org,
+  size = 16,
+  className = '',
+}: {
+  slug: string
+  org: string
+  size?: number
+  className?: string
+}) {
+  const url = logoUrl(slug)
+  if (url) {
+    return (
+      <img
+        src={url}
+        alt=""
+        width={size}
+        height={size}
+        className={className}
+        style={{ objectFit: 'contain' }}
+      />
+    )
+  }
+  return (
+    <span
+      className={`inline-flex items-center justify-center rounded-full font-bold text-white ${className}`}
+      style={{
+        width: size,
+        height: size,
+        background: orgColor(slug),
+        fontSize: Math.max(8, size * 0.5),
+      }}
+    >
+      {orgInitials(org)}
+    </span>
+  )
+}
+
 function AaBarChart({
   board,
   entries,
-  higherIsBetter,
 }: {
   board: Board | undefined
   entries: BoardEntry[]
-  higherIsBetter: boolean
 }) {
-  const tooltipRef = useRef<HTMLDivElement>(null)
   const [tip, setTip] = useState<{ entry: BoardEntry; left: number; top: number } | null>(null)
 
   if (!board || entries.length === 0) {
@@ -321,32 +385,53 @@ function AaBarChart({
     )
   }
 
-  // For "lower is better" (cost), invert so the cheapest still stands tallest.
-  const maxVal = Math.max(...entries.map((e) => e.score))
-  const minVal = Math.min(...entries.map((e) => e.score))
-  const range = maxVal - minVal
+  // Fixed geometry, exactly like Trendkiln: step = 848/24, bar 23.83 wide,
+  // height = 196 × score/max (direct proportion — no normalization, no inversion).
+  const maxScore = Math.max(...entries.map((e) => e.score))
+  const step = (CHART_W - 112) / CHART_COUNT
+  const barW = 23.8333
+  const logoSize = 22
 
-  const plotW = CHART_W - 112 // 56 margins each side, as in Trendkiln
-  const step = plotW / entries.length
-  const barW = Math.min(23.8333, step * 0.86)
-  const hitW = step
-
-  const heightFor = (score: number) => {
-    if (range <= 0) return BAR_MAX_H
-    const norm = higherIsBetter
-      ? (score - minVal) / range
-      : (maxVal - score) / range
-    return 24 + norm * (BAR_MAX_H - 24)
+  const renderBadge = (e: BoardEntry, centerX: number) => {
+    const url = logoUrl(e.orgSlug)
+    if (url) {
+      return (
+        <image
+          href={url}
+          x={centerX - logoSize / 2}
+          y={238}
+          width={logoSize}
+          height={logoSize}
+          preserveAspectRatio="xMidYMid meet"
+          style={{ pointerEvents: 'none' }}
+        />
+      )
+    }
+    return (
+      <g transform={`translate(${centerX}, 249)`}>
+        <circle r={11} fill={orgColor(e.orgSlug)} opacity={0.9} />
+        <text
+          textAnchor="middle"
+          dominantBaseline="central"
+          fill="#fafafa"
+          fontSize={9}
+          fontWeight={700}
+          pointerEvents="none"
+        >
+          {orgInitials(e.org)}
+        </text>
+      </g>
+    )
   }
 
   return (
     <div className="aa-chart-wrap relative rounded-xl border border-line bg-[#0a0a0b] p-2 sm:p-4">
       <div className="overflow-x-auto">
         <svg
-          className="block h-auto w-full min-w-[560px]"
-          viewBox={`0 0 ${CHART_W} 380`}
+          className="block h-auto w-full"
+          viewBox={`0 0 ${CHART_W} ${CHART_H}`}
           width="100%"
-          height={380}
+          height={CHART_H}
           preserveAspectRatio="xMidYMid meet"
           role="img"
           aria-label={`${board.nameCN} 柱状图`}
@@ -355,8 +440,7 @@ function AaBarChart({
 
           {entries.map((e, i) => {
             const centerX = 56 + step * (i + 0.5)
-            const barX = centerX - barW / 2
-            const h = heightFor(e.score)
+            const h = maxScore > 0 ? (e.score / maxScore) * BAR_MAX_H : 0
             const barY = BASELINE_Y - h
             const color = orgColor(e.orgSlug)
             return (
@@ -371,15 +455,15 @@ function AaBarChart({
                     const rect = wrap?.getBoundingClientRect()
                     setTip({
                       entry: e,
-                      left: Math.min(Math.max(ev.clientX - (rect?.left ?? 0) - 130, 8), 600),
+                      left: Math.min(Math.max(ev.clientX - (rect?.left ?? 0) - 130, 8), 620),
                       top: 8,
                     })
                   }}
                   onMouseLeave={() => setTip(null)}
                 >
-                  <rect x={centerX - hitW / 2} y={28} width={hitW} height={230} fill="transparent" />
+                  <rect x={centerX - step / 2} y={28} width={step} height={230} fill="transparent" />
                   <rect
-                    x={barX}
+                    x={centerX - barW / 2}
                     y={barY}
                     width={barW}
                     height={h}
@@ -393,32 +477,19 @@ function AaBarChart({
                     y={barY - 8}
                     textAnchor="middle"
                     fill="#f4f4f5"
-                    fontSize={11}
+                    fontSize={13}
                     fontWeight={600}
                     style={{ fontVariantNumeric: 'tabular-nums' }}
                   >
                     {formatScore(e.score, board.unit)}
                   </text>
-                  {/* Org badge: monogram circle under the baseline */}
-                  <g transform={`translate(${centerX}, 248)`}>
-                    <circle r={10} fill={color} opacity={0.9} />
-                    <text
-                      textAnchor="middle"
-                      dominantBaseline="central"
-                      fill="#fafafa"
-                      fontSize={8}
-                      fontWeight={700}
-                      pointerEvents="none"
-                    >
-                      {orgInitials(e.org)}
-                    </text>
-                  </g>
-                  <g transform={`translate(${centerX}, 268) rotate(-38)`}>
-                    <text x={0} y={0} textAnchor="end" fill="#e4e4e7" fontSize={9} fontWeight={500}>
+                  {renderBadge(e, centerX)}
+                  <g transform={`translate(${centerX}, 270) rotate(-38)`}>
+                    <text x={0} y={0} textAnchor="end" fill="#e4e4e7" fontSize={11} fontWeight={500}>
                       {e.name}
                     </text>
                     {e.detail && (
-                      <text x={0} y={12} textAnchor="end" fill="#a1a1aa" fontSize={8}>
+                      <text x={0} y={14} textAnchor="end" fill="#a1a1aa" fontSize={10}>
                         {e.detail}
                       </text>
                     )}
@@ -430,11 +501,12 @@ function AaBarChart({
         </svg>
       </div>
 
-      {/* Legend */}
+      {/* Legend: swatch + real logo + name */}
       <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-1.5 text-[11px] text-zinc-400" aria-label="厂商图例">
         {Array.from(new Map(entries.map((e) => [e.orgSlug, e.org])).entries()).map(([slug, label]) => (
           <li key={slug} className="inline-flex items-center gap-1.5">
             <span className="inline-block h-2.5 w-2.5 rounded-sm" style={{ background: orgColor(slug) }} />
+            <OrgBadge slug={slug} org={label} size={12} />
             <span>{label}</span>
           </li>
         ))}
@@ -443,15 +515,19 @@ function AaBarChart({
       {/* Hover tooltip */}
       {tip && (
         <div
-          ref={tooltipRef}
           className="pointer-events-none absolute z-30 max-w-[260px] rounded-xl border border-zinc-700 bg-zinc-900/95 p-3 shadow-xl backdrop-blur-md"
           style={{ left: tip.left, top: tip.top }}
           role="tooltip"
         >
-          <div className="text-[13px] font-semibold leading-snug text-zinc-100">
-            {displayName(tip.entry)}
+          <div className="flex items-start gap-2">
+            <OrgBadge slug={tip.entry.orgSlug} org={tip.entry.org} size={20} className="mt-0.5 shrink-0" />
+            <div className="min-w-0">
+              <div className="text-[13px] font-semibold leading-snug text-zinc-100">
+                {displayName(tip.entry)}
+              </div>
+              <div className="mt-0.5 text-[11px] text-zinc-400">{tip.entry.org}</div>
+            </div>
           </div>
-          <div className="mt-0.5 text-[11px] text-zinc-400">{tip.entry.org}</div>
           <div className="mt-2 flex items-center justify-between border-t border-zinc-700/80 pt-2">
             <span className="text-[11px] font-medium text-zinc-500">#{tip.entry.rank}</span>
             <span className="text-sm font-semibold text-violet-300">
