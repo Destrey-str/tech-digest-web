@@ -6,6 +6,7 @@ import { Section } from '../components/Section'
 import { RepoCard } from '../components/RepoCard'
 import { NewsCard } from '../components/NewsCard'
 import { ColumnStudio } from '../components/ColumnStudio'
+import ModelsContent from './Models'
 import { WeeklyBrief } from '../components/WeeklyBrief'
 
 const data = digest as DigestData
@@ -116,8 +117,11 @@ export default function Home() {
         onTabChange={setTab}
       />
 
-      <main className="mx-auto max-w-6xl space-y-12 px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
-        {tab === 'all' && !query.trim() && data.weeklyBrief?.items.length ? (
+      {tab === 'models' ? (
+        <ModelsContent />
+      ) : (
+        <main className="mx-auto max-w-6xl space-y-12 px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+          {tab === 'all' && !query.trim() && data.weeklyBrief?.items.length ? (
           <WeeklyBrief brief={data.weeklyBrief} />
         ) : null}
         {!isStudioTab ? (
@@ -236,6 +240,7 @@ export default function Home() {
       <footer className="border-t border-[var(--color-line)] py-8 text-center text-xs text-[var(--color-ink-faint)]">
         热榜速览 · 数据来自 <code className="font-mono text-[var(--color-ink-muted)]">src/data/digest.json</code>
       </footer>
+      )}
     </div>
   )
 }

@@ -50,7 +50,12 @@ const data = modelsData as ModelsData
 
 type FilterMode = 'all' | 'closed' | 'open'
 
-export default function Models() {
+interface ModelsProps {
+  /** Embedded mode hides the standalone header/nav when rendered inside Home tab */
+  embedded?: boolean
+}
+
+export default function Models({ embedded = false }: ModelsProps) {
   const [filter, setFilter] = useState<FilterMode>('all')
   const [activeBoard, setActiveBoard] = useState(0)
   const [searchQuery, setSearchQuery] = useState('')
@@ -74,34 +79,36 @@ export default function Models() {
 
   return (
     <div className="min-h-screen bg-canvas text-ink">
-      {/* Nav bar */}
-      <header className="sticky top-0 z-40 border-b border-line bg-[rgba(11,15,22,0.78)] backdrop-blur-xl">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3">
-            <Link
-              to="/"
-              className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent-soft text-base"
-            >
-              🔥
-            </Link>
-            <Link to="/" className="text-lg font-semibold text-white hover:text-accent">
-              热榜速览
-            </Link>
+      {/* Nav bar — hidden when embedded as a tab in Home */}
+      {!embedded && (
+        <header className="sticky top-0 z-40 border-b border-line bg-[rgba(11,15,22,0.78)] backdrop-blur-xl">
+          <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+            <div className="flex items-center gap-3">
+              <Link
+                to="/"
+                className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent-soft text-base"
+              >
+                🔥
+              </Link>
+              <Link to="/" className="text-lg font-semibold text-white hover:text-accent">
+                热榜速览
+              </Link>
+            </div>
+            <nav className="flex items-center gap-2">
+              <Link
+                to="/"
+                className="rounded-full px-3 py-1.5 text-sm text-ink-muted hover:bg-panel hover:text-ink"
+              >
+                首页
+              </Link>
+              <span className="rounded-full bg-accent/20 px-3 py-1.5 text-sm text-accent ring-1 ring-accent/40">
+                模型排行榜
+              </span>
+            </nav>
           </div>
-          <nav className="flex items-center gap-2">
-            <Link
-              to="/"
-              className="rounded-full px-3 py-1.5 text-sm text-ink-muted hover:bg-panel hover:text-ink"
-            >
-              首页
-            </Link>
-            <span className="rounded-full bg-accent/20 px-3 py-1.5 text-sm text-accent ring-1 ring-accent/40">
-              模型排行榜
-            </span>
-          </nav>
-        </div>
-      </header>
-      <main className="mx-auto max-w-6xl px-4 pb-20 pt-6">
+        </header>
+      )}
+      <main className={`mx-auto max-w-6xl ${embedded ? '' : 'pb-20 pt-6'} px-4 sm:px-6 lg:px-8`}>
         {/* Hero */}
         <section className="mb-8">
           <h1 className="text-3xl font-bold tracking-tight">

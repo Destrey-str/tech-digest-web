@@ -103,6 +103,7 @@ export type TabKey =
   | 'news-iot'
   | 'info-gap'
   | 'ai-weekly'
+  | 'models'
 
 export interface WeeklyBriefItem {
   id: string

@@ -11,6 +11,7 @@ const TABS: { key: TabKey; label: string }[] = [
   { key: 'news-iot', label: '物联网' },
   { key: 'info-gap', label: '信息差' },
   { key: 'ai-weekly', label: 'AI 速览' },
+  { key: 'models', label: '模型排行' },
 ]
 
 interface HeaderProps {
@@ -54,9 +55,16 @@ export function Header({
             </div>
           </div>
 
-          {!compact ? (
-            <label className="relative block w-full sm:max-w-xs">
-              <span className="sr-only">搜索</span>
+          <div className="flex items-center gap-3">
+            <Link
+              to="/models"
+              className="hidden whitespace-nowrap rounded-full border border-[var(--color-line)] px-4 py-2 text-sm font-medium text-[var(--color-mint,#34d399)] transition hover:bg-[rgba(52,211,153,0.1)] hover:border-[rgba(52,211,153,0.4)] sm:inline-block"
+            >
+              🧠 模型排行榜
+            </Link>
+            {!compact ? (
+              <label className="relative block w-full sm:max-w-xs">
+                <span className="sr-only">搜索</span>
               <svg
                 className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--color-ink-faint)]"
                 viewBox="0 0 24 24"
@@ -74,7 +82,8 @@ export function Header({
                 className="w-full rounded-2xl border border-[var(--color-line)] bg-[var(--color-panel)] py-2.5 pl-10 pr-3 text-sm text-[var(--color-ink)] outline-none transition placeholder:text-[var(--color-ink-faint)] focus:border-[rgba(125,211,252,0.45)] focus:shadow-[0_0_0_3px_rgba(125,211,252,0.12)]"
               />
             </label>
-          ) : null}
+            ) : null}
+          </div>
         </div>
 
         {!compact ? (
