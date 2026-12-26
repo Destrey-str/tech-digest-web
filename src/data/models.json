@@ -1,0 +1,1307 @@
+{
+  "updatedAt": "2026-12-26 10:00 Asia/Shanghai",
+  "dataAsOf": "2026-12-22",
+  "totalModels": 49,
+  "totalScores": 656,
+  "sources": [
+    {
+      "name": "Velofy Benchmarks",
+      "url": "https://velofy.co/benchmarks/"
+    },
+    {
+      "name": "Artificial Analysis",
+      "url": "https://artificialanalysis.ai/leaderboards/models"
+    },
+    {
+      "name": "BenchLeader",
+      "url": "https://www.benchleader.com/best/open-weights-llm"
+    }
+  ],
+  "highlights": {
+    "bestClosed": {
+      "name": "Claude Opus 5.6",
+      "provider": "Anthropic",
+      "score": 64.8
+    },
+    "bestOpen": {
+      "name": "Kimi K3.1 Pro",
+      "provider": "Moonshot AI",
+      "score": 43.1
+    },
+    "bestValue": {
+      "name": "DeepSeek V4.1 Flash",
+      "provider": "DeepSeek",
+      "score": 37.7,
+      "note": "$0.525/M tokens"
+    },
+    "gapNote": "闭源领先开源 21.7 分（AA 综合指数）"
+  },
+  "allModels": [
+    {
+      "rank": 1,
+      "id": "claude-opus-5-6",
+      "name": "Claude Opus 5.6",
+      "provider": "Anthropic",
+      "openWeights": false,
+      "aaScore": 64.8,
+      "releaseDate": "2026-12-21",
+      "priceIn": 4,
+      "priceOut": 20,
+      "context": 1000000
+    },
+    {
+      "rank": 2,
+      "id": "claude-fable-5-2",
+      "name": "Claude Fable 5.2",
+      "provider": "Anthropic",
+      "openWeights": false,
+      "aaScore": 61.6,
+      "releaseDate": "2026-11-09",
+      "priceIn": 8,
+      "priceOut": 40,
+      "context": 1000000
+    },
+    {
+      "rank": 3,
+      "id": "gpt-6-3-astra",
+      "name": "GPT-6.3 Astra",
+      "provider": "OpenAI",
+      "openWeights": false,
+      "aaScore": 61.5,
+      "releaseDate": "2026-12-11",
+      "priceIn": 8,
+      "priceOut": 40,
+      "context": 1050000
+    },
+    {
+      "rank": 4,
+      "id": "claude-sonnet-5-6",
+      "name": "Claude Sonnet 5.6",
+      "provider": "Anthropic",
+      "openWeights": false,
+      "aaScore": 59.1,
+      "releaseDate": "2026-12-21",
+      "priceIn": 2,
+      "priceOut": 10,
+      "context": 1000000
+    },
+    {
+      "rank": 5,
+      "id": "gemini-4-neon",
+      "name": "Gemini 4 Neon",
+      "provider": "Google",
+      "openWeights": false,
+      "aaScore": 59.1,
+      "releaseDate": "2026-11-18",
+      "priceIn": 3,
+      "priceOut": 15,
+      "context": 1000000
+    },
+    {
+      "rank": 6,
+      "id": "gemini-4-carbon",
+      "name": "Gemini 4 Carbon",
+      "provider": "Google",
+      "openWeights": false,
+      "aaScore": 55.1,
+      "releaseDate": "2026-11-10",
+      "priceIn": 4,
+      "priceOut": 20,
+      "context": 1000000
+    },
+    {
+      "rank": 7,
+      "id": "gemini-helium",
+      "name": "Gemini Helium",
+      "provider": "Google",
+      "openWeights": false,
+      "aaScore": 54.8,
+      "releaseDate": "2026-12-18",
+      "priceIn": 1.5,
+      "priceOut": 7.5,
+      "context": 1000000
+    },
+    {
+      "rank": 8,
+      "id": "gpt-6-2-sol",
+      "name": "GPT-6.2 Sol",
+      "provider": "OpenAI",
+      "openWeights": false,
+      "aaScore": 53.8,
+      "releaseDate": "2026-11-17",
+      "priceIn": 2,
+      "priceOut": 10,
+      "context": 1000000
+    },
+    {
+      "rank": 9,
+      "id": "gemini-4-hydrogen",
+      "name": "Gemini 4 Hydrogen",
+      "provider": "Google",
+      "openWeights": false,
+      "aaScore": 49.9,
+      "releaseDate": "2026-11-12",
+      "priceIn": 1.5,
+      "priceOut": 7.5,
+      "context": 1000000
+    },
+    {
+      "rank": 10,
+      "id": "gpt-6-1-terra",
+      "name": "GPT-6.1 Terra",
+      "provider": "OpenAI",
+      "openWeights": false,
+      "aaScore": 47,
+      "releaseDate": "2026-10-26",
+      "priceIn": 1,
+      "priceOut": 5,
+      "context": 1000000
+    },
+    {
+      "rank": 11,
+      "id": "muse-wonder-full",
+      "name": "Muse Wonder Full",
+      "provider": "Meta",
+      "openWeights": false,
+      "aaScore": 46.5,
+      "releaseDate": "2026-10-12",
+      "priceIn": null,
+      "priceOut": null,
+      "context": 1000000
+    },
+    {
+      "rank": 12,
+      "id": "kimi-k3-1-pro",
+      "name": "Kimi K3.1 Pro",
+      "provider": "Moonshot AI",
+      "openWeights": true,
+      "aaScore": 43.1,
+      "releaseDate": "2026-10-23",
+      "priceIn": 2,
+      "priceOut": 10,
+      "context": 1000000
+    },
+    {
+      "rank": 13,
+      "id": "kimi-k3-2-flash",
+      "name": "Kimi K3.2 Flash",
+      "provider": "Moonshot AI",
+      "openWeights": false,
+      "aaScore": 42.9,
+      "releaseDate": "2026-12-21",
+      "priceIn": null,
+      "priceOut": null,
+      "context": 1048576
+    },
+    {
+      "rank": 14,
+      "id": "minimax-m4",
+      "name": "MiniMax-M4",
+      "provider": "MiniMax",
+      "openWeights": false,
+      "aaScore": 42.7,
+      "releaseDate": "2026-12-03",
+      "priceIn": 0.8,
+      "priceOut": 3.1,
+      "context": 1000000
+    },
+    {
+      "rank": 15,
+      "id": "muse-wonder",
+      "name": "Muse Wonder",
+      "provider": "Meta",
+      "openWeights": false,
+      "aaScore": 39.9,
+      "releaseDate": "2026-10-12",
+      "priceIn": 4,
+      "priceOut": 20,
+      "context": 1048576
+    },
+    {
+      "rank": 16,
+      "id": "qwen4-max",
+      "name": "Qwen4-Max",
+      "provider": "Alibaba (Qwen)",
+      "openWeights": false,
+      "aaScore": 39.2,
+      "releaseDate": "2026-11-16",
+      "priceIn": 1.5,
+      "priceOut": 4.5,
+      "context": 1000000
+    },
+    {
+      "rank": 17,
+      "id": "deepseek-v4-1-flash-1214",
+      "name": "DeepSeek V4.1 Flash (1214)",
+      "provider": "DeepSeek",
+      "openWeights": true,
+      "aaScore": 37.7,
+      "releaseDate": "2026-12-14",
+      "priceIn": 0.3,
+      "priceOut": 1.2,
+      "context": 1000000
+    },
+    {
+      "rank": 18,
+      "id": "subq-savant-1-5",
+      "name": "SubQ Savant 1.5",
+      "provider": "Subquadratic",
+      "openWeights": false,
+      "aaScore": 37.4,
+      "releaseDate": "2026-12-21",
+      "priceIn": 0.1,
+      "priceOut": 0.5,
+      "context": 4194304
+    },
+    {
+      "rank": 19,
+      "id": "glm-5-4",
+      "name": "GLM-5.4",
+      "provider": "Z.ai",
+      "openWeights": false,
+      "aaScore": 37.2,
+      "releaseDate": "2026-12-02",
+      "priceIn": 1.4,
+      "priceOut": 4.4,
+      "context": 1000000
+    },
+    {
+      "rank": 20,
+      "id": "muse-ember-1-1",
+      "name": "Muse Ember 1.1",
+      "provider": "Meta",
+      "openWeights": false,
+      "aaScore": 37.1,
+      "releaseDate": "2026-12-08",
+      "priceIn": 0.07,
+      "priceOut": 0.35,
+      "context": 1048576
+    },
+    {
+      "rank": 21,
+      "id": "mistral-5-flash",
+      "name": "Mistral 5 Flash",
+      "provider": "Mistral AI",
+      "openWeights": true,
+      "aaScore": 36.7,
+      "releaseDate": "2026-12-17",
+      "priceIn": 0.21,
+      "priceOut": 0.6,
+      "context": 1000000
+    },
+    {
+      "rank": 22,
+      "id": "step-5",
+      "name": "Step 5",
+      "provider": "StepFun",
+      "openWeights": false,
+      "aaScore": 36.5,
+      "releaseDate": "2026-11-30",
+      "priceIn": 1,
+      "priceOut": 2.7,
+      "context": 1000000
+    },
+    {
+      "rank": 23,
+      "id": "amazon-ergo",
+      "name": "Amazon Ergo",
+      "provider": "Amazon",
+      "openWeights": true,
+      "aaScore": 34.8,
+      "releaseDate": "2026-12-01",
+      "priceIn": 1,
+      "priceOut": 3,
+      "context": 1000000
+    },
+    {
+      "rank": 24,
+      "id": "claude-haiku-5-5",
+      "name": "Claude Haiku 5.5",
+      "provider": "Anthropic",
+      "openWeights": false,
+      "aaScore": 34.1,
+      "releaseDate": "2026-10-07",
+      "priceIn": 0.1,
+      "priceOut": 0.5,
+      "context": 1000000
+    },
+    {
+      "rank": 25,
+      "id": "grok-4-7",
+      "name": "Grok 4.7",
+      "provider": "xAI (SpaceXSI)",
+      "openWeights": false,
+      "aaScore": 34,
+      "releaseDate": "2026-09-21",
+      "priceIn": 2,
+      "priceOut": 6,
+      "context": 500000
+    },
+    {
+      "rank": 26,
+      "id": "mistral-5-nano",
+      "name": "Mistral 5 Nano",
+      "provider": "Mistral AI",
+      "openWeights": true,
+      "aaScore": 33.3,
+      "releaseDate": "2026-12-17",
+      "priceIn": 0.105,
+      "priceOut": 0.3,
+      "context": 1000000
+    },
+    {
+      "rank": 27,
+      "id": "tencent-hy4",
+      "name": "Tencent Hy4",
+      "provider": "Tencent",
+      "openWeights": true,
+      "aaScore": 32.2,
+      "releaseDate": "2026-11-04",
+      "priceIn": 0.834,
+      "priceOut": 2.501,
+      "context": 1048576
+    },
+    {
+      "rank": 28,
+      "id": "muse-glimmer-1-5",
+      "name": "Muse Glimmer 1.5",
+      "provider": "Meta",
+      "openWeights": true,
+      "aaScore": 31,
+      "releaseDate": "2026-12-18",
+      "priceIn": null,
+      "priceOut": null,
+      "context": 1048576
+    },
+    {
+      "rank": 29,
+      "id": "ling-3-2-flash",
+      "name": "Ling 3.2 Flash",
+      "provider": "InclusionAI",
+      "openWeights": true,
+      "aaScore": 29.5,
+      "releaseDate": "2026-12-05",
+      "priceIn": 0.3,
+      "priceOut": 0.9,
+      "context": 1048576
+    },
+    {
+      "rank": 30,
+      "id": "ernie-5-5-flash-preview",
+      "name": "ERNIE 5.5 Flash Preview",
+      "provider": "Baidu",
+      "openWeights": true,
+      "aaScore": 28.9,
+      "releaseDate": "2026-11-23",
+      "priceIn": 0.28,
+      "priceOut": 1.13,
+      "context": 1024000
+    },
+    {
+      "rank": 31,
+      "id": "inkling-2-small",
+      "name": "Inkling 2 Small",
+      "provider": "Thinking Machines",
+      "openWeights": true,
+      "aaScore": 27.8,
+      "releaseDate": "2026-11-05",
+      "priceIn": 0.3,
+      "priceOut": 1,
+      "context": 1024000
+    },
+    {
+      "rank": 32,
+      "id": "mimo-v2-6-pro",
+      "name": "MiMo-V2.6-Pro",
+      "provider": "Xiaomi",
+      "openWeights": true,
+      "aaScore": 27.4,
+      "releaseDate": "2026-09-22",
+      "priceIn": 0.435,
+      "priceOut": 0.87,
+      "context": 1000000
+    },
+    {
+      "rank": 33,
+      "id": "glm-5-3-flash",
+      "name": "GLM-5.3-Flash",
+      "provider": "Z.ai",
+      "openWeights": true,
+      "aaScore": 25.9,
+      "releaseDate": "2026-08-26",
+      "priceIn": 0.15,
+      "priceOut": 0.5,
+      "context": 1000000
+    },
+    {
+      "rank": 34,
+      "id": "gpt-6-luna",
+      "name": "GPT-6 Luna",
+      "provider": "OpenAI",
+      "openWeights": false,
+      "aaScore": 24.4,
+      "releaseDate": "2026-09-22",
+      "priceIn": 0.1,
+      "priceOut": 0.5,
+      "context": 1000000
+    },
+    {
+      "rank": 35,
+      "id": "mistral-large-4",
+      "name": "Mistral Large 4",
+      "provider": "Mistral AI",
+      "openWeights": true,
+      "aaScore": 24.4,
+      "releaseDate": "2026-10-06",
+      "priceIn": 0.7,
+      "priceOut": 2.1,
+      "context": 1000000
+    },
+    {
+      "rank": 36,
+      "id": "qwen4-35b-a3b",
+      "name": "Qwen4 35B A3B",
+      "provider": "Alibaba (Qwen)",
+      "openWeights": true,
+      "aaScore": 23.9,
+      "releaseDate": "2026-12-04",
+      "priceIn": 0.06,
+      "priceOut": 0.36,
+      "context": 983616
+    },
+    {
+      "rank": 37,
+      "id": "tencent-hy4-flash",
+      "name": "Tencent Hy4 Flash",
+      "provider": "Tencent",
+      "openWeights": true,
+      "aaScore": 22.3,
+      "releaseDate": "2026-11-16",
+      "priceIn": 0.07,
+      "priceOut": 0.281,
+      "context": 1048576
+    },
+    {
+      "rank": 38,
+      "id": "inkling-2-mini",
+      "name": "Inkling 2 Mini",
+      "provider": "Thinking Machines",
+      "openWeights": true,
+      "aaScore": 19,
+      "releaseDate": "2026-11-20",
+      "priceIn": 0.15,
+      "priceOut": 0.5,
+      "context": 1024000
+    },
+    {
+      "rank": 39,
+      "id": "beam-1-0",
+      "name": "Beam 1.0",
+      "provider": "Reflection",
+      "openWeights": true,
+      "aaScore": 15.4,
+      "releaseDate": "2026-10-16",
+      "priceIn": 0.35,
+      "priceOut": 1.1,
+      "context": 1048576
+    },
+    {
+      "rank": 40,
+      "id": "nemotron-3-5-super-vl",
+      "name": "Nemotron 3.5 Super VL",
+      "provider": "NVIDIA",
+      "openWeights": true,
+      "aaScore": 12.5,
+      "releaseDate": "2026-10-15",
+      "priceIn": 0.15,
+      "priceOut": 0.5,
+      "context": 1000000
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "FrontierCode 2.0 (AA run)",
+      "nameCN": "编码能力",
+      "modelCount": 48,
+      "models": [
+        {
+          "rank": 1,
+          "name": "Claude Opus 5.6",
+          "provider": "Anthropic",
+          "openWeights": false,
+          "score": 50.9
+        },
+        {
+          "rank": 2,
+          "name": "Claude Sonnet 5.6",
+          "provider": "Anthropic",
+          "openWeights": false,
+          "score": 48.9
+        },
+        {
+          "rank": 3,
+          "name": "Claude Fable 5.2",
+          "provider": "Anthropic",
+          "openWeights": false,
+          "score": 48.8
+        },
+        {
+          "rank": 4,
+          "name": "GPT-6.3 Astra",
+          "provider": "OpenAI",
+          "openWeights": false,
+          "score": 48.4
+        },
+        {
+          "rank": 5,
+          "name": "GPT-6.2 Sol",
+          "provider": "OpenAI",
+          "openWeights": false,
+          "score": 44.4
+        },
+        {
+          "rank": 6,
+          "name": "Gemini 4 Neon",
+          "provider": "Google",
+          "openWeights": false,
+          "score": 44.4
+        },
+        {
+          "rank": 7,
+          "name": "GPT-6.1 Terra",
+          "provider": "OpenAI",
+          "openWeights": false,
+          "score": 42.1
+        },
+        {
+          "rank": 8,
+          "name": "Gemini 4 Carbon",
+          "provider": "Google",
+          "openWeights": false,
+          "score": 40.6
+        },
+        {
+          "rank": 9,
+          "name": "Gemini Helium",
+          "provider": "Google",
+          "openWeights": false,
+          "score": 40.2
+        },
+        {
+          "rank": 10,
+          "name": "Gemini 4 Hydrogen",
+          "provider": "Google",
+          "openWeights": false,
+          "score": 39
+        },
+        {
+          "rank": 11,
+          "name": "Muse Wonder Full",
+          "provider": "Meta",
+          "openWeights": false,
+          "score": 37.8
+        },
+        {
+          "rank": 12,
+          "name": "Claude Haiku 5.5",
+          "provider": "Anthropic",
+          "openWeights": false,
+          "score": 34.9
+        },
+        {
+          "rank": 13,
+          "name": "MiniMax-M4",
+          "provider": "MiniMax",
+          "openWeights": false,
+          "score": 32.9
+        },
+        {
+          "rank": 14,
+          "name": "SubQ Savant 1.5",
+          "provider": "Subquadratic",
+          "openWeights": false,
+          "score": 31.9
+        },
+        {
+          "rank": 15,
+          "name": "Tencent Hy4",
+          "provider": "Tencent",
+          "openWeights": true,
+          "score": 31.2
+        }
+      ]
+    },
+    {
+      "name": "Terminal-Bench 4.1 (AA run)",
+      "nameCN": "终端操作",
+      "modelCount": 48,
+      "models": [
+        {
+          "rank": 1,
+          "name": "Claude Opus 5.6",
+          "provider": "Anthropic",
+          "openWeights": false,
+          "score": 73.2
+        },
+        {
+          "rank": 2,
+          "name": "Kimi K3.1 Pro",
+          "provider": "Moonshot AI",
+          "openWeights": true,
+          "score": 68.2
+        },
+        {
+          "rank": 3,
+          "name": "GPT-6.3 Astra",
+          "provider": "OpenAI",
+          "openWeights": false,
+          "score": 66.2
+        },
+        {
+          "rank": 4,
+          "name": "Gemini 4 Carbon",
+          "provider": "Google",
+          "openWeights": false,
+          "score": 66.2
+        },
+        {
+          "rank": 5,
+          "name": "Gemini 4 Neon",
+          "provider": "Google",
+          "openWeights": false,
+          "score": 65.2
+        },
+        {
+          "rank": 6,
+          "name": "Claude Sonnet 5.6",
+          "provider": "Anthropic",
+          "openWeights": false,
+          "score": 62.6
+        },
+        {
+          "rank": 7,
+          "name": "Claude Fable 5.2",
+          "provider": "Anthropic",
+          "openWeights": false,
+          "score": 61.6
+        },
+        {
+          "rank": 8,
+          "name": "Gemini Helium",
+          "provider": "Google",
+          "openWeights": false,
+          "score": 61.6
+        },
+        {
+          "rank": 9,
+          "name": "GPT-6.2 Sol",
+          "provider": "OpenAI",
+          "openWeights": false,
+          "score": 60.1
+        },
+        {
+          "rank": 10,
+          "name": "Kimi K3.2 Flash",
+          "provider": "Moonshot AI",
+          "openWeights": false,
+          "score": 57.1
+        },
+        {
+          "rank": 11,
+          "name": "GPT-6.1 Terra",
+          "provider": "OpenAI",
+          "openWeights": false,
+          "score": 56.6
+        },
+        {
+          "rank": 12,
+          "name": "MiniMax-M4",
+          "provider": "MiniMax",
+          "openWeights": false,
+          "score": 56.1
+        },
+        {
+          "rank": 13,
+          "name": "Muse Wonder Full",
+          "provider": "Meta",
+          "openWeights": false,
+          "score": 55.6
+        },
+        {
+          "rank": 14,
+          "name": "Gemini 4 Hydrogen",
+          "provider": "Google",
+          "openWeights": false,
+          "score": 55.1
+        },
+        {
+          "rank": 15,
+          "name": "Muse Ember 1.1",
+          "provider": "Meta",
+          "openWeights": false,
+          "score": 54
+        }
+      ]
+    },
+    {
+      "name": "ARC-AGI-2",
+      "nameCN": "推理挑战 (ARC-AGI)",
+      "modelCount": 22,
+      "models": [
+        {
+          "rank": 1,
+          "name": "GPT-6.3 Astra",
+          "provider": "OpenAI",
+          "openWeights": false,
+          "score": 95.8
+        },
+        {
+          "rank": 2,
+          "name": "Claude Opus 5.6",
+          "provider": "Anthropic",
+          "openWeights": false,
+          "score": 95.4
+        },
+        {
+          "rank": 3,
+          "name": "Gemini 4 Carbon",
+          "provider": "Google",
+          "openWeights": false,
+          "score": 94.2
+        },
+        {
+          "rank": 4,
+          "name": "Claude Fable 5.2",
+          "provider": "Anthropic",
+          "openWeights": false,
+          "score": 93.8
+        },
+        {
+          "rank": 5,
+          "name": "Gemini 4 Neon",
+          "provider": "Google",
+          "openWeights": false,
+          "score": 93.8
+        },
+        {
+          "rank": 6,
+          "name": "Gemini 4 Hydrogen",
+          "provider": "Google",
+          "openWeights": false,
+          "score": 92.5
+        },
+        {
+          "rank": 7,
+          "name": "Claude Sonnet 5.6",
+          "provider": "Anthropic",
+          "openWeights": false,
+          "score": 92.1
+        },
+        {
+          "rank": 8,
+          "name": "Gemini 3.8 Flash",
+          "provider": "Google",
+          "openWeights": false,
+          "score": 89.2
+        },
+        {
+          "rank": 9,
+          "name": "GPT-6.2 Sol",
+          "provider": "OpenAI",
+          "openWeights": false,
+          "score": 85.8
+        },
+        {
+          "rank": 10,
+          "name": "Inkling 2 Small",
+          "provider": "Thinking Machines",
+          "openWeights": true,
+          "score": 81.7
+        },
+        {
+          "rank": 11,
+          "name": "DeepSeek V4.1 Flash (1214)",
+          "provider": "DeepSeek",
+          "openWeights": true,
+          "score": 80.8
+        },
+        {
+          "rank": 12,
+          "name": "GLM-5.3-Flash",
+          "provider": "Z.ai",
+          "openWeights": true,
+          "score": 65.8
+        },
+        {
+          "rank": 13,
+          "name": "Grok 4.7",
+          "provider": "xAI (SpaceXSI)",
+          "openWeights": false,
+          "score": 61.4
+        },
+        {
+          "rank": 14,
+          "name": "Claude Haiku 5.5",
+          "provider": "Anthropic",
+          "openWeights": false,
+          "score": 61.3
+        },
+        {
+          "rank": 15,
+          "name": "DeepSeek V4 Pro (0813)",
+          "provider": "DeepSeek",
+          "openWeights": true,
+          "score": 61.3
+        }
+      ]
+    },
+    {
+      "name": "AutomationBench-AA v1.5",
+      "nameCN": "自动化任务",
+      "modelCount": 40,
+      "models": [
+        {
+          "rank": 1,
+          "name": "Claude Opus 5.6",
+          "provider": "Anthropic",
+          "openWeights": false,
+          "score": 91.8
+        },
+        {
+          "rank": 2,
+          "name": "Gemini 4 Neon",
+          "provider": "Google",
+          "openWeights": false,
+          "score": 89.3
+        },
+        {
+          "rank": 3,
+          "name": "Gemini 4 Hydrogen",
+          "provider": "Google",
+          "openWeights": false,
+          "score": 85.4
+        },
+        {
+          "rank": 4,
+          "name": "Gemini Helium",
+          "provider": "Google",
+          "openWeights": false,
+          "score": 85.2
+        },
+        {
+          "rank": 5,
+          "name": "Claude Sonnet 5.6",
+          "provider": "Anthropic",
+          "openWeights": false,
+          "score": 83.4
+        },
+        {
+          "rank": 6,
+          "name": "GPT-6.3 Astra",
+          "provider": "OpenAI",
+          "openWeights": false,
+          "score": 82.4
+        },
+        {
+          "rank": 7,
+          "name": "Claude Fable 5.2",
+          "provider": "Anthropic",
+          "openWeights": false,
+          "score": 81.3
+        },
+        {
+          "rank": 8,
+          "name": "Mistral 5 Flash",
+          "provider": "Mistral AI",
+          "openWeights": true,
+          "score": 79.3
+        },
+        {
+          "rank": 9,
+          "name": "Gemini 4 Carbon",
+          "provider": "Google",
+          "openWeights": false,
+          "score": 77.5
+        },
+        {
+          "rank": 10,
+          "name": "SubQ Savant 1.5",
+          "provider": "Subquadratic",
+          "openWeights": false,
+          "score": 76.1
+        },
+        {
+          "rank": 11,
+          "name": "DeepSeek V4.1 Flash (1214)",
+          "provider": "DeepSeek",
+          "openWeights": true,
+          "score": 75.8
+        },
+        {
+          "rank": 12,
+          "name": "Kimi K3.2 Flash",
+          "provider": "Moonshot AI",
+          "openWeights": false,
+          "score": 75.7
+        },
+        {
+          "rank": 13,
+          "name": "Mistral 5 Nano",
+          "provider": "Mistral AI",
+          "openWeights": true,
+          "score": 75.2
+        },
+        {
+          "rank": 14,
+          "name": "Qwen4-Max",
+          "provider": "Alibaba (Qwen)",
+          "openWeights": false,
+          "score": 73.6
+        },
+        {
+          "rank": 15,
+          "name": "Kimi K3.1 Pro",
+          "provider": "Moonshot AI",
+          "openWeights": true,
+          "score": 73.2
+        }
+      ]
+    },
+    {
+      "name": "HLE-Diamond",
+      "nameCN": " Humanity's Last Exam",
+      "modelCount": 51,
+      "models": [
+        {
+          "rank": 1,
+          "name": "Claude Fable 5.2",
+          "provider": "Anthropic",
+          "openWeights": false,
+          "score": 80.2
+        },
+        {
+          "rank": 2,
+          "name": "Claude Opus 5.6",
+          "provider": "Anthropic",
+          "openWeights": false,
+          "score": 75.9
+        },
+        {
+          "rank": 3,
+          "name": "GPT-6.3 Astra",
+          "provider": "OpenAI",
+          "openWeights": false,
+          "score": 73.9
+        },
+        {
+          "rank": 4,
+          "name": "Gemini 4 Neon",
+          "provider": "Google",
+          "openWeights": false,
+          "score": 71.3
+        },
+        {
+          "rank": 5,
+          "name": "Gemini 4 Neon",
+          "provider": "Google",
+          "openWeights": false,
+          "score": 71.3
+        },
+        {
+          "rank": 6,
+          "name": "Gemini 4 Carbon",
+          "provider": "Google",
+          "openWeights": false,
+          "score": 69.1
+        },
+        {
+          "rank": 7,
+          "name": "Claude Sonnet 5.6",
+          "provider": "Anthropic",
+          "openWeights": false,
+          "score": 65.7
+        },
+        {
+          "rank": 8,
+          "name": "Gemini Helium",
+          "provider": "Google",
+          "openWeights": false,
+          "score": 64.7
+        },
+        {
+          "rank": 9,
+          "name": "Gemini Helium",
+          "provider": "Google",
+          "openWeights": false,
+          "score": 64.7
+        },
+        {
+          "rank": 10,
+          "name": "GPT-6.2 Sol",
+          "provider": "OpenAI",
+          "openWeights": false,
+          "score": 64
+        },
+        {
+          "rank": 11,
+          "name": "Gemini 4 Hydrogen",
+          "provider": "Google",
+          "openWeights": false,
+          "score": 58.8
+        },
+        {
+          "rank": 12,
+          "name": "Gemini 4 Hydrogen",
+          "provider": "Google",
+          "openWeights": false,
+          "score": 58.8
+        },
+        {
+          "rank": 13,
+          "name": "Muse Wonder Full",
+          "provider": "Meta",
+          "openWeights": false,
+          "score": 48.5
+        },
+        {
+          "rank": 14,
+          "name": "GPT-6.1 Terra",
+          "provider": "OpenAI",
+          "openWeights": false,
+          "score": 47.3
+        },
+        {
+          "rank": 15,
+          "name": "Qwen4-Max",
+          "provider": "Alibaba (Qwen)",
+          "openWeights": false,
+          "score": 44.9
+        }
+      ]
+    },
+    {
+      "name": "FrontierPhysics",
+      "nameCN": "物理推理",
+      "modelCount": 40,
+      "models": [
+        {
+          "rank": 1,
+          "name": "GPT-6.3 Astra",
+          "provider": "OpenAI",
+          "openWeights": false,
+          "score": 35.2
+        },
+        {
+          "rank": 2,
+          "name": "Claude Opus 5.6",
+          "provider": "Anthropic",
+          "openWeights": false,
+          "score": 34.4
+        },
+        {
+          "rank": 3,
+          "name": "Claude Fable 5.2",
+          "provider": "Anthropic",
+          "openWeights": false,
+          "score": 32.9
+        },
+        {
+          "rank": 4,
+          "name": "Claude Sonnet 5.6",
+          "provider": "Anthropic",
+          "openWeights": false,
+          "score": 26
+        },
+        {
+          "rank": 5,
+          "name": "Gemini 4 Neon",
+          "provider": "Google",
+          "openWeights": false,
+          "score": 24.6
+        },
+        {
+          "rank": 6,
+          "name": "GPT-6.2 Sol",
+          "provider": "OpenAI",
+          "openWeights": false,
+          "score": 21.8
+        },
+        {
+          "rank": 7,
+          "name": "Gemini Helium",
+          "provider": "Google",
+          "openWeights": false,
+          "score": 20.1
+        },
+        {
+          "rank": 8,
+          "name": "Muse Wonder Full",
+          "provider": "Meta",
+          "openWeights": false,
+          "score": 15.7
+        },
+        {
+          "rank": 9,
+          "name": "GPT-6.1 Terra",
+          "provider": "OpenAI",
+          "openWeights": false,
+          "score": 15.1
+        },
+        {
+          "rank": 10,
+          "name": "Gemini 4 Hydrogen",
+          "provider": "Google",
+          "openWeights": false,
+          "score": 14.8
+        },
+        {
+          "rank": 11,
+          "name": "Gemini 4 Carbon",
+          "provider": "Google",
+          "openWeights": false,
+          "score": 12.7
+        },
+        {
+          "rank": 12,
+          "name": "Kimi K3.2 Flash",
+          "provider": "Moonshot AI",
+          "openWeights": false,
+          "score": 10.4
+        },
+        {
+          "rank": 13,
+          "name": "Muse Wonder",
+          "provider": "Meta",
+          "openWeights": false,
+          "score": 10.3
+        },
+        {
+          "rank": 14,
+          "name": "Muse Ember 1.1",
+          "provider": "Meta",
+          "openWeights": false,
+          "score": 7
+        },
+        {
+          "rank": 15,
+          "name": "Claude Haiku 5.5",
+          "provider": "Anthropic",
+          "openWeights": false,
+          "score": 5.9
+        }
+      ]
+    },
+    {
+      "name": "LMArena Text Elo",
+      "nameCN": "Chatbot Arena 对战排名",
+      "modelCount": 24,
+      "models": [
+        {
+          "rank": 1,
+          "name": "GPT-6.3 Astra",
+          "provider": "OpenAI",
+          "openWeights": false,
+          "score": 1552
+        },
+        {
+          "rank": 2,
+          "name": "Gemini 4 Carbon",
+          "provider": "Google",
+          "openWeights": false,
+          "score": 1528
+        },
+        {
+          "rank": 3,
+          "name": "Gemini 4 Neon",
+          "provider": "Google",
+          "openWeights": false,
+          "score": 1514
+        },
+        {
+          "rank": 4,
+          "name": "Muse Wonder",
+          "provider": "Meta",
+          "openWeights": false,
+          "score": 1514
+        },
+        {
+          "rank": 5,
+          "name": "Claude Fable 5.2",
+          "provider": "Anthropic",
+          "openWeights": false,
+          "score": 1506
+        },
+        {
+          "rank": 6,
+          "name": "Gemini Helium",
+          "provider": "Google",
+          "openWeights": false,
+          "score": 1497
+        },
+        {
+          "rank": 7,
+          "name": "Gemini 3.8 Flash",
+          "provider": "Google",
+          "openWeights": false,
+          "score": 1497
+        },
+        {
+          "rank": 8,
+          "name": "Gemini 4 Hydrogen",
+          "provider": "Google",
+          "openWeights": false,
+          "score": 1495
+        },
+        {
+          "rank": 9,
+          "name": "Kimi K3.1 Pro",
+          "provider": "Moonshot AI",
+          "openWeights": true,
+          "score": 1485
+        },
+        {
+          "rank": 10,
+          "name": "MiMo-V2.6-Pro",
+          "provider": "Xiaomi",
+          "openWeights": true,
+          "score": 1481
+        },
+        {
+          "rank": 11,
+          "name": "GPT-6.1 Terra",
+          "provider": "OpenAI",
+          "openWeights": false,
+          "score": 1475
+        },
+        {
+          "rank": 12,
+          "name": "GLM-5.3-Flash",
+          "provider": "Z.ai",
+          "openWeights": true,
+          "score": 1474
+        },
+        {
+          "rank": 13,
+          "name": "GPT-6.2 Sol",
+          "provider": "OpenAI",
+          "openWeights": false,
+          "score": 1466
+        },
+        {
+          "rank": 14,
+          "name": "DeepSeek V4 Pro (0813)",
+          "provider": "DeepSeek",
+          "openWeights": true,
+          "score": 1464
+        },
+        {
+          "rank": 15,
+          "name": "MiniMax-M4",
+          "provider": "MiniMax",
+          "openWeights": false,
+          "score": 1459
+        }
+      ]
+    }
+  ]
+}
