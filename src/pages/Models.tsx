@@ -13,6 +13,10 @@ interface ModelEntry {
   priceIn: number | null
   priceOut: number | null
   context: number | null
+  costPerTask?: number | null
+  timePerTask?: number | null
+  ttft?: number | null
+  url?: string
 }
 
 interface BenchmarkModel {
@@ -26,24 +30,35 @@ interface BenchmarkModel {
 interface BenchmarkBoard {
   name: string
   nameCN: string
+  description?: string
+  lowerIsBetter?: boolean
   modelCount: number
   models: BenchmarkModel[]
+}
+
+interface HighlightValue {
+  name: string
+  provider: string
+  score?: number
+  note?: string
 }
 
 interface ModelsData {
   updatedAt: string
   dataAsOf: string
+  source?: string
   totalModels: number
   totalScores: number
-  sources: { name: string; url: string }[]
+  sources?: { name: string; url: string }[]
   highlights: {
     bestClosed: { name: string; provider: string; score: number }
     bestOpen: { name: string; provider: string; score: number }
-    bestValue: { name: string; provider: string; score: number; note: string }
+    bestValue: HighlightValue
     gapNote: string
   }
   allModels: ModelEntry[]
   benchmarks: BenchmarkBoard[]
+  openLeaderboard?: any
 }
 
 const data = modelsData as ModelsData
@@ -141,7 +156,11 @@ export default function Models({ embedded = false }: ModelsProps) {
             label="最高性价比"
             name={data.highlights.bestValue.name}
             provider={data.highlights.bestValue.provider}
-            score={data.highlights.bestValue.score}
+            score={
+              data.highlights.bestValue.score ??
+              data.allModels.find((m) => m.name === data.highlights.bestValue.name)?.aaScore ??
+              0
+            }
             color="ember"
           />
         </section>
@@ -168,12 +187,12 @@ export default function Models({ embedded = false }: ModelsProps) {
               </button>
             ))}
           </div>
-          {board && <BenchmarkTable board={board} filter={filter} />}
+          {board && <BenchmarkChart board={board} filter={filter} />}
         </section>
 
         {/* Open-source dedicated leaderboard */}
-        {(data as any).openLeaderboard && (
-          <OpenLeaderboardSection board={(data as any).openLeaderboard} />
+        {data.openLeaderboard && (
+          <OpenLeaderboardSection board={data.openLeaderboard} />
         )}
 
         {/* Full ranking table */}
@@ -273,7 +292,9 @@ export default function Models({ embedded = false }: ModelsProps) {
         <section className="mt-10 border-t border-line pt-6">
           <h3 className="mb-2 text-sm font-medium text-ink-muted">数据来源</h3>
           <div className="flex flex-wrap gap-3 text-xs text-ink-faint">
-            {data.sources.map((s) => (
+            {(data.sources ?? [
+              { name: 'Artificial Analysis', url: 'https://artificialanalysis.ai/leaderboards/models' },
+            ]).map((s) => (
               <a
                 key={s.url}
                 href={s.url}
@@ -326,7 +347,11 @@ function HighlightCard({
   )
 }
 
-function BenchmarkTable({
+function formatScore(score: number) {
+  return Number.isInteger(score) ? String(score) : score.toFixed(1)
+}
+
+function BenchmarkChart({
   board,
   filter,
 }: {
@@ -337,65 +362,80 @@ function BenchmarkTable({
   if (filter === 'closed') models = models.filter((m) => !m.openWeights)
   if (filter === 'open') models = models.filter((m) => m.openWeights)
 
-  // Find max score for bar scaling
-  const maxScore = Math.max(...models.map((m) => m.score))
+  const visible = models.slice(0, 20)
+  if (visible.length === 0) {
+    return (
+      <div className="rounded-xl border border-line p-6 text-center text-ink-faint">
+        该榜单暂无此类型模型
+      </div>
+    )
+  }
+
+  const maxScore = Math.max(...visible.map((m) => m.score))
+  const lowerIsBetter = board.lowerIsBetter ?? false
+  const unit = lowerIsBetter ? '（数值越低越好）' : ''
 
   return (
-    <div className="overflow-x-auto rounded-xl border border-line">
-      <table className="w-full text-sm">
-        <thead>
-          <tr className="border-b border-line bg-panel text-left text-ink-muted">
-            <th className="px-3 py-2">#</th>
-            <th className="px-3 py-2">模型</th>
-            <th className="px-3 py-2">类型</th>
-            <th className="px-3 py-2">得分</th>
-            <th className="hidden w-1/3 px-3 py-2 sm:table-cell"></th>
-          </tr>
-        </thead>
-        <tbody>
-          {models.slice(0, 20).map((m) => {
+    <div className="rounded-xl border border-line bg-panel/40 p-4 sm:p-5">
+      <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+        <div>
+          <p className="text-sm font-semibold text-ink">
+            {board.nameCN} <span className="font-normal text-ink-faint">{unit}</span>
+          </p>
+          {board.description ? (
+            <p className="mt-0.5 text-xs text-ink-muted">{board.description}</p>
+          ) : null}
+        </div>
+        <p className="text-xs text-ink-faint">
+          显示前 {visible.length} 名 · 横向滑动查看全部
+        </p>
+      </div>
+
+      <div className="overflow-x-auto pb-2">
+        <div className="flex min-w-max items-end gap-3 sm:gap-4">
+          {visible.map((m) => {
             const pct = maxScore > 0 ? (m.score / maxScore) * 100 : 0
+            // Vertical bars: keep a visible minimum so small values are still comparable.
+            const heightPct = Math.max(pct, 8)
             return (
-              <tr
+              <div
                 key={`${board.name}-${m.name}`}
-                className="border-b border-line/50 hover:bg-panel-hover"
+                className="group flex w-20 shrink-0 flex-col items-center sm:w-24"
+                title={`${m.name} · #${m.rank} · ${formatScore(m.score)}`}
               >
-                <td className="px-3 py-2 font-mono text-ink-faint">
-                  {m.rank}
-                </td>
-                <td className="px-3 py-2 font-medium">{m.name}</td>
-                <td className="px-3 py-2">
-                  <span
-                    className={`inline-block rounded-full px-2 py-0.5 text-xs ${
-                      m.openWeights
-                        ? 'bg-mint/15 text-mint'
-                        : 'bg-accent/15 text-accent'
-                    }`}
-                  >
-                    {m.openWeights ? '开源' : '闭源'}
-                  </span>
-                </td>
-                <td className="px-3 py-2 font-mono font-semibold">
-                  {typeof m.score === 'number' && m.score % 1 !== 0
-                    ? m.score.toFixed(1)
-                    : m.score}
-                </td>
-                <td className="hidden px-3 py-2 sm:table-cell">
-                  <div className="h-2 rounded-full bg-line">
-                    <div
-                      className={`h-2 rounded-full ${m.openWeights ? 'bg-mint' : 'bg-accent'}`}
-                      style={{ width: `${pct}%` }}
-                    />
+                <div className="mb-2 text-center">
+                  <div className="font-mono text-sm font-bold text-ink">
+                    {formatScore(m.score)}
                   </div>
-                </td>
-              </tr>
+                  <div className="mt-1 text-[11px] leading-tight text-ink-faint">
+                    #{m.rank} · {m.openWeights ? '开源' : '闭源'}
+                  </div>
+                </div>
+
+                <div className="flex h-52 w-full items-end justify-center sm:h-64">
+                  <div
+                    className={`w-12 rounded-t-lg transition-transform duration-200 group-hover:scale-[1.02] sm:w-14 ${
+                      m.openWeights
+                        ? 'bg-mint shadow-[0_0_18px_rgba(52,211,153,0.35)]'
+                        : 'bg-accent shadow-[0_0_18px_rgba(125,211,252,0.35)]'
+                    }`}
+                    style={{ height: `${heightPct}%` }}
+                  />
+                </div>
+
+                <div className="mt-3 w-full border-t border-line pt-2 text-center">
+                  <div className="line-clamp-2 min-h-8 text-xs font-medium leading-snug text-ink">
+                    {m.name}
+                  </div>
+                  <div className="mt-1 truncate text-[11px] text-ink-faint">
+                    {m.provider}
+                  </div>
+                </div>
+              </div>
             )
           })}
-        </tbody>
-      </table>
-      {models.length === 0 && (
-        <p className="p-4 text-center text-ink-faint">该榜单暂无此类型模型</p>
-      )}
+        </div>
+      </div>
     </div>
   )
 }

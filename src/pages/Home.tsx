@@ -118,7 +118,7 @@ export default function Home() {
       />
 
       {tab === 'models' ? (
-        <ModelsContent />
+        <ModelsContent embedded />
       ) : (
         <main className="mx-auto max-w-6xl space-y-12 px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
           {tab === 'all' && !query.trim() && data.weeklyBrief?.items.length ? (

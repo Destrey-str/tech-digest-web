@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-26 14:30 Asia/Shanghai",
+  "updatedAt": "2026-12-26 15:20 Asia/Shanghai",
   "dataAsOf": "2026-12-26",
   "source": "Artificial Analysis",
-  "totalModels": 45,
+  "totalModels": 20,
   "totalScores": 450,
   "highlights": {
     "bestClosed": {
@@ -62,7 +62,7 @@
       "context": 1000000,
       "costPerTask": 32.67,
       "timePerTask": 51.6,
-      "ttft": 247.90,
+      "ttft": 247.9,
       "url": "https://artificialanalysis.ai/models/anthropic-claude-fable-5-2"
     },
     {
@@ -110,7 +110,7 @@
       "context": 1000000,
       "costPerTask": 7.96,
       "timePerTask": 21.9,
-      "ttft": 127.90,
+      "ttft": 127.9,
       "url": "https://artificialanalysis.ai/models/anthropic-claude-sonnet-5-6"
     },
     {
@@ -140,7 +140,7 @@
       "priceIn": 5,
       "priceOut": 15,
       "context": 1000000,
-      "costPerTask": 3.80,
+      "costPerTask": 3.8,
       "timePerTask": 12.1,
       "ttft": 28.05,
       "url": "https://artificialanalysis.ai/models/google-gemini-helium"
@@ -174,7 +174,7 @@
       "context": 1000000,
       "costPerTask": 3.74,
       "timePerTask": 14.1,
-      "ttft": 37.90,
+      "ttft": 37.9,
       "url": "https://artificialanalysis.ai/models/google-gemini-4-hydrogen"
     },
     {
@@ -231,7 +231,7 @@
       "priceIn": 4,
       "priceOut": 16,
       "context": 1000000,
-      "costPerTask": 1.80,
+      "costPerTask": 1.8,
       "timePerTask": 34.2,
       "ttft": 118.95,
       "url": "https://artificialanalysis.ai/models/minimax-m4"
@@ -346,6 +346,574 @@
       "url": "https://artificialanalysis.ai/models/zhipu-muse-ember"
     }
   ],
-  "benchmarks": [],
-  "openLeaderboard": null
+  "benchmarks": [
+    {
+      "name": "aa-intelligence",
+      "nameCN": "AA 智力指数",
+      "description": "Artificial Analysis Intelligence Index 综合智能评分（越高越好）",
+      "lowerIsBetter": false,
+      "modelCount": 20,
+      "models": [
+        {
+          "rank": 1,
+          "name": "Claude Opus 5.6 Max",
+          "provider": "Anthropic",
+          "openWeights": false,
+          "score": 65.0
+        },
+        {
+          "rank": 2,
+          "name": "Claude Fable 5.2 Max",
+          "provider": "Anthropic",
+          "openWeights": false,
+          "score": 62.0
+        },
+        {
+          "rank": 3,
+          "name": "GPT-6.3 Astra Max",
+          "provider": "OpenAI",
+          "openWeights": false,
+          "score": 61.0
+        },
+        {
+          "rank": 4,
+          "name": "Gemini 4 Neon XHigh",
+          "provider": "Google",
+          "openWeights": false,
+          "score": 59.0
+        },
+        {
+          "rank": 5,
+          "name": "Claude Sonnet 5.6 Max",
+          "provider": "Anthropic",
+          "openWeights": false,
+          "score": 59.0
+        },
+        {
+          "rank": 6,
+          "name": "Gemini 4 Carbon High",
+          "provider": "Google",
+          "openWeights": false,
+          "score": 55.0
+        },
+        {
+          "rank": 7,
+          "name": "Gemini Helium XHigh",
+          "provider": "Google",
+          "openWeights": false,
+          "score": 55.0
+        },
+        {
+          "rank": 8,
+          "name": "GPT-6.2 Sol Max",
+          "provider": "OpenAI",
+          "openWeights": false,
+          "score": 54.0
+        },
+        {
+          "rank": 9,
+          "name": "Gemini 4 Hydrogen XHigh",
+          "provider": "Google",
+          "openWeights": false,
+          "score": 51.0
+        },
+        {
+          "rank": 10,
+          "name": "GPT-6.1 Terra Max",
+          "provider": "OpenAI",
+          "openWeights": false,
+          "score": 47.0
+        },
+        {
+          "rank": 11,
+          "name": "Muse Wonder Full Max",
+          "provider": "Zhipu AI",
+          "openWeights": false,
+          "score": 46.0
+        },
+        {
+          "rank": 12,
+          "name": "Kimi K3.2 Flash Max",
+          "provider": "Moonshot AI",
+          "openWeights": false,
+          "score": 44.0
+        },
+        {
+          "rank": 13,
+          "name": "MiniMax-M4 Max",
+          "provider": "MiniMax",
+          "openWeights": false,
+          "score": 43.0
+        },
+        {
+          "rank": 14,
+          "name": "Kimi K3.1 Pro Max",
+          "provider": "Moonshot AI",
+          "openWeights": true,
+          "score": 43.0
+        },
+        {
+          "rank": 15,
+          "name": "Ling 3.3 Flash",
+          "provider": "Inclusion AI",
+          "openWeights": true,
+          "score": 41.0
+        },
+        {
+          "rank": 16,
+          "name": "Muse Wonder Max",
+          "provider": "Zhipu AI",
+          "openWeights": false,
+          "score": 40.0
+        },
+        {
+          "rank": 17,
+          "name": "DeepSeek V4.1 Flash 1214 Max",
+          "provider": "DeepSeek",
+          "openWeights": true,
+          "score": 40.0
+        },
+        {
+          "rank": 18,
+          "name": "Qwen4 Max",
+          "provider": "Alibaba",
+          "openWeights": false,
+          "score": 39.0
+        },
+        {
+          "rank": 19,
+          "name": "SubQ Savant 1.5",
+          "provider": "Sublinear",
+          "openWeights": false,
+          "score": 38.0
+        },
+        {
+          "rank": 20,
+          "name": "Muse Ember 1.1 Max",
+          "provider": "Zhipu AI",
+          "openWeights": false,
+          "score": 37.0
+        }
+      ]
+    },
+    {
+      "name": "aa-speed",
+      "nameCN": "速度 · 每任务用时",
+      "description": "完成 Intelligence Index 任务所需分钟数（越低越好）",
+      "lowerIsBetter": true,
+      "modelCount": 17,
+      "models": [
+        {
+          "rank": 1,
+          "name": "Muse Ember 1.1 Max",
+          "provider": "Zhipu AI",
+          "openWeights": false,
+          "score": 6.8
+        },
+        {
+          "rank": 2,
+          "name": "Muse Wonder Max",
+          "provider": "Zhipu AI",
+          "openWeights": false,
+          "score": 11.3
+        },
+        {
+          "rank": 3,
+          "name": "GPT-6.2 Sol Max",
+          "provider": "OpenAI",
+          "openWeights": false,
+          "score": 11.5
+        },
+        {
+          "rank": 4,
+          "name": "Gemini Helium XHigh",
+          "provider": "Google",
+          "openWeights": false,
+          "score": 12.1
+        },
+        {
+          "rank": 5,
+          "name": "Gemini 4 Hydrogen XHigh",
+          "provider": "Google",
+          "openWeights": false,
+          "score": 14.1
+        },
+        {
+          "rank": 6,
+          "name": "GPT-6.1 Terra Max",
+          "provider": "OpenAI",
+          "openWeights": false,
+          "score": 17.0
+        },
+        {
+          "rank": 7,
+          "name": "GPT-6.3 Astra Max",
+          "provider": "OpenAI",
+          "openWeights": false,
+          "score": 18.5
+        },
+        {
+          "rank": 8,
+          "name": "Gemini 4 Neon XHigh",
+          "provider": "Google",
+          "openWeights": false,
+          "score": 20.8
+        },
+        {
+          "rank": 9,
+          "name": "Claude Sonnet 5.6 Max",
+          "provider": "Anthropic",
+          "openWeights": false,
+          "score": 21.9
+        },
+        {
+          "rank": 10,
+          "name": "DeepSeek V4.1 Flash 1214 Max",
+          "provider": "DeepSeek",
+          "openWeights": true,
+          "score": 22.9
+        },
+        {
+          "rank": 11,
+          "name": "Qwen4 Max",
+          "provider": "Alibaba",
+          "openWeights": false,
+          "score": 24.5
+        },
+        {
+          "rank": 12,
+          "name": "Claude Opus 5.6 Max",
+          "provider": "Anthropic",
+          "openWeights": false,
+          "score": 26.5
+        },
+        {
+          "rank": 13,
+          "name": "Gemini 4 Carbon High",
+          "provider": "Google",
+          "openWeights": false,
+          "score": 28.6
+        },
+        {
+          "rank": 14,
+          "name": "SubQ Savant 1.5",
+          "provider": "Sublinear",
+          "openWeights": false,
+          "score": 31.3
+        },
+        {
+          "rank": 15,
+          "name": "MiniMax-M4 Max",
+          "provider": "MiniMax",
+          "openWeights": false,
+          "score": 34.2
+        },
+        {
+          "rank": 16,
+          "name": "Kimi K3.1 Pro Max",
+          "provider": "Moonshot AI",
+          "openWeights": true,
+          "score": 40.7
+        },
+        {
+          "rank": 17,
+          "name": "Claude Fable 5.2 Max",
+          "provider": "Anthropic",
+          "openWeights": false,
+          "score": 51.6
+        }
+      ]
+    },
+    {
+      "name": "aa-cost",
+      "nameCN": "成本 · 每任务价格",
+      "description": "完成 Intelligence Index 任务的美元成本（越低越好）",
+      "lowerIsBetter": true,
+      "modelCount": 18,
+      "models": [
+        {
+          "rank": 1,
+          "name": "Muse Ember 1.1 Max",
+          "provider": "Zhipu AI",
+          "openWeights": false,
+          "score": 0.1
+        },
+        {
+          "rank": 2,
+          "name": "SubQ Savant 1.5",
+          "provider": "Sublinear",
+          "openWeights": false,
+          "score": 0.9
+        },
+        {
+          "rank": 3,
+          "name": "GPT-6.1 Terra Max",
+          "provider": "OpenAI",
+          "openWeights": false,
+          "score": 1.1
+        },
+        {
+          "rank": 4,
+          "name": "GPT-6.2 Sol Max",
+          "provider": "OpenAI",
+          "openWeights": false,
+          "score": 1.1
+        },
+        {
+          "rank": 5,
+          "name": "DeepSeek V4.1 Flash 1214 Max",
+          "provider": "DeepSeek",
+          "openWeights": true,
+          "score": 1.2
+        },
+        {
+          "rank": 6,
+          "name": "Kimi K3.2 Flash Max",
+          "provider": "Moonshot AI",
+          "openWeights": false,
+          "score": 1.6
+        },
+        {
+          "rank": 7,
+          "name": "MiniMax-M4 Max",
+          "provider": "MiniMax",
+          "openWeights": false,
+          "score": 1.8
+        },
+        {
+          "rank": 8,
+          "name": "Qwen4 Max",
+          "provider": "Alibaba",
+          "openWeights": false,
+          "score": 3.6
+        },
+        {
+          "rank": 9,
+          "name": "Gemini 4 Hydrogen XHigh",
+          "provider": "Google",
+          "openWeights": false,
+          "score": 3.7
+        },
+        {
+          "rank": 10,
+          "name": "Gemini Helium XHigh",
+          "provider": "Google",
+          "openWeights": false,
+          "score": 3.8
+        },
+        {
+          "rank": 11,
+          "name": "Kimi K3.1 Pro Max",
+          "provider": "Moonshot AI",
+          "openWeights": true,
+          "score": 4.5
+        },
+        {
+          "rank": 12,
+          "name": "Gemini 4 Neon XHigh",
+          "provider": "Google",
+          "openWeights": false,
+          "score": 7.5
+        },
+        {
+          "rank": 13,
+          "name": "Claude Sonnet 5.6 Max",
+          "provider": "Anthropic",
+          "openWeights": false,
+          "score": 8.0
+        },
+        {
+          "rank": 14,
+          "name": "Muse Wonder Max",
+          "provider": "Zhipu AI",
+          "openWeights": false,
+          "score": 8.3
+        },
+        {
+          "rank": 15,
+          "name": "GPT-6.3 Astra Max",
+          "provider": "OpenAI",
+          "openWeights": false,
+          "score": 8.7
+        },
+        {
+          "rank": 16,
+          "name": "Gemini 4 Carbon High",
+          "provider": "Google",
+          "openWeights": false,
+          "score": 8.8
+        },
+        {
+          "rank": 17,
+          "name": "Claude Opus 5.6 Max",
+          "provider": "Anthropic",
+          "openWeights": false,
+          "score": 11.5
+        },
+        {
+          "rank": 18,
+          "name": "Claude Fable 5.2 Max",
+          "provider": "Anthropic",
+          "openWeights": false,
+          "score": 32.7
+        }
+      ]
+    },
+    {
+      "name": "aa-context",
+      "nameCN": "上下文窗口",
+      "description": "模型上下文长度（单位：K tokens，越大越好）",
+      "lowerIsBetter": false,
+      "modelCount": 20,
+      "models": [
+        {
+          "rank": 1,
+          "name": "SubQ Savant 1.5",
+          "provider": "Sublinear",
+          "openWeights": false,
+          "score": 4000.0
+        },
+        {
+          "rank": 2,
+          "name": "Claude Opus 5.6 Max",
+          "provider": "Anthropic",
+          "openWeights": false,
+          "score": 1000.0
+        },
+        {
+          "rank": 3,
+          "name": "Claude Fable 5.2 Max",
+          "provider": "Anthropic",
+          "openWeights": false,
+          "score": 1000.0
+        },
+        {
+          "rank": 4,
+          "name": "GPT-6.3 Astra Max",
+          "provider": "OpenAI",
+          "openWeights": false,
+          "score": 1000.0
+        },
+        {
+          "rank": 5,
+          "name": "Gemini 4 Neon XHigh",
+          "provider": "Google",
+          "openWeights": false,
+          "score": 1000.0
+        },
+        {
+          "rank": 6,
+          "name": "Claude Sonnet 5.6 Max",
+          "provider": "Anthropic",
+          "openWeights": false,
+          "score": 1000.0
+        },
+        {
+          "rank": 7,
+          "name": "Gemini 4 Carbon High",
+          "provider": "Google",
+          "openWeights": false,
+          "score": 1000.0
+        },
+        {
+          "rank": 8,
+          "name": "Gemini Helium XHigh",
+          "provider": "Google",
+          "openWeights": false,
+          "score": 1000.0
+        },
+        {
+          "rank": 9,
+          "name": "GPT-6.2 Sol Max",
+          "provider": "OpenAI",
+          "openWeights": false,
+          "score": 1000.0
+        },
+        {
+          "rank": 10,
+          "name": "Gemini 4 Hydrogen XHigh",
+          "provider": "Google",
+          "openWeights": false,
+          "score": 1000.0
+        },
+        {
+          "rank": 11,
+          "name": "GPT-6.1 Terra Max",
+          "provider": "OpenAI",
+          "openWeights": false,
+          "score": 1000.0
+        },
+        {
+          "rank": 12,
+          "name": "Muse Wonder Full Max",
+          "provider": "Zhipu AI",
+          "openWeights": false,
+          "score": 1000.0
+        },
+        {
+          "rank": 13,
+          "name": "Kimi K3.2 Flash Max",
+          "provider": "Moonshot AI",
+          "openWeights": false,
+          "score": 1000.0
+        },
+        {
+          "rank": 14,
+          "name": "MiniMax-M4 Max",
+          "provider": "MiniMax",
+          "openWeights": false,
+          "score": 1000.0
+        },
+        {
+          "rank": 15,
+          "name": "Kimi K3.1 Pro Max",
+          "provider": "Moonshot AI",
+          "openWeights": true,
+          "score": 1000.0
+        },
+        {
+          "rank": 16,
+          "name": "Ling 3.3 Flash",
+          "provider": "Inclusion AI",
+          "openWeights": true,
+          "score": 1000.0
+        },
+        {
+          "rank": 17,
+          "name": "Muse Wonder Max",
+          "provider": "Zhipu AI",
+          "openWeights": false,
+          "score": 1000.0
+        },
+        {
+          "rank": 18,
+          "name": "DeepSeek V4.1 Flash 1214 Max",
+          "provider": "DeepSeek",
+          "openWeights": true,
+          "score": 1000.0
+        },
+        {
+          "rank": 19,
+          "name": "Muse Ember 1.1 Max",
+          "provider": "Zhipu AI",
+          "openWeights": false,
+          "score": 1000.0
+        },
+        {
+          "rank": 20,
+          "name": "Qwen4 Max",
+          "provider": "Alibaba",
+          "openWeights": false,
+          "score": 984.0
+        }
+      ]
+    }
+  ],
+  "openLeaderboard": null,
+  "sources": [
+    {
+      "name": "Artificial Analysis",
+      "url": "https://artificialanalysis.ai/leaderboards/models"
+    }
+  ]
 }
