@@ -2,8 +2,8 @@ name: Update digest (weekday)
 
 on:
   schedule:
-    # UTC 01:00，周一至周五 = 北京时间 09:00
-    - cron: '0 1 * * 1-5'
+    # UTC 01:10 = 北京时间 09:10，每天
+    - cron: '10 1 * * *'
   workflow_dispatch:
 
 permissions:
