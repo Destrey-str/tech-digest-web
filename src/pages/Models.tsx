@@ -119,15 +119,15 @@ function logoUrl(slug: string): string | null {
 /* ------------------------------------------------------------------ */
 
 const CHART_COUNT = 24
-const LOGO_SIZE = 18
-const BAR_MAX_H = 300
+const LOGO_SIZE = 20
+const BAR_MAX_H = 360
 /** Space reserved above the tallest bar for its score. */
 const SCORE_H = 28
 /** Longest label before it is truncated (full name is in the tooltip). */
-const LABEL_MAX_W = 208
+const LABEL_MAX_W = 240
 /** Horizontal / vertical room a LABEL_MAX_W label needs once rotated -38°. */
-const LABEL_GUTTER = 148
-const LABEL_AREA_H = 174
+const LABEL_GUTTER = 176
+const LABEL_AREA_H = 196
 const TOOLTIP_W = 248
 
 function formatScore(score: number, unit: string): string {
@@ -183,7 +183,7 @@ export default function Models({ embedded = false }: ModelsProps) {
     <div className="min-h-screen bg-canvas text-ink">
       {!embedded && (
         <header className="sticky top-0 z-40 border-b border-line bg-[rgba(11,15,22,0.78)] backdrop-blur-xl">
-          <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+          <div className="mx-auto flex max-w-[1760px] items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
             <div className="flex items-center gap-3">
               <Link to="/" className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent-soft text-base">
                 🔥
@@ -204,7 +204,7 @@ export default function Models({ embedded = false }: ModelsProps) {
         </header>
       )}
 
-      <main className={`mx-auto max-w-7xl ${embedded ? '' : 'pb-20 pt-6'} px-4 sm:px-6 lg:px-8`}>
+      <main className={`mx-auto max-w-[1760px] ${embedded ? '' : 'pb-20 pt-6'} px-4 sm:px-6 lg:px-8`}>
         {/* Hero — Trendkiln style */}
         <section>
           <h1 className="text-2xl font-semibold tracking-tight text-zinc-50 sm:text-3xl">
@@ -456,7 +456,7 @@ function AaBarChart({
                         transform: 'rotate(-38deg)',
                       }}
                     >
-                      <div className="flex justify-end gap-1 whitespace-nowrap text-[11px] leading-[13px]">
+                      <div className="flex justify-end gap-1 whitespace-nowrap text-xs leading-[14px]">
                         <span className="min-w-0 truncate font-semibold text-zinc-200">{e.name}</span>
                         {e.detail && <span className="shrink-0 text-zinc-400">{shortDetail(e.detail)}</span>}
                       </div>
