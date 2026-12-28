@@ -1,5 +1,6 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useState, useRef } from 'react'
 import { Link } from 'react-router-dom'
+import { createPortal } from 'react-dom'
 import modelsData from '../data/models.json'
 
 /* ------------------------------------------------------------------ */
@@ -114,10 +115,11 @@ function logoUrl(slug: string): string | null {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chart configuration                                                 */
+/* Chart geometry                                                      */
 /* ------------------------------------------------------------------ */
 
 const CHART_COUNT = 24
+const LOGO_SIZE = 16
 
 function formatScore(score: number, unit: string): string {
   if (unit === 'usd') return `$${score.toFixed(2)}`
@@ -370,6 +372,7 @@ function AaBarChart({
   entries: BoardEntry[]
 }) {
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null)
+  const barRefs = useRef<(HTMLDivElement | null)[]>([])
 
   if (!board || entries.length === 0) {
     return (
@@ -384,26 +387,28 @@ function AaBarChart({
   return (
     <div className="aa-chart-wrap relative rounded-2xl border border-zinc-800/50 bg-gradient-to-b from-zinc-950 to-zinc-900 p-6 shadow-2xl sm:p-8">
       {/* Chart Container */}
-      <div className="relative py-6">
-        <div className="flex items-end justify-center gap-2 overflow-x-auto pb-16 scrollbar-thin scrollbar-thumb-zinc-700" style={{ minHeight: '320px' }}>
+      <div className="relative" style={{ minHeight: '480px' }}>
+        {/* Bars wrapper */}
+        <div className="flex items-end justify-center gap-1.5 overflow-x-auto pb-32 scrollbar-thin scrollbar-thumb-zinc-700" style={{ height: '400px' }}>
           {entries.map((e, idx) => {
-            const height = maxScore > 0 ? (e.score / maxScore) * 240 : 0
+            const height = maxScore > 0 ? (e.score / maxScore) * 320 : 0
             const color = orgColor(e.orgSlug)
             const gradient = `linear-gradient(180deg, ${color} 0%, ${color}dd 50%, ${color}bb 100%)`
             const isHovered = hoveredIdx === idx
-            const fullName = displayName(e)
+            const url = logoUrl(e.orgSlug)
 
             return (
               <div
                 key={`${e.rank}-${e.name}`}
+                ref={(el) => { barRefs.current[idx] = el }}
                 className="group relative flex-shrink-0 cursor-pointer transition-all duration-300 hover:-translate-y-2"
-                style={{ width: '48px' }}
+                style={{ width: '42px' }}
                 onMouseEnter={() => setHoveredIdx(idx)}
                 onMouseLeave={() => setHoveredIdx(null)}
               >
                 {/* Score Label (shown on hover) */}
                 <div
-                  className={`absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap text-[13px] font-bold tracking-tight transition-opacity ${
+                  className={`absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap text-[13px] font-bold tracking-tight transition-opacity ${
                     isHovered ? 'opacity-100' : 'opacity-0'
                   }`}
                   style={{ color }}
@@ -437,26 +442,56 @@ function AaBarChart({
                   />
                 </div>
 
-                {/* Tooltip */}
-                {isHovered && (
+                {/* Org icon under baseline */}
+                {url ? (
+                  <img
+                    src={url}
+                    alt=""
+                    className="mx-auto mt-2"
+                    style={{ width: `${LOGO_SIZE}px`, height: `${LOGO_SIZE}px`, objectFit: 'contain' }}
+                  />
+                ) : (
                   <div
-                    className="pointer-events-none absolute bottom-[calc(100%+16px)] left-1/2 z-50 min-w-[220px] -translate-x-1/2 rounded-xl border border-zinc-700/50 bg-zinc-900/98 p-4 shadow-2xl backdrop-blur-xl transition-all"
+                    className="mx-auto mt-2 flex items-center justify-center rounded-full text-white"
                     style={{
-                      animation: 'fadeInUp 0.2s ease-out',
+                      width: `${LOGO_SIZE}px`,
+                      height: `${LOGO_SIZE}px`,
+                      backgroundColor: color,
+                      fontSize: '9px',
+                      fontWeight: 700,
                     }}
                   >
-                    <div className="mb-2 flex items-center justify-between border-b border-zinc-700/50 pb-2">
-                      <span className="text-xs font-semibold text-zinc-500">#{e.rank}</span>
-                      <span className="text-lg font-bold" style={{ color }}>
-                        {formatScore(e.score, board.unit)}
-                      </span>
-                    </div>
-                    <div className="mb-1 text-sm font-semibold leading-snug text-zinc-100">
-                      {fullName}
-                    </div>
-                    <div className="text-xs text-zinc-400">{e.org}</div>
+                    {orgInitials(e.org)}
                   </div>
                 )}
+
+                {/* Rotated -38° label: name with detail */}
+                <div
+                  className="absolute top-full left-1/2 origin-top-left whitespace-nowrap text-[10px] font-semibold leading-tight"
+                  style={{
+                    transform: 'rotate(-38deg) translateX(-8px) translateY(12px)',
+                    color: '#e4e4e7',
+                  }}
+                >
+                  {e.name}
+                  {e.detail && (
+                    <span className="font-normal" style={{ color: '#a1a1aa' }}>
+                      {' '}
+                      {e.detail}
+                    </span>
+                  )}
+                </div>
+
+                {/* Rank & Org subtitle */}
+                <div
+                  className="absolute top-full left-1/2 origin-top-left whitespace-nowrap text-[9px]"
+                  style={{
+                    transform: 'rotate(-38deg) translateX(-6px) translateY(24px)',
+                    color: '#71717a',
+                  }}
+                >
+                  #{e.rank} · {e.org}
+                </div>
               </div>
             )
           })}
@@ -468,17 +503,23 @@ function AaBarChart({
           style={{
             background:
               'linear-gradient(90deg, transparent 0%, rgba(63, 63, 70, 0.3) 10%, rgba(63, 63, 70, 0.8) 50%, rgba(63, 63, 70, 0.3) 90%, transparent 100%)',
-            margin: '0 2rem',
+            marginTop: '-2px',
+            marginInline: '1rem',
           }}
         />
+
+        {/* Tooltip - positioned absolutely relative to container */}
+        {hoveredIdx !== null && (
+          <Tooltip entries={entries} idx={hoveredIdx} board={board} barRefs={barRefs} />
+        )}
       </div>
 
       {/* Legend */}
-      <div className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-3">
+      <div className="mt-8 flex flex-wrap justify-center gap-x-5 gap-y-2.5">
         {Array.from(new Map(entries.map((e) => [e.orgSlug, e.org])).entries()).map(([slug, label]) => {
           const color = orgColor(slug)
           return (
-            <div key={slug} className="flex items-center gap-2 text-[11px] font-medium text-zinc-400 transition-colors hover:text-zinc-200">
+            <div key={slug} className="flex items-center gap-1.5 text-[11px] font-medium text-zinc-400 transition-colors hover:text-zinc-200">
               <span
                 className="h-2.5 w-2.5 rounded-sm"
                 style={{
@@ -486,24 +527,52 @@ function AaBarChart({
                   boxShadow: '0 2px 4px rgba(0,0,0,0.3)',
                 }}
               />
+              <OrgBadge slug={slug} org={label} size={12} />
               <span>{label}</span>
             </div>
           )
         })}
       </div>
-
-      <style>{`
-        @keyframes fadeInUp {
-          from {
-            opacity: 0;
-            transform: translateX(-50%) translateY(8px);
-          }
-          to {
-            opacity: 1;
-            transform: translateX(-50%) translateY(0);
-          }
-        }
-      `}</style>
     </div>
+  )
+}
+
+/* Tooltip component that positions itself correctly */
+function Tooltip({
+  entries,
+  idx,
+  board,
+  barRefs,
+}: {
+  entries: BoardEntry[]
+  idx: number
+  board: Board | undefined
+  barRefs: React.MutableRefObject<(HTMLDivElement | null)[]>
+}) {
+  const e = entries[idx]
+  const color = orgColor(e.orgSlug)
+  const fullName = displayName(e)
+
+  return createPortal(
+    <div
+      className="pointer-events-none fixed z-50 min-w-[240px] rounded-xl border border-zinc-700/50 bg-zinc-900/98 p-4 shadow-2xl backdrop-blur-xl"
+      style={{
+        left: barRefs.current[idx]?.getBoundingClientRect().left ?? 0,
+        top: barRefs.current[idx]?.getBoundingClientRect().top ?? 0,
+        transform: 'translate(-50%, calc(-100% - 16px))',
+      }}
+    >
+      <div className="mb-2 flex items-center justify-between border-b border-zinc-700/50 pb-2">
+        <span className="text-xs font-semibold text-zinc-500">#{e.rank}</span>
+        <span className="text-lg font-bold" style={{ color }}>
+          {formatScore(e.score, board!.unit)}
+        </span>
+      </div>
+      <div className="mb-1 text-sm font-semibold leading-snug text-zinc-100">
+        {fullName}
+      </div>
+      <div className="text-xs text-zinc-400">{e.org}</div>
+    </div>,
+    document.body
   )
 }
