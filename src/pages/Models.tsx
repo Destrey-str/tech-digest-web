@@ -114,18 +114,10 @@ function logoUrl(slug: string): string | null {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chart geometry (mirrors Trendkiln's aa-chart-svg: 960×380)         */
+/* Chart configuration                                                 */
 /* ------------------------------------------------------------------ */
 
-// Trendkiln geometry: 960-wide canvas, 24 bars (step 35.33), baseline y=232,
-// bar height = 196 × score/max. Labels are rotated -38° so long names never
-// collide. Extra bottom space for the rotated labels + org icons.
-const CHART_W = 960
-const CHART_H = 460
-const BASELINE_Y = 232
-const BAR_MAX_H = 196
 const CHART_COUNT = 24
-const LOGO_SIZE = 20
 
 function formatScore(score: number, unit: string): string {
   if (unit === 'usd') return `$${score.toFixed(2)}`
@@ -377,7 +369,7 @@ function AaBarChart({
   board: Board | undefined
   entries: BoardEntry[]
 }) {
-  const [tip, setTip] = useState<{ entry: BoardEntry; left: number; top: number } | null>(null)
+  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null)
 
   if (!board || entries.length === 0) {
     return (
@@ -387,159 +379,131 @@ function AaBarChart({
     )
   }
 
-  // Direct proportion, exactly like Trendkiln: step 35.33, bar 23.83 wide,
-  // height = 196 × score/max.
   const maxScore = Math.max(...entries.map((e) => e.score))
-  const step = (CHART_W - 112) / CHART_COUNT
-  const barW = 23.8333
-  const dimmed = tip !== null
 
   return (
-    <div className="aa-chart-wrap relative rounded-xl border border-line bg-[#0a0a0b] p-2 sm:p-4">
-      <div className="overflow-x-auto">
-        <svg
-          className="block h-auto w-full min-w-[760px]"
-          viewBox={`0 0 ${CHART_W} ${CHART_H}`}
-          width="100%"
-          height={CHART_H}
-          preserveAspectRatio="xMidYMid meet"
-          role="img"
-          aria-label={`${board.nameCN} 柱状图`}
-        >
-          <line x1={48} x2={CHART_W - 48} y1={BASELINE_Y} y2={BASELINE_Y} stroke="#3f3f46e6" strokeWidth={1} />
-
-          {entries.map((e, i) => {
-            const centerX = 56 + step * (i + 0.5)
-            const h = maxScore > 0 ? (e.score / maxScore) * BAR_MAX_H : 0
-            const barY = BASELINE_Y - h
+    <div className="aa-chart-wrap relative rounded-2xl border border-zinc-800/50 bg-gradient-to-b from-zinc-950 to-zinc-900 p-6 shadow-2xl sm:p-8">
+      {/* Chart Container */}
+      <div className="relative py-6">
+        <div className="flex items-end justify-center gap-2 overflow-x-auto pb-16 scrollbar-thin scrollbar-thumb-zinc-700" style={{ minHeight: '320px' }}>
+          {entries.map((e, idx) => {
+            const height = maxScore > 0 ? (e.score / maxScore) * 240 : 0
             const color = orgColor(e.orgSlug)
-            const isHovered = tip?.entry === e
-            const url = logoUrl(e.orgSlug)
+            const gradient = `linear-gradient(180deg, ${color} 0%, ${color}dd 50%, ${color}bb 100%)`
+            const isHovered = hoveredIdx === idx
+            const fullName = displayName(e)
+
             return (
-              <g key={`${e.rank}-${e.name}`}>
-                <a
-                  className="aa-bar-link"
-                  href={e.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onMouseEnter={(ev) => {
-                    const wrap = ev.currentTarget.closest('.aa-chart-wrap') as HTMLElement | null
-                    const rect = wrap?.getBoundingClientRect()
-                    setTip({
-                      entry: e,
-                      left: Math.min(Math.max(ev.clientX - (rect?.left ?? 0) - 130, 8), 620),
-                      top: 8,
-                    })
-                  }}
-                  onMouseLeave={() => setTip(null)}
+              <div
+                key={`${e.rank}-${e.name}`}
+                className="group relative flex-shrink-0 cursor-pointer transition-all duration-300 hover:-translate-y-2"
+                style={{ width: '48px' }}
+                onMouseEnter={() => setHoveredIdx(idx)}
+                onMouseLeave={() => setHoveredIdx(null)}
+              >
+                {/* Score Label (shown on hover) */}
+                <div
+                  className={`absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap text-[13px] font-bold tracking-tight transition-opacity ${
+                    isHovered ? 'opacity-100' : 'opacity-0'
+                  }`}
+                  style={{ color }}
                 >
-                  <rect x={centerX - step / 2} y={28} width={step} height={BASELINE_Y - 28} fill="transparent" />
-                  <rect
-                    x={centerX - barW / 2}
-                    y={barY}
-                    width={barW}
-                    height={h}
-                    rx={4}
-                    fill={color}
-                    opacity={isHovered ? 1 : dimmed ? 0.35 : 0.92}
-                    style={{ transition: 'opacity .15s ease, filter .15s ease' }}
+                  {formatScore(e.score, board.unit)}
+                </div>
+
+                {/* Bar */}
+                <div
+                  className="relative overflow-hidden rounded-t-md transition-all"
+                  style={{
+                    height: `${height}px`,
+                    background: gradient,
+                    boxShadow: isHovered ? `0 8px 24px ${color}40` : 'none',
+                    filter: isHovered ? 'brightness(1.15) saturate(1.1)' : 'none',
+                  }}
+                >
+                  {/* Inner shadow for depth */}
+                  <div
+                    className="absolute inset-0 rounded-t-md"
+                    style={{
+                      boxShadow: 'inset 2px 0 8px rgba(0,0,0,0.3), inset -1px 0 4px rgba(255,255,255,0.05)',
+                    }}
                   />
-                  <text
-                    x={centerX}
-                    y={barY - 8}
-                    textAnchor="middle"
-                    fill="#f4f4f5"
-                    fontSize={11}
-                    fontWeight={700}
-                    style={{ fontVariantNumeric: 'tabular-nums' }}
+                  {/* Top highlight */}
+                  <div
+                    className="absolute inset-x-0 top-0 h-[40%] rounded-t-md opacity-15"
+                    style={{
+                      background: 'linear-gradient(180deg, rgba(255,255,255,0.15) 0%, transparent 100%)',
+                    }}
+                  />
+                </div>
+
+                {/* Tooltip */}
+                {isHovered && (
+                  <div
+                    className="pointer-events-none absolute bottom-[calc(100%+16px)] left-1/2 z-50 min-w-[220px] -translate-x-1/2 rounded-xl border border-zinc-700/50 bg-zinc-900/98 p-4 shadow-2xl backdrop-blur-xl transition-all"
+                    style={{
+                      animation: 'fadeInUp 0.2s ease-out',
+                    }}
                   >
-                    {formatScore(e.score, board.unit)}
-                  </text>
-
-                  {/* Org icon under the baseline — light fill, readable on dark bg */}
-                  {url ? (
-                    <image
-                      href={url}
-                      x={centerX - LOGO_SIZE / 2}
-                      y={BASELINE_Y + 6}
-                      width={LOGO_SIZE}
-                      height={LOGO_SIZE}
-                      preserveAspectRatio="xMidYMid meet"
-                      style={{ pointerEvents: 'none' }}
-                    />
-                  ) : (
-                    <g transform={`translate(${centerX}, ${BASELINE_Y + 16})`}>
-                      <circle r={10} fill={color} opacity={0.9} />
-                      <text
-                        textAnchor="middle"
-                        dominantBaseline="central"
-                        fill="#fafafa"
-                        fontSize={9}
-                        fontWeight={700}
-                        pointerEvents="none"
-                      >
-                        {orgInitials(e.org)}
-                      </text>
-                    </g>
-                  )}
-
-                  {/* Rotated -38° label: name with (max)/(high) suffix inline */}
-                  <g transform={`translate(${centerX}, ${BASELINE_Y + 36}) rotate(-38)`}>
-                    <text x={0} y={0} textAnchor="end" fill="#e4e4e7" fontSize={10} fontWeight={600}>
-                      {e.name}
-                      {e.detail && (
-                        <tspan fill="#a1a1aa" fontWeight={400}>
-                          {' '}
-                          {e.detail}
-                        </tspan>
-                      )}
-                    </text>
-                    <text x={0} y={13} textAnchor="end" fill="#71717a" fontSize={9}>
-                      #{e.rank} · {e.org}
-                    </text>
-                  </g>
-                </a>
-              </g>
+                    <div className="mb-2 flex items-center justify-between border-b border-zinc-700/50 pb-2">
+                      <span className="text-xs font-semibold text-zinc-500">#{e.rank}</span>
+                      <span className="text-lg font-bold" style={{ color }}>
+                        {formatScore(e.score, board.unit)}
+                      </span>
+                    </div>
+                    <div className="mb-1 text-sm font-semibold leading-snug text-zinc-100">
+                      {fullName}
+                    </div>
+                    <div className="text-xs text-zinc-400">{e.org}</div>
+                  </div>
+                )}
+              </div>
             )
           })}
-        </svg>
+        </div>
+
+        {/* Baseline */}
+        <div
+          className="h-px"
+          style={{
+            background:
+              'linear-gradient(90deg, transparent 0%, rgba(63, 63, 70, 0.3) 10%, rgba(63, 63, 70, 0.8) 50%, rgba(63, 63, 70, 0.3) 90%, transparent 100%)',
+            margin: '0 2rem',
+          }}
+        />
       </div>
 
-      {/* Legend: swatch + real logo + name */}
-      <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-1.5 text-[11px] text-zinc-400" aria-label="厂商图例">
-        {Array.from(new Map(entries.map((e) => [e.orgSlug, e.org])).entries()).map(([slug, label]) => (
-          <li key={slug} className="inline-flex items-center gap-1.5">
-            <span className="inline-block h-2.5 w-2.5 rounded-sm" style={{ background: orgColor(slug) }} />
-            <OrgBadge slug={slug} org={label} size={12} />
-            <span>{label}</span>
-          </li>
-        ))}
-      </ul>
-
-      {/* Hover tooltip */}
-      {tip && (
-        <div
-          className="pointer-events-none absolute z-30 max-w-[260px] rounded-xl border border-zinc-700 bg-zinc-900/95 p-3 shadow-xl backdrop-blur-md"
-          style={{ left: tip.left, top: tip.top }}
-          role="tooltip"
-        >
-          <div className="flex items-start gap-2">
-            <OrgBadge slug={tip.entry.orgSlug} org={tip.entry.org} size={20} className="mt-0.5 shrink-0" />
-            <div className="min-w-0">
-              <div className="text-[13px] font-semibold leading-snug text-zinc-100">
-                {displayName(tip.entry)}
-              </div>
-              <div className="mt-0.5 text-[11px] text-zinc-400">{tip.entry.org}</div>
+      {/* Legend */}
+      <div className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-3">
+        {Array.from(new Map(entries.map((e) => [e.orgSlug, e.org])).entries()).map(([slug, label]) => {
+          const color = orgColor(slug)
+          return (
+            <div key={slug} className="flex items-center gap-2 text-[11px] font-medium text-zinc-400 transition-colors hover:text-zinc-200">
+              <span
+                className="h-2.5 w-2.5 rounded-sm"
+                style={{
+                  background: color,
+                  boxShadow: '0 2px 4px rgba(0,0,0,0.3)',
+                }}
+              />
+              <span>{label}</span>
             </div>
-          </div>
-          <div className="mt-2 flex items-center justify-between border-t border-zinc-700/80 pt-2">
-            <span className="text-[11px] font-medium text-zinc-500">#{tip.entry.rank}</span>
-            <span className="text-sm font-semibold text-violet-300">
-              {formatScore(tip.entry.score, board.unit)}
-            </span>
-          </div>
-        </div>
-      )}
+          )
+        })}
+      </div>
+
+      <style>{`
+        @keyframes fadeInUp {
+          from {
+            opacity: 0;
+            transform: translateX(-50%) translateY(8px);
+          }
+          to {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+          }
+        }
+      `}</style>
     </div>
   )
 }

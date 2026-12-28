@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>模型能力榜 · 三种设计方案</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: #0a0a0b; color: #e4e4e7; }
+    .bar-item { transition: all 0.2s ease; }
+    .bar-item:hover { transform: translateY(-4px); }
+    .card-item { transition: all 0.2s ease; }
+    .card-item:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
+  </style>
+</head>
+<body class="p-6">
+  <div class="max-w-7xl mx-auto">
+    <h1 class="text-3xl font-bold mb-2">柱状图 redesign · 三版设计稿</h1>
+    <p class="text-zinc-500 mb-8">所有方案均已去掉公司名标签，可选择喜欢的风格</p>
+
+  <!-- 方案 A：极简竖条 -->
+  <section class="mb-16">
+    <h2 class="text-2xl font-semibold mb-4 text-violet-400">方案 A：极简竖条</h2>
+    <div class="rounded-xl border border-zinc-800 bg-[#0f0f10] p-6">
+      <div class="flex items-end gap-2 h-80 overflow-x-auto pb-20 scrollbar-thin scrollbar-thumb-zinc-700">
+
+        <div class="bar-item flex-shrink-0 relative group cursor-pointer" style="width: 44px;">
+          <div class="absolute -top-8 left-1/2 -translate-x-1/2 text-sm font-bold opacity-0 group-hover:opacity-100 transition-opacity z-10" style="color: #D4A27F;">
+            65.2
+          </div>
+          <div class="rounded-t-lg transition-all" style="height: 240.0px; background: linear-gradient(to top, #D4A27F, #D4A27Fdd);"></div>
+          <div class="absolute -bottom-20 left-1/2 -translate-x-1/2 w-48 text-center opacity-0 group-hover:opacity-100 transition-opacity z-20">
+            <div class="bg-zinc-900/95 backdrop-blur rounded-lg px-3 py-2 border border-zinc-700 shadow-xl text-xs">
+              <div class="font-semibold mb-1">#1 Claude Opus 5.6 (max)</div>
+              <div class="text-zinc-400">评分: 65.2</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bar-item flex-shrink-0 relative group cursor-pointer" style="width: 44px;">
+          <div class="absolute -top-8 left-1/2 -translate-x-1/2 text-sm font-bold opacity-0 group-hover:opacity-100 transition-opacity z-10" style="color: #D4A27F;">
+            61.9
+          </div>
+          <div class="rounded-t-lg transition-all" style="height: 227.69677002960313px; background: linear-gradient(to top, #D4A27F, #D4A27Fdd);"></div>
+          <div class="absolute -bottom-20 left-1/2 -translate-x-1/2 w-48 text-center opacity-0 group-hover:opacity-100 transition-opacity z-20">
+            <div class="bg-zinc-900/95 backdrop-blur rounded-lg px-3 py-2 border border-zinc-700 shadow-xl text-xs">
+              <div class="font-semibold mb-1">#2 Claude Fable 5.2 (max)</div>
+              <div class="text-zinc-400">评分: 61.9</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bar-item flex-shrink-0 relative group cursor-pointer" style="width: 44px;">
+          <div class="absolute -top-8 left-1/2 -translate-x-1/2 text-sm font-bold opacity-0 group-hover:opacity-100 transition-opacity z-10" style="color: #10A37F;">
+            61.5
+          </div>
+          <div class="rounded-t-lg transition-all" style="height: 226.12386688885587px; background: linear-gradient(to top, #10A37F, #10A37Fdd);"></div>
+          <div class="absolute -bottom-20 left-1/2 -translate-x-1/2 w-48 text-center opacity-0 group-hover:opacity-100 transition-opacity z-20">
+            <div class="bg-zinc-900/95 backdrop-blur rounded-lg px-3 py-2 border border-zinc-700 shadow-xl text-xs">
+              <div class="font-semibold mb-1">#3 GPT-6.3 Astra (max)</div>
+              <div class="text-zinc-400">评分: 61.5</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bar-item flex-shrink-0 relative group cursor-pointer" style="width: 44px;">
+          <div class="absolute -top-8 left-1/2 -translate-x-1/2 text-sm font-bold opacity-0 group-hover:opacity-100 transition-opacity z-10" style="color: #4285F4;">
+            59.4
+          </div>
+          <div class="rounded-t-lg transition-all" style="height: 218.51579878490935px; background: linear-gradient(to top, #4285F4, #4285F4dd);"></div>
+          <div class="absolute -bottom-20 left-1/2 -translate-x-1/2 w-48 text-center opacity-0 group-hover:opacity-100 transition-opacity z-20">
+            <div class="bg-zinc-900/95 backdrop-blur rounded-lg px-3 py-2 border border-zinc-700 shadow-xl text-xs">
+              <div class="font-semibold mb-1">#4 Gemini 4 Neon (xhigh)</div>
+              <div class="text-zinc-400">评分: 59.4</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bar-item flex-shrink-0 relative group cursor-pointer" style="width: 44px;">
+          <div class="absolute -top-8 left-1/2 -translate-x-1/2 text-sm font-bold opacity-0 group-hover:opacity-100 transition-opacity z-10" style="color: #D4A27F;">
+            59.3
+          </div>
+          <div class="rounded-t-lg transition-all" style="height: 218.21372779577402px; background: linear-gradient(to top, #D4A27F, #D4A27Fdd);"></div>
+          <div class="absolute -bottom-20 left-1/2 -translate-x-1/2 w-48 text-center opacity-0 group-hover:opacity-100 transition-opacity z-20">
+            <div class="bg-zinc-900/95 backdrop-blur rounded-lg px-3 py-2 border border-zinc-700 shadow-xl text-xs">
+              <div class="font-semibold mb-1">#5 Claude Sonnet 5.6 (max)</div>
+              <div class="text-zinc-400">评分: 59.3</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bar-item flex-shrink-0 relative group cursor-pointer" style="width: 44px;">
+          <div class="absolute -top-8 left-1/2 -translate-x-1/2 text-sm font-bold opacity-0 group-hover:opacity-100 transition-opacity z-10" style="color: #4285F4;">
+            55.3
+          </div>
+          <div class="rounded-t-lg transition-all" style="height: 203.52410021815217px; background: linear-gradient(to top, #4285F4, #4285F4dd);"></div>
+          <div class="absolute -bottom-20 left-1/2 -translate-x-1/2 w-48 text-center opacity-0 group-hover:opacity-100 transition-opacity z-20">
+            <div class="bg-zinc-900/95 backdrop-blur rounded-lg px-3 py-2 border border-zinc-700 shadow-xl text-xs">
+              <div class="font-semibold mb-1">#6 Gemini 4 Carbon (high)</div>
+              <div class="text-zinc-400">评分: 55.3</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bar-item flex-shrink-0 relative group cursor-pointer" style="width: 44px;">
+          <div class="absolute -top-8 left-1/2 -translate-x-1/2 text-sm font-bold opacity-0 group-hover:opacity-100 transition-opacity z-10" style="color: #4285F4;">
+            55.3
+          </div>
+          <div class="rounded-t-lg transition-all" style="height: 203.5082792041049px; background: linear-gradient(to top, #4285F4, #4285F4dd);"></div>
+          <div class="absolute -bottom-20 left-1/2 -translate-x-1/2 w-48 text-center opacity-0 group-hover:opacity-100 transition-opacity z-20">
+            <div class="bg-zinc-900/95 backdrop-blur rounded-lg px-3 py-2 border border-zinc-700 shadow-xl text-xs">
+              <div class="font-semibold mb-1">#7 Gemini Helium (xhigh)</div>
+              <div class="text-zinc-400">评分: 55.3</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bar-item flex-shrink-0 relative group cursor-pointer" style="width: 44px;">
+          <div class="absolute -top-8 left-1/2 -translate-x-1/2 text-sm font-bold opacity-0 group-hover:opacity-100 transition-opacity z-10" style="color: #10A37F;">
+            53.8
+          </div>
+          <div class="rounded-t-lg transition-all" style="height: 197.97938669041866px; background: linear-gradient(to top, #10A37F, #10A37Fdd);"></div>
+          <div class="absolute -bottom-20 left-1/2 -translate-x-1/2 w-48 text-center opacity-0 group-hover:opacity-100 transition-opacity z-20">
+            <div class="bg-zinc-900/95 backdrop-blur rounded-lg px-3 py-2 border border-zinc-700 shadow-xl text-xs">
+              <div class="font-semibold mb-1">#8 GPT-6.2 Sol (max)</div>
+              <div class="text-zinc-400">评分: 53.8</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bar-item flex-shrink-0 relative group cursor-pointer" style="width: 44px;">
+          <div class="absolute -top-8 left-1/2 -translate-x-1/2 text-sm font-bold opacity-0 group-hover:opacity-100 transition-opacity z-10" style="color: #10A37F;">
+            47.1
+          </div>
+          <div class="rounded-t-lg transition-all" style="height: 173.13818705283023px; background: linear-gradient(to top, #10A37F, #10A37Fdd);"></div>
+          <div class="absolute -bottom-20 left-1/2 -translate-x-1/2 w-48 text-center opacity-0 group-hover:opacity-100 transition-opacity z-20">
+            <div class="bg-zinc-900/95 backdrop-blur rounded-lg px-3 py-2 border border-zinc-700 shadow-xl text-xs">
+              <div class="font-semibold mb-1">#9 GPT-6.1 Terra (max)</div>
+              <div class="text-zinc-400">评分: 47.1</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bar-item flex-shrink-0 relative group cursor-pointer" style="width: 44px;">
+          <div class="absolute -top-8 left-1/2 -translate-x-1/2 text-sm font-bold opacity-0 group-hover:opacity-100 transition-opacity z-10" style="color: #0668E1;">
+            46.5
+          </div>
+          <div class="rounded-t-lg transition-all" style="height: 171.04834147635205px; background: linear-gradient(to top, #0668E1, #0668E1dd);"></div>
+          <div class="absolute -bottom-20 left-1/2 -translate-x-1/2 w-48 text-center opacity-0 group-hover:opacity-100 transition-opacity z-20">
+            <div class="bg-zinc-900/95 backdrop-blur rounded-lg px-3 py-2 border border-zinc-700 shadow-xl text-xs">
+              <div class="font-semibold mb-1">#10 Muse Wonder Full (max)</div>
+              <div class="text-zinc-400">评分: 46.5</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bar-item flex-shrink-0 relative group cursor-pointer" style="width: 44px;">
+          <div class="absolute -top-8 left-1/2 -translate-x-1/2 text-sm font-bold opacity-0 group-hover:opacity-100 transition-opacity z-10" style="color: #F59E0B;">
+            43.4
+          </div>
+          <div class="rounded-t-lg transition-all" style="height: 159.6590510151051px; background: linear-gradient(to top, #F59E0B, #F59E0Bdd);"></div>
+          <div class="absolute -bottom-20 left-1/2 -translate-x-1/2 w-48 text-center opacity-0 group-hover:opacity-100 transition-opacity z-20">
+            <div class="bg-zinc-900/95 backdrop-blur rounded-lg px-3 py-2 border border-zinc-700 shadow-xl text-xs">
+              <div class="font-semibold mb-1">#11 MiniMax-M4 (max)</div>
+              <div class="text-zinc-400">评分: 43.4</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bar-item flex-shrink-0 relative group cursor-pointer" style="width: 44px;">
+          <div class="absolute -top-8 left-1/2 -translate-x-1/2 text-sm font-bold opacity-0 group-hover:opacity-100 transition-opacity z-10" style="color: #A5B4FC;">
+            43.2
+          </div>
+          <div class="rounded-t-lg transition-all" style="height: 158.78963110362307px; background: linear-gradient(to top, #A5B4FC, #A5B4FCdd);"></div>
+          <div class="absolute -bottom-20 left-1/2 -translate-x-1/2 w-48 text-center opacity-0 group-hover:opacity-100 transition-opacity z-20">
+            <div class="bg-zinc-900/95 backdrop-blur rounded-lg px-3 py-2 border border-zinc-700 shadow-xl text-xs">
+              <div class="font-semibold mb-1">#12 Kimi K3.1 Pro (max)</div>
+              <div class="text-zinc-400">评分: 43.2</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bar-item flex-shrink-0 relative group cursor-pointer" style="width: 44px;">
+          <div class="absolute -top-8 left-1/2 -translate-x-1/2 text-sm font-bold opacity-0 group-hover:opacity-100 transition-opacity z-10" style="color: #0668E1;">
+            40.3
+          </div>
+          <div class="rounded-t-lg transition-all" style="height: 148.3139122209668px; background: linear-gradient(to top, #0668E1, #0668E1dd);"></div>
+          <div class="absolute -bottom-20 left-1/2 -translate-x-1/2 w-48 text-center opacity-0 group-hover:opacity-100 transition-opacity z-20">
+            <div class="bg-zinc-900/95 backdrop-blur rounded-lg px-3 py-2 border border-zinc-700 shadow-xl text-xs">
+              <div class="font-semibold mb-1">#13 Muse Wonder (max)</div>
+              <div class="text-zinc-400">评分: 40.3</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bar-item flex-shrink-0 relative group cursor-pointer" style="width: 44px;">
+          <div class="absolute -top-8 left-1/2 -translate-x-1/2 text-sm font-bold opacity-0 group-hover:opacity-100 transition-opacity z-10" style="color: #4D6BFE;">
+            39.6
+          </div>
+          <div class="rounded-t-lg transition-all" style="height: 145.57172576295767px; background: linear-gradient(to top, #4D6BFE, #4D6BFEdd);"></div>
+          <div class="absolute -bottom-20 left-1/2 -translate-x-1/2 w-48 text-center opacity-0 group-hover:opacity-100 transition-opacity z-20">
+            <div class="bg-zinc-900/95 backdrop-blur rounded-lg px-3 py-2 border border-zinc-700 shadow-xl text-xs">
+              <div class="font-semibold mb-1">#14 DeepSeek V4.1 Flash 1214 (max)</div>
+              <div class="text-zinc-400">评分: 39.6</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bar-item flex-shrink-0 relative group cursor-pointer" style="width: 44px;">
+          <div class="absolute -top-8 left-1/2 -translate-x-1/2 text-sm font-bold opacity-0 group-hover:opacity-100 transition-opacity z-10" style="color: #FF6A00;">
+            39.4
+          </div>
+          <div class="rounded-t-lg transition-all" style="height: 145.1099729111126px; background: linear-gradient(to top, #FF6A00, #FF6A00dd);"></div>
+          <div class="absolute -bottom-20 left-1/2 -translate-x-1/2 w-48 text-center opacity-0 group-hover:opacity-100 transition-opacity z-20">
+            <div class="bg-zinc-900/95 backdrop-blur rounded-lg px-3 py-2 border border-zinc-700 shadow-xl text-xs">
+              <div class="font-semibold mb-1">#15 Qwen4 Max</div>
+              <div class="text-zinc-400">评分: 39.4</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bar-item flex-shrink-0 relative group cursor-pointer" style="width: 44px;">
+          <div class="absolute -top-8 left-1/2 -translate-x-1/2 text-sm font-bold opacity-0 group-hover:opacity-100 transition-opacity z-10" style="color: #0668E1;">
+            37.4
+          </div>
+          <div class="rounded-t-lg transition-all" style="height: 137.50742376555465px; background: linear-gradient(to top, #0668E1, #0668E1dd);"></div>
+          <div class="absolute -bottom-20 left-1/2 -translate-x-1/2 w-48 text-center opacity-0 group-hover:opacity-100 transition-opacity z-20">
+            <div class="bg-zinc-900/95 backdrop-blur rounded-lg px-3 py-2 border border-zinc-700 shadow-xl text-xs">
+              <div class="font-semibold mb-1">#16 Muse Ember 1.1 (max)</div>
+              <div class="text-zinc-400">评分: 37.4</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bar-item flex-shrink-0 relative group cursor-pointer" style="width: 44px;">
+          <div class="absolute -top-8 left-1/2 -translate-x-1/2 text-sm font-bold opacity-0 group-hover:opacity-100 transition-opacity z-10" style="color: #3B82F6;">
+            37.2
+          </div>
+          <div class="rounded-t-lg transition-all" style="height: 136.77082678595795px; background: linear-gradient(to top, #3B82F6, #3B82F6dd);"></div>
+          <div class="absolute -bottom-20 left-1/2 -translate-x-1/2 w-48 text-center opacity-0 group-hover:opacity-100 transition-opacity z-20">
+            <div class="bg-zinc-900/95 backdrop-blur rounded-lg px-3 py-2 border border-zinc-700 shadow-xl text-xs">
+              <div class="font-semibold mb-1">#17 GLM-5.4 (max)</div>
+              <div class="text-zinc-400">评分: 37.2</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bar-item flex-shrink-0 relative group cursor-pointer" style="width: 44px;">
+          <div class="absolute -top-8 left-1/2 -translate-x-1/2 text-sm font-bold opacity-0 group-hover:opacity-100 transition-opacity z-10" style="color: #F54E00;">
+            36.7
+          </div>
+          <div class="rounded-t-lg transition-all" style="height: 135.1659136865569px; background: linear-gradient(to top, #F54E00, #F54E00dd);"></div>
+          <div class="absolute -bottom-20 left-1/2 -translate-x-1/2 w-48 text-center opacity-0 group-hover:opacity-100 transition-opacity z-20">
+            <div class="bg-zinc-900/95 backdrop-blur rounded-lg px-3 py-2 border border-zinc-700 shadow-xl text-xs">
+              <div class="font-semibold mb-1">#18 Mistral 5 Flash (max)</div>
+              <div class="text-zinc-400">评分: 36.7</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bar-item flex-shrink-0 relative group cursor-pointer" style="width: 44px;">
+          <div class="absolute -top-8 left-1/2 -translate-x-1/2 text-sm font-bold opacity-0 group-hover:opacity-100 transition-opacity z-10" style="color: #34D399;">
+            35.1
+          </div>
+          <div class="rounded-t-lg transition-all" style="height: 129.04906813920655px; background: linear-gradient(to top, #34D399, #34D399dd);"></div>
+          <div class="absolute -bottom-20 left-1/2 -translate-x-1/2 w-48 text-center opacity-0 group-hover:opacity-100 transition-opacity z-20">
+            <div class="bg-zinc-900/95 backdrop-blur rounded-lg px-3 py-2 border border-zinc-700 shadow-xl text-xs">
+              <div class="font-semibold mb-1">#19 Amazon Ergo</div>
+              <div class="text-zinc-400">评分: 35.1</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bar-item flex-shrink-0 relative group cursor-pointer" style="width: 44px;">
+          <div class="absolute -top-8 left-1/2 -translate-x-1/2 text-sm font-bold opacity-0 group-hover:opacity-100 transition-opacity z-10" style="color: #A1A1AA;">
+            34.4
+          </div>
+          <div class="rounded-t-lg transition-all" style="height: 126.54088551687346px; background: linear-gradient(to top, #A1A1AA, #A1A1AAdd);"></div>
+          <div class="absolute -bottom-20 left-1/2 -translate-x-1/2 w-48 text-center opacity-0 group-hover:opacity-100 transition-opacity z-20">
+            <div class="bg-zinc-900/95 backdrop-blur rounded-lg px-3 py-2 border border-zinc-700 shadow-xl text-xs">
+              <div class="font-semibold mb-1">#20 Grok 4.7 (xhigh)</div>
+              <div class="text-zinc-400">评分: 34.4</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bar-item flex-shrink-0 relative group cursor-pointer" style="width: 44px;">
+          <div class="absolute -top-8 left-1/2 -translate-x-1/2 text-sm font-bold opacity-0 group-hover:opacity-100 transition-opacity z-10" style="color: #D4A27F;">
+            34.2
+          </div>
+          <div class="rounded-t-lg transition-all" style="height: 125.65711631358108px; background: linear-gradient(to top, #D4A27F, #D4A27Fdd);"></div>
+          <div class="absolute -bottom-20 left-1/2 -translate-x-1/2 w-48 text-center opacity-0 group-hover:opacity-100 transition-opacity z-20">
+            <div class="bg-zinc-900/95 backdrop-blur rounded-lg px-3 py-2 border border-zinc-700 shadow-xl text-xs">
+              <div class="font-semibold mb-1">#21 Claude Haiku 5.5 (max)</div>
+              <div class="text-zinc-400">评分: 34.2</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bar-item flex-shrink-0 relative group cursor-pointer" style="width: 44px;">
+          <div class="absolute -top-8 left-1/2 -translate-x-1/2 text-sm font-bold opacity-0 group-hover:opacity-100 transition-opacity z-10" style="color: #60A5FA;">
+            32.2
+          </div>
+          <div class="rounded-t-lg transition-all" style="height: 118.53434861727098px; background: linear-gradient(to top, #60A5FA, #60A5FAdd);"></div>
+          <div class="absolute -bottom-20 left-1/2 -translate-x-1/2 w-48 text-center opacity-0 group-hover:opacity-100 transition-opacity z-20">
+            <div class="bg-zinc-900/95 backdrop-blur rounded-lg px-3 py-2 border border-zinc-700 shadow-xl text-xs">
+              <div class="font-semibold mb-1">#22 Tencent Hy4</div>
+              <div class="text-zinc-400">评分: 32.2</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bar-item flex-shrink-0 relative group cursor-pointer" style="width: 44px;">
+          <div class="absolute -top-8 left-1/2 -translate-x-1/2 text-sm font-bold opacity-0 group-hover:opacity-100 transition-opacity z-10" style="color: #0668E1;">
+            31.0
+          </div>
+          <div class="rounded-t-lg transition-all" style="height: 113.8976877097396px; background: linear-gradient(to top, #0668E1, #0668E1dd);"></div>
+          <div class="absolute -bottom-20 left-1/2 -translate-x-1/2 w-48 text-center opacity-0 group-hover:opacity-100 transition-opacity z-20">
+            <div class="bg-zinc-900/95 backdrop-blur rounded-lg px-3 py-2 border border-zinc-700 shadow-xl text-xs">
+              <div class="font-semibold mb-1">#23 Muse Glimmer 1.5 (xhigh)</div>
+              <div class="text-zinc-400">评分: 31.0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bar-item flex-shrink-0 relative group cursor-pointer" style="width: 44px;">
+          <div class="absolute -top-8 left-1/2 -translate-x-1/2 text-sm font-bold opacity-0 group-hover:opacity-100 transition-opacity z-10" style="color: #D4D4D8;">
+            27.9
+          </div>
+          <div class="rounded-t-lg transition-all" style="height: 102.58897404096602px; background: linear-gradient(to top, #D4D4D8, #D4D4D8dd);"></div>
+          <div class="absolute -bottom-20 left-1/2 -translate-x-1/2 w-48 text-center opacity-0 group-hover:opacity-100 transition-opacity z-20">
+            <div class="bg-zinc-900/95 backdrop-blur rounded-lg px-3 py-2 border border-zinc-700 shadow-xl text-xs">
+              <div class="font-semibold mb-1">#24 Inkling 2 Small</div>
+              <div class="text-zinc-400">评分: 27.9</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="mt-6 text-sm text-zinc-500">
+        <strong class="text-violet-400">特点：</strong>最节省纵向空间，悬停显示完整信息和分数，适合快速浏览排名变化
+      </div>
+    </div>
+  </section>
+
+  <!-- 方案 B：渐变胶囊柱 -->
+  <section class="mb-16">
+    <h2 class="text-2xl font-semibold mb-4 text-blue-400">方案 B：渐变胶囊柱 + 品牌色光晕</h2>
+    <div class="rounded-xl border border-zinc-800 bg-gradient-to-b from-[#0f0f10] to-[#1a1a1c] p-6">
+      <div class="flex items-end gap-3 h-80 overflow-x-auto pb-6">
+
+        <div class="flex-1 min-w-[48px] relative group cursor-pointer">
+          <div class="absolute inset-0 rounded-full opacity-0 group-hover:opacity-30 transition-opacity blur-xl" style="background: #D4A27F;"></div>
+          <div class="relative mx-auto w-8 rounded-full shadow-lg transition-transform group-hover:scale-105" 
+               style="height: 220.0px; margin-top: 40.0px; background: linear-gradient(135deg, #D4A27F, #D4A27Fcc); box-shadow: 0 8px 32px #D4A27F40;">
+            <div class="absolute -top-10 left-1/2 -translate-x-1/2 text-base font-bold" style="color: #D4A27F;">
+              65.2
+            </div>
+            <div class="absolute -bottom-24 left-1/2 -translate-x-1/2 w-52 opacity-0 group-hover:opacity-100 transition-opacity z-30">
+              <div class="bg-zinc-900/98 backdrop-blur-xl rounded-xl px-4 py-3 border border-zinc-700 shadow-2xl">
+                <div class="text-sm font-bold mb-1">#1</div>
+                <div class="text-xs text-zinc-300 leading-relaxed">Claude Opus 5.6 (max)</div>
+                <div class="text-xs mt-2 pt-2 border-t border-zinc-800" style="color: #D4A27F;">
+                  综合评分 65.2
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex-1 min-w-[48px] relative group cursor-pointer">
+          <div class="absolute inset-0 rounded-full opacity-0 group-hover:opacity-30 transition-opacity blur-xl" style="background: #D4A27F;"></div>
+          <div class="relative mx-auto w-8 rounded-full shadow-lg transition-transform group-hover:scale-105" 
+               style="height: 208.72203919380286px; margin-top: 51.27796080619714px; background: linear-gradient(135deg, #D4A27F, #D4A27Fcc); box-shadow: 0 8px 32px #D4A27F40;">
+            <div class="absolute -top-10 left-1/2 -translate-x-1/2 text-base font-bold" style="color: #D4A27F;">
+              61.9
+            </div>
+            <div class="absolute -bottom-24 left-1/2 -translate-x-1/2 w-52 opacity-0 group-hover:opacity-100 transition-opacity z-30">
+              <div class="bg-zinc-900/98 backdrop-blur-xl rounded-xl px-4 py-3 border border-zinc-700 shadow-2xl">
+                <div class="text-sm font-bold mb-1">#2</div>
+                <div class="text-xs text-zinc-300 leading-relaxed">Claude Fable 5.2 (max)</div>
+                <div class="text-xs mt-2 pt-2 border-t border-zinc-800" style="color: #D4A27F;">
+                  综合评分 61.9
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex-1 min-w-[48px] relative group cursor-pointer">
+          <div class="absolute inset-0 rounded-full opacity-0 group-hover:opacity-30 transition-opacity blur-xl" style="background: #10A37F;"></div>
+          <div class="relative mx-auto w-8 rounded-full shadow-lg transition-transform group-hover:scale-105" 
+               style="height: 207.28021131478457px; margin-top: 52.719788685215434px; background: linear-gradient(135deg, #10A37F, #10A37Fcc); box-shadow: 0 8px 32px #10A37F40;">
+            <div class="absolute -top-10 left-1/2 -translate-x-1/2 text-base font-bold" style="color: #10A37F;">
+              61.5
+            </div>
+            <div class="absolute -bottom-24 left-1/2 -translate-x-1/2 w-52 opacity-0 group-hover:opacity-100 transition-opacity z-30">
+              <div class="bg-zinc-900/98 backdrop-blur-xl rounded-xl px-4 py-3 border border-zinc-700 shadow-2xl">
+                <div class="text-sm font-bold mb-1">#3</div>
+                <div class="text-xs text-zinc-300 leading-relaxed">GPT-6.3 Astra (max)</div>
+                <div class="text-xs mt-2 pt-2 border-t border-zinc-800" style="color: #10A37F;">
+                  综合评分 61.5
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex-1 min-w-[48px] relative group cursor-pointer">
+          <div class="absolute inset-0 rounded-full opacity-0 group-hover:opacity-30 transition-opacity blur-xl" style="background: #4285F4;"></div>
+          <div class="relative mx-auto w-8 rounded-full shadow-lg transition-transform group-hover:scale-105" 
+               style="height: 200.3061488861669px; margin-top: 59.69385111383309px; background: linear-gradient(135deg, #4285F4, #4285F4cc); box-shadow: 0 8px 32px #4285F440;">
+            <div class="absolute -top-10 left-1/2 -translate-x-1/2 text-base font-bold" style="color: #4285F4;">
+              59.4
+            </div>
+            <div class="absolute -bottom-24 left-1/2 -translate-x-1/2 w-52 opacity-0 group-hover:opacity-100 transition-opacity z-30">
+              <div class="bg-zinc-900/98 backdrop-blur-xl rounded-xl px-4 py-3 border border-zinc-700 shadow-2xl">
+                <div class="text-sm font-bold mb-1">#4</div>
+                <div class="text-xs text-zinc-300 leading-relaxed">Gemini 4 Neon (xhigh)</div>
+                <div class="text-xs mt-2 pt-2 border-t border-zinc-800" style="color: #4285F4;">
+                  综合评分 59.4
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex-1 min-w-[48px] relative group cursor-pointer">
+          <div class="absolute inset-0 rounded-full opacity-0 group-hover:opacity-30 transition-opacity blur-xl" style="background: #D4A27F;"></div>
+          <div class="relative mx-auto w-8 rounded-full shadow-lg transition-transform group-hover:scale-105" 
+               style="height: 200.02925047945953px; margin-top: 59.970749520540465px; background: linear-gradient(135deg, #D4A27F, #D4A27Fcc); box-shadow: 0 8px 32px #D4A27F40;">
+            <div class="absolute -top-10 left-1/2 -translate-x-1/2 text-base font-bold" style="color: #D4A27F;">
+              59.3
+            </div>
+            <div class="absolute -bottom-24 left-1/2 -translate-x-1/2 w-52 opacity-0 group-hover:opacity-100 transition-opacity z-30">
+              <div class="bg-zinc-900/98 backdrop-blur-xl rounded-xl px-4 py-3 border border-zinc-700 shadow-2xl">
+                <div class="text-sm font-bold mb-1">#5</div>
+                <div class="text-xs text-zinc-300 leading-relaxed">Claude Sonnet 5.6 (max)</div>
+                <div class="text-xs mt-2 pt-2 border-t border-zinc-800" style="color: #D4A27F;">
+                  综合评分 59.3
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex-1 min-w-[48px] relative group cursor-pointer">
+          <div class="absolute inset-0 rounded-full opacity-0 group-hover:opacity-30 transition-opacity blur-xl" style="background: #4285F4;"></div>
+          <div class="relative mx-auto w-8 rounded-full shadow-lg transition-transform group-hover:scale-105" 
+               style="height: 186.56375853330616px; margin-top: 73.43624146669384px; background: linear-gradient(135deg, #4285F4, #4285F4cc); box-shadow: 0 8px 32px #4285F440;">
+            <div class="absolute -top-10 left-1/2 -translate-x-1/2 text-base font-bold" style="color: #4285F4;">
+              55.3
+            </div>
+            <div class="absolute -bottom-24 left-1/2 -translate-x-1/2 w-52 opacity-0 group-hover:opacity-100 transition-opacity z-30">
+              <div class="bg-zinc-900/98 backdrop-blur-xl rounded-xl px-4 py-3 border border-zinc-700 shadow-2xl">
+                <div class="text-sm font-bold mb-1">#6</div>
+                <div class="text-xs text-zinc-300 leading-relaxed">Gemini 4 Carbon (high)</div>
+                <div class="text-xs mt-2 pt-2 border-t border-zinc-800" style="color: #4285F4;">
+                  综合评分 55.3
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex-1 min-w-[48px] relative group cursor-pointer">
+          <div class="absolute inset-0 rounded-full opacity-0 group-hover:opacity-30 transition-opacity blur-xl" style="background: #4285F4;"></div>
+          <div class="relative mx-auto w-8 rounded-full shadow-lg transition-transform group-hover:scale-105" 
+               style="height: 186.54925593709615px; margin-top: 73.45074406290385px; background: linear-gradient(135deg, #4285F4, #4285F4cc); box-shadow: 0 8px 32px #4285F440;">
+            <div class="absolute -top-10 left-1/2 -translate-x-1/2 text-base font-bold" style="color: #4285F4;">
+              55.3
+            </div>
+            <div class="absolute -bottom-24 left-1/2 -translate-x-1/2 w-52 opacity-0 group-hover:opacity-100 transition-opacity z-30">
+              <div class="bg-zinc-900/98 backdrop-blur-xl rounded-xl px-4 py-3 border border-zinc-700 shadow-2xl">
+                <div class="text-sm font-bold mb-1">#7</div>
+                <div class="text-xs text-zinc-300 leading-relaxed">Gemini Helium (xhigh)</div>
+                <div class="text-xs mt-2 pt-2 border-t border-zinc-800" style="color: #4285F4;">
+                  综合评分 55.3
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex-1 min-w-[48px] relative group cursor-pointer">
+          <div class="absolute inset-0 rounded-full opacity-0 group-hover:opacity-30 transition-opacity blur-xl" style="background: #10A37F;"></div>
+          <div class="relative mx-auto w-8 rounded-full shadow-lg transition-transform group-hover:scale-105" 
+               style="height: 181.4811044662171px; margin-top: 78.51889553378291px; background: linear-gradient(135deg, #10A37F, #10A37Fcc); box-shadow: 0 8px 32px #10A37F40;">
+            <div class="absolute -top-10 left-1/2 -translate-x-1/2 text-base font-bold" style="color: #10A37F;">
+              53.8
+            </div>
+            <div class="absolute -bottom-24 left-1/2 -translate-x-1/2 w-52 opacity-0 group-hover:opacity-100 transition-opacity z-30">
+              <div class="bg-zinc-900/98 backdrop-blur-xl rounded-xl px-4 py-3 border border-zinc-700 shadow-2xl">
+                <div class="text-sm font-bold mb-1">#8</div>
+                <div class="text-xs text-zinc-300 leading-relaxed">GPT-6.2 Sol (max)</div>
+                <div class="text-xs mt-2 pt-2 border-t border-zinc-800" style="color: #10A37F;">
+                  综合评分 53.8
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex-1 min-w-[48px] relative group cursor-pointer">
+          <div class="absolute inset-0 rounded-full opacity-0 group-hover:opacity-30 transition-opacity blur-xl" style="background: #10A37F;"></div>
+          <div class="relative mx-auto w-8 rounded-full shadow-lg transition-transform group-hover:scale-105" 
+               style="height: 158.71000479842772px; margin-top: 101.28999520157228px; background: linear-gradient(135deg, #10A37F, #10A37Fcc); box-shadow: 0 8px 32px #10A37F40;">
+            <div class="absolute -top-10 left-1/2 -translate-x-1/2 text-base font-bold" style="color: #10A37F;">
+              47.1
+            </div>
+            <div class="absolute -bottom-24 left-1/2 -translate-x-1/2 w-52 opacity-0 group-hover:opacity-100 transition-opacity z-30">
+              <div class="bg-zinc-900/98 backdrop-blur-xl rounded-xl px-4 py-3 border border-zinc-700 shadow-2xl">
+                <div class="text-sm font-bold mb-1">#9</div>
+                <div class="text-xs text-zinc-300 leading-relaxed">GPT-6.1 Terra (max)</div>
+                <div class="text-xs mt-2 pt-2 border-t border-zinc-800" style="color: #10A37F;">
+                  综合评分 47.1
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex-1 min-w-[48px] relative group cursor-pointer">
+          <div class="absolute inset-0 rounded-full opacity-0 group-hover:opacity-30 transition-opacity blur-xl" style="background: #0668E1;"></div>
+          <div class="relative mx-auto w-8 rounded-full shadow-lg transition-transform group-hover:scale-105" 
+               style="height: 156.79431301998937px; margin-top: 103.20568698001063px; background: linear-gradient(135deg, #0668E1, #0668E1cc); box-shadow: 0 8px 32px #0668E140;">
+            <div class="absolute -top-10 left-1/2 -translate-x-1/2 text-base font-bold" style="color: #0668E1;">
+              46.5
+            </div>
+            <div class="absolute -bottom-24 left-1/2 -translate-x-1/2 w-52 opacity-0 group-hover:opacity-100 transition-opacity z-30">
+              <div class="bg-zinc-900/98 backdrop-blur-xl rounded-xl px-4 py-3 border border-zinc-700 shadow-2xl">
+                <div class="text-sm font-bold mb-1">#10</div>
+                <div class="text-xs text-zinc-300 leading-relaxed">Muse Wonder Full (max)</div>
+                <div class="text-xs mt-2 pt-2 border-t border-zinc-800" style="color: #0668E1;">
+                  综合评分 46.5
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex-1 min-w-[48px] relative group cursor-pointer">
+          <div class="absolute inset-0 rounded-full opacity-0 group-hover:opacity-30 transition-opacity blur-xl" style="background: #F59E0B;"></div>
+          <div class="relative mx-auto w-8 rounded-full shadow-lg transition-transform group-hover:scale-105" 
+               style="height: 146.35413009717968px; margin-top: 113.64586990282032px; background: linear-gradient(135deg, #F59E0B, #F59E0Bcc); box-shadow: 0 8px 32px #F59E0B40;">
+            <div class="absolute -top-10 left-1/2 -translate-x-1/2 text-base font-bold" style="color: #F59E0B;">
+              43.4
+            </div>
+            <div class="absolute -bottom-24 left-1/2 -translate-x-1/2 w-52 opacity-0 group-hover:opacity-100 transition-opacity z-30">
+              <div class="bg-zinc-900/98 backdrop-blur-xl rounded-xl px-4 py-3 border border-zinc-700 shadow-2xl">
+                <div class="text-sm font-bold mb-1">#11</div>
+                <div class="text-xs text-zinc-300 leading-relaxed">MiniMax-M4 (max)</div>
+                <div class="text-xs mt-2 pt-2 border-t border-zinc-800" style="color: #F59E0B;">
+                  综合评分 43.4
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex-1 min-w-[48px] relative group cursor-pointer">
+          <div class="absolute inset-0 rounded-full opacity-0 group-hover:opacity-30 transition-opacity blur-xl" style="background: #A5B4FC;"></div>
+          <div class="relative mx-auto w-8 rounded-full shadow-lg transition-transform group-hover:scale-105" 
+               style="height: 145.5571618449878px; margin-top: 114.4428381550122px; background: linear-gradient(135deg, #A5B4FC, #A5B4FCcc); box-shadow: 0 8px 32px #A5B4FC40;">
+            <div class="absolute -top-10 left-1/2 -translate-x-1/2 text-base font-bold" style="color: #A5B4FC;">
+              43.2
+            </div>
+            <div class="absolute -bottom-24 left-1/2 -translate-x-1/2 w-52 opacity-0 group-hover:opacity-100 transition-opacity z-30">
+              <div class="bg-zinc-900/98 backdrop-blur-xl rounded-xl px-4 py-3 border border-zinc-700 shadow-2xl">
+                <div class="text-sm font-bold mb-1">#12</div>
+                <div class="text-xs text-zinc-300 leading-relaxed">Kimi K3.1 Pro (max)</div>
+                <div class="text-xs mt-2 pt-2 border-t border-zinc-800" style="color: #A5B4FC;">
+                  综合评分 43.2
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="mt-6 text-sm text-zinc-500">
+        <strong class="text-blue-400">特点：</strong>现代感强，渐变色 + 阴影营造立体感，悬停时光晕扩散动效优雅
+      </div>
+    </div>
+  </section>
+
+  <!-- 方案 C：卡片网格 -->
+  <section class="mb-16">
+    <h2 class="text-2xl font-semibold mb-4 text-emerald-400">方案 C：卡片网格布局</h2>
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4">
+
+      <div class="card-item group rounded-xl border border-zinc-800 bg-[#0f0f10] p-4 hover:border-current cursor-pointer" style="border-color: #D4A27F80;">
+        <div class="flex items-start justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold text-sm" style="background: #D4A27F;">
+              #1
+            </div>
+          </div>
+          <div class="text-3xl font-bold" style="color: #D4A27F;">
+            65
+          </div>
+        </div>
+        <div class="font-semibold text-sm mb-2 leading-tight text-zinc-100 group-hover:text-current transition-colors">
+          Claude Opus 5.6 (max)
+        </div>
+        <div class="mt-3 h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+          <div class="h-full rounded-full transition-all duration-500" style="width: 100.0%; background: linear-gradient(to right, #D4A27F, #D4A27Fcc);"></div>
+        </div>
+      </div>
+
+      <div class="card-item group rounded-xl border border-zinc-800 bg-[#0f0f10] p-4 hover:border-current cursor-pointer" style="border-color: #D4A27F80;">
+        <div class="flex items-start justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold text-sm" style="background: #D4A27F;">
+              #2
+            </div>
+          </div>
+          <div class="text-3xl font-bold" style="color: #D4A27F;">
+            62
+          </div>
+        </div>
+        <div class="font-semibold text-sm mb-2 leading-tight text-zinc-100 group-hover:text-current transition-colors">
+          Claude Fable 5.2 (max)
+        </div>
+        <div class="mt-3 h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+          <div class="h-full rounded-full transition-all duration-500" style="width: 94.87365417900129%; background: linear-gradient(to right, #D4A27F, #D4A27Fcc);"></div>
+        </div>
+      </div>
+
+      <div class="card-item group rounded-xl border border-zinc-800 bg-[#0f0f10] p-4 hover:border-current cursor-pointer" style="border-color: #10A37F80;">
+        <div class="flex items-start justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold text-sm" style="background: #10A37F;">
+              #3
+            </div>
+          </div>
+          <div class="text-3xl font-bold" style="color: #10A37F;">
+            61
+          </div>
+        </div>
+        <div class="font-semibold text-sm mb-2 leading-tight text-zinc-100 group-hover:text-current transition-colors">
+          GPT-6.3 Astra (max)
+        </div>
+        <div class="mt-3 h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+          <div class="h-full rounded-full transition-all duration-500" style="width: 94.21827787035662%; background: linear-gradient(to right, #10A37F, #10A37Fcc);"></div>
+        </div>
+      </div>
+
+      <div class="card-item group rounded-xl border border-zinc-800 bg-[#0f0f10] p-4 hover:border-current cursor-pointer" style="border-color: #4285F480;">
+        <div class="flex items-start justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold text-sm" style="background: #4285F4;">
+              #4
+            </div>
+          </div>
+          <div class="text-3xl font-bold" style="color: #4285F4;">
+            59
+          </div>
+        </div>
+        <div class="font-semibold text-sm mb-2 leading-tight text-zinc-100 group-hover:text-current transition-colors">
+          Gemini 4 Neon (xhigh)
+        </div>
+        <div class="mt-3 h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+          <div class="h-full rounded-full transition-all duration-500" style="width: 91.04824949371223%; background: linear-gradient(to right, #4285F4, #4285F4cc);"></div>
+        </div>
+      </div>
+
+      <div class="card-item group rounded-xl border border-zinc-800 bg-[#0f0f10] p-4 hover:border-current cursor-pointer" style="border-color: #D4A27F80;">
+        <div class="flex items-start justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold text-sm" style="background: #D4A27F;">
+              #5
+            </div>
+          </div>
+          <div class="text-3xl font-bold" style="color: #D4A27F;">
+            59
+          </div>
+        </div>
+        <div class="font-semibold text-sm mb-2 leading-tight text-zinc-100 group-hover:text-current transition-colors">
+          Claude Sonnet 5.6 (max)
+        </div>
+        <div class="mt-3 h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+          <div class="h-full rounded-full transition-all duration-500" style="width: 90.92238658157251%; background: linear-gradient(to right, #D4A27F, #D4A27Fcc);"></div>
+        </div>
+      </div>
+
+      <div class="card-item group rounded-xl border border-zinc-800 bg-[#0f0f10] p-4 hover:border-current cursor-pointer" style="border-color: #4285F480;">
+        <div class="flex items-start justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold text-sm" style="background: #4285F4;">
+              #6
+            </div>
+          </div>
+          <div class="text-3xl font-bold" style="color: #4285F4;">
+            55
+          </div>
+        </div>
+        <div class="font-semibold text-sm mb-2 leading-tight text-zinc-100 group-hover:text-current transition-colors">
+          Gemini 4 Carbon (high)
+        </div>
+        <div class="mt-3 h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+          <div class="h-full rounded-full transition-all duration-500" style="width: 84.80170842423007%; background: linear-gradient(to right, #4285F4, #4285F4cc);"></div>
+        </div>
+      </div>
+
+      <div class="card-item group rounded-xl border border-zinc-800 bg-[#0f0f10] p-4 hover:border-current cursor-pointer" style="border-color: #4285F480;">
+        <div class="flex items-start justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold text-sm" style="background: #4285F4;">
+              #7
+            </div>
+          </div>
+          <div class="text-3xl font-bold" style="color: #4285F4;">
+            55
+          </div>
+        </div>
+        <div class="font-semibold text-sm mb-2 leading-tight text-zinc-100 group-hover:text-current transition-colors">
+          Gemini Helium (xhigh)
+        </div>
+        <div class="mt-3 h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+          <div class="h-full rounded-full transition-all duration-500" style="width: 84.7951163350437%; background: linear-gradient(to right, #4285F4, #4285F4cc);"></div>
+        </div>
+      </div>
+
+      <div class="card-item group rounded-xl border border-zinc-800 bg-[#0f0f10] p-4 hover:border-current cursor-pointer" style="border-color: #10A37F80;">
+        <div class="flex items-start justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold text-sm" style="background: #10A37F;">
+              #8
+            </div>
+          </div>
+          <div class="text-3xl font-bold" style="color: #10A37F;">
+            54
+          </div>
+        </div>
+        <div class="font-semibold text-sm mb-2 leading-tight text-zinc-100 group-hover:text-current transition-colors">
+          GPT-6.2 Sol (max)
+        </div>
+        <div class="mt-3 h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+          <div class="h-full rounded-full transition-all duration-500" style="width: 82.49141112100777%; background: linear-gradient(to right, #10A37F, #10A37Fcc);"></div>
+        </div>
+      </div>
+
+      <div class="card-item group rounded-xl border border-zinc-800 bg-[#0f0f10] p-4 hover:border-current cursor-pointer" style="border-color: #10A37F80;">
+        <div class="flex items-start justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold text-sm" style="background: #10A37F;">
+              #9
+            </div>
+          </div>
+          <div class="text-3xl font-bold" style="color: #10A37F;">
+            47
+          </div>
+        </div>
+        <div class="font-semibold text-sm mb-2 leading-tight text-zinc-100 group-hover:text-current transition-colors">
+          GPT-6.1 Terra (max)
+        </div>
+        <div class="mt-3 h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+          <div class="h-full rounded-full transition-all duration-500" style="width: 72.1409112720126%; background: linear-gradient(to right, #10A37F, #10A37Fcc);"></div>
+        </div>
+      </div>
+
+      <div class="card-item group rounded-xl border border-zinc-800 bg-[#0f0f10] p-4 hover:border-current cursor-pointer" style="border-color: #0668E180;">
+        <div class="flex items-start justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold text-sm" style="background: #0668E1;">
+              #10
+            </div>
+          </div>
+          <div class="text-3xl font-bold" style="color: #0668E1;">
+            46
+          </div>
+        </div>
+        <div class="font-semibold text-sm mb-2 leading-tight text-zinc-100 group-hover:text-current transition-colors">
+          Muse Wonder Full (max)
+        </div>
+        <div class="mt-3 h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+          <div class="h-full rounded-full transition-all duration-500" style="width: 71.27014228181335%; background: linear-gradient(to right, #0668E1, #0668E1cc);"></div>
+        </div>
+      </div>
+
+      <div class="card-item group rounded-xl border border-zinc-800 bg-[#0f0f10] p-4 hover:border-current cursor-pointer" style="border-color: #F59E0B80;">
+        <div class="flex items-start justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold text-sm" style="background: #F59E0B;">
+              #11
+            </div>
+          </div>
+          <div class="text-3xl font-bold" style="color: #F59E0B;">
+            43
+          </div>
+        </div>
+        <div class="font-semibold text-sm mb-2 leading-tight text-zinc-100 group-hover:text-current transition-colors">
+          MiniMax-M4 (max)
+        </div>
+        <div class="mt-3 h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+          <div class="h-full rounded-full transition-all duration-500" style="width: 66.52460458962712%; background: linear-gradient(to right, #F59E0B, #F59E0Bcc);"></div>
+        </div>
+      </div>
+
+      <div class="card-item group rounded-xl border border-zinc-800 bg-[#0f0f10] p-4 hover:border-current cursor-pointer" style="border-color: #A5B4FC80;">
+        <div class="flex items-start justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold text-sm" style="background: #A5B4FC;">
+              #12
+            </div>
+          </div>
+          <div class="text-3xl font-bold" style="color: #A5B4FC;">
+            43
+          </div>
+        </div>
+        <div class="font-semibold text-sm mb-2 leading-tight text-zinc-100 group-hover:text-current transition-colors">
+          Kimi K3.1 Pro (max)
+        </div>
+        <div class="mt-3 h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+          <div class="h-full rounded-full transition-all duration-500" style="width: 66.16234629317628%; background: linear-gradient(to right, #A5B4FC, #A5B4FCcc);"></div>
+        </div>
+      </div>
+
+      <div class="card-item group rounded-xl border border-zinc-800 bg-[#0f0f10] p-4 hover:border-current cursor-pointer" style="border-color: #0668E180;">
+        <div class="flex items-start justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold text-sm" style="background: #0668E1;">
+              #13
+            </div>
+          </div>
+          <div class="text-3xl font-bold" style="color: #0668E1;">
+            40
+          </div>
+        </div>
+        <div class="font-semibold text-sm mb-2 leading-tight text-zinc-100 group-hover:text-current transition-colors">
+          Muse Wonder (max)
+        </div>
+        <div class="mt-3 h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+          <div class="h-full rounded-full transition-all duration-500" style="width: 61.797463425402846%; background: linear-gradient(to right, #0668E1, #0668E1cc);"></div>
+        </div>
+      </div>
+
+      <div class="card-item group rounded-xl border border-zinc-800 bg-[#0f0f10] p-4 hover:border-current cursor-pointer" style="border-color: #4D6BFE80;">
+        <div class="flex items-start justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold text-sm" style="background: #4D6BFE;">
+              #14
+            </div>
+          </div>
+          <div class="text-3xl font-bold" style="color: #4D6BFE;">
+            40
+          </div>
+        </div>
+        <div class="font-semibold text-sm mb-2 leading-tight text-zinc-100 group-hover:text-current transition-colors">
+          DeepSeek V4.1 Flash 1214 (max)
+        </div>
+        <div class="mt-3 h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+          <div class="h-full rounded-full transition-all duration-500" style="width: 60.6548857345657%; background: linear-gradient(to right, #4D6BFE, #4D6BFEcc);"></div>
+        </div>
+      </div>
+
+      <div class="card-item group rounded-xl border border-zinc-800 bg-[#0f0f10] p-4 hover:border-current cursor-pointer" style="border-color: #FF6A0080;">
+        <div class="flex items-start justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold text-sm" style="background: #FF6A00;">
+              #15
+            </div>
+          </div>
+          <div class="text-3xl font-bold" style="color: #FF6A00;">
+            39
+          </div>
+        </div>
+        <div class="font-semibold text-sm mb-2 leading-tight text-zinc-100 group-hover:text-current transition-colors">
+          Qwen4 Max
+        </div>
+        <div class="mt-3 h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+          <div class="h-full rounded-full transition-all duration-500" style="width: 60.46248871296358%; background: linear-gradient(to right, #FF6A00, #FF6A00cc);"></div>
+        </div>
+      </div>
+
+      <div class="card-item group rounded-xl border border-zinc-800 bg-[#0f0f10] p-4 hover:border-current cursor-pointer" style="border-color: #0668E180;">
+        <div class="flex items-start justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold text-sm" style="background: #0668E1;">
+              #16
+            </div>
+          </div>
+          <div class="text-3xl font-bold" style="color: #0668E1;">
+            37
+          </div>
+        </div>
+        <div class="font-semibold text-sm mb-2 leading-tight text-zinc-100 group-hover:text-current transition-colors">
+          Muse Ember 1.1 (max)
+        </div>
+        <div class="mt-3 h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+          <div class="h-full rounded-full transition-all duration-500" style="width: 57.29475990231444%; background: linear-gradient(to right, #0668E1, #0668E1cc);"></div>
+        </div>
+      </div>
+
+      <div class="card-item group rounded-xl border border-zinc-800 bg-[#0f0f10] p-4 hover:border-current cursor-pointer" style="border-color: #3B82F680;">
+        <div class="flex items-start justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold text-sm" style="background: #3B82F6;">
+              #17
+            </div>
+          </div>
+          <div class="text-3xl font-bold" style="color: #3B82F6;">
+            37
+          </div>
+        </div>
+        <div class="font-semibold text-sm mb-2 leading-tight text-zinc-100 group-hover:text-current transition-colors">
+          GLM-5.4 (max)
+        </div>
+        <div class="mt-3 h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+          <div class="h-full rounded-full transition-all duration-500" style="width: 56.987844494149144%; background: linear-gradient(to right, #3B82F6, #3B82F6cc);"></div>
+        </div>
+      </div>
+
+      <div class="card-item group rounded-xl border border-zinc-800 bg-[#0f0f10] p-4 hover:border-current cursor-pointer" style="border-color: #F54E0080;">
+        <div class="flex items-start justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold text-sm" style="background: #F54E00;">
+              #18
+            </div>
+          </div>
+          <div class="text-3xl font-bold" style="color: #F54E00;">
+            37
+          </div>
+        </div>
+        <div class="font-semibold text-sm mb-2 leading-tight text-zinc-100 group-hover:text-current transition-colors">
+          Mistral 5 Flash (max)
+        </div>
+        <div class="mt-3 h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+          <div class="h-full rounded-full transition-all duration-500" style="width: 56.319130702732046%; background: linear-gradient(to right, #F54E00, #F54E00cc);"></div>
+        </div>
+      </div>
+
+      <div class="card-item group rounded-xl border border-zinc-800 bg-[#0f0f10] p-4 hover:border-current cursor-pointer" style="border-color: #34D39980;">
+        <div class="flex items-start justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold text-sm" style="background: #34D399;">
+              #19
+            </div>
+          </div>
+          <div class="text-3xl font-bold" style="color: #34D399;">
+            35
+          </div>
+        </div>
+        <div class="font-semibold text-sm mb-2 leading-tight text-zinc-100 group-hover:text-current transition-colors">
+          Amazon Ergo
+        </div>
+        <div class="mt-3 h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+          <div class="h-full rounded-full transition-all duration-500" style="width: 53.77044505800272%; background: linear-gradient(to right, #34D399, #34D399cc);"></div>
+        </div>
+      </div>
+
+      <div class="card-item group rounded-xl border border-zinc-800 bg-[#0f0f10] p-4 hover:border-current cursor-pointer" style="border-color: #A1A1AA80;">
+        <div class="flex items-start justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold text-sm" style="background: #A1A1AA;">
+              #20
+            </div>
+          </div>
+          <div class="text-3xl font-bold" style="color: #A1A1AA;">
+            34
+          </div>
+        </div>
+        <div class="font-semibold text-sm mb-2 leading-tight text-zinc-100 group-hover:text-current transition-colors">
+          Grok 4.7 (xhigh)
+        </div>
+        <div class="mt-3 h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+          <div class="h-full rounded-full transition-all duration-500" style="width: 52.72536896536394%; background: linear-gradient(to right, #A1A1AA, #A1A1AAcc);"></div>
+        </div>
+      </div>
+
+      <div class="card-item group rounded-xl border border-zinc-800 bg-[#0f0f10] p-4 hover:border-current cursor-pointer" style="border-color: #D4A27F80;">
+        <div class="flex items-start justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold text-sm" style="background: #D4A27F;">
+              #21
+            </div>
+          </div>
+          <div class="text-3xl font-bold" style="color: #D4A27F;">
+            34
+          </div>
+        </div>
+        <div class="font-semibold text-sm mb-2 leading-tight text-zinc-100 group-hover:text-current transition-colors">
+          Claude Haiku 5.5 (max)
+        </div>
+        <div class="mt-3 h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+          <div class="h-full rounded-full transition-all duration-500" style="width: 52.35713179732545%; background: linear-gradient(to right, #D4A27F, #D4A27Fcc);"></div>
+        </div>
+      </div>
+
+      <div class="card-item group rounded-xl border border-zinc-800 bg-[#0f0f10] p-4 hover:border-current cursor-pointer" style="border-color: #60A5FA80;">
+        <div class="flex items-start justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold text-sm" style="background: #60A5FA;">
+              #22
+            </div>
+          </div>
+          <div class="text-3xl font-bold" style="color: #60A5FA;">
+            32
+          </div>
+        </div>
+        <div class="font-semibold text-sm mb-2 leading-tight text-zinc-100 group-hover:text-current transition-colors">
+          Tencent Hy4
+        </div>
+        <div class="mt-3 h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+          <div class="h-full rounded-full transition-all duration-500" style="width: 49.38931192386291%; background: linear-gradient(to right, #60A5FA, #60A5FAcc);"></div>
+        </div>
+      </div>
+
+      <div class="card-item group rounded-xl border border-zinc-800 bg-[#0f0f10] p-4 hover:border-current cursor-pointer" style="border-color: #0668E180;">
+        <div class="flex items-start justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold text-sm" style="background: #0668E1;">
+              #23
+            </div>
+          </div>
+          <div class="text-3xl font-bold" style="color: #0668E1;">
+            31
+          </div>
+        </div>
+        <div class="font-semibold text-sm mb-2 leading-tight text-zinc-100 group-hover:text-current transition-colors">
+          Muse Glimmer 1.5 (xhigh)
+        </div>
+        <div class="mt-3 h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+          <div class="h-full rounded-full transition-all duration-500" style="width: 47.45736987905816%; background: linear-gradient(to right, #0668E1, #0668E1cc);"></div>
+        </div>
+      </div>
+
+      <div class="card-item group rounded-xl border border-zinc-800 bg-[#0f0f10] p-4 hover:border-current cursor-pointer" style="border-color: #D4D4D880;">
+        <div class="flex items-start justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold text-sm" style="background: #D4D4D8;">
+              #24
+            </div>
+          </div>
+          <div class="text-3xl font-bold" style="color: #D4D4D8;">
+            28
+          </div>
+        </div>
+        <div class="font-semibold text-sm mb-2 leading-tight text-zinc-100 group-hover:text-current transition-colors">
+          Inkling 2 Small
+        </div>
+        <div class="mt-3 h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+          <div class="h-full rounded-full transition-all duration-500" style="width: 42.745405850402506%; background: linear-gradient(to right, #D4D4D8, #D4D4D8cc);"></div>
+        </div>
+      </div>
+
+    </div>
+    <div class="mt-6 text-sm text-zinc-500">
+      <strong class="text-emerald-400">特点：</strong>完全抛弃柱状图，改用响应式卡片网格，信息密度高，移动端体验优秀，支持全部29个模型
+    </div>
+  </section>
+
+  <section class="border-t border-zinc-800 pt-8">
+    <h2 class="text-xl font-semibold mb-6">三版方案对比</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="rounded-lg border border-zinc-800 bg-[#0f0f10] p-5">
+        <h3 class="font-semibold text-violet-400 mb-3 text-lg">方案 A：极简竖条</h3>
+        <ul class="space-y-2 text-sm text-zinc-400">
+          <li class="flex items-start gap-2">
+            <span class="text-green-400 mt-0.5">✓</span>
+            <span>最节省空间，24个柱子一目了然</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-green-400 mt-0.5">✓</span>
+            <span>专注于分数高低对比</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-red-400 mt-0.5">✗</span>
+            <span>模型名称需要悬停查看</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-blue-400 mt-0.5">→</span>
+            <span><strong>适合场景：</strong>快速浏览Top排名</span>
+          </li>
+        </ul>
+      </div>
+      
+      <div class="rounded-lg border border-zinc-800 bg-[#0f0f10] p-5">
+        <h3 class="font-semibold text-blue-400 mb-3 text-lg">方案 B：渐变胶囊柱</h3>
+        <ul class="space-y-2 text-sm text-zinc-400">
+          <li class="flex items-start gap-2">
+            <span class="text-green-400 mt-0.5">✓</span>
+            <span>视觉效果最佳，品牌色突出</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-green-400 mt-0.5">✓</span>
+            <span>悬停时光晕动效优雅</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-yellow-400 mt-0.5">△</span>
+            <span>占用空间较多</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-blue-400 mt-0.5">→</span>
+            <span><strong>适合场景：</strong>追求设计感和质感</span>
+          </li>
+        </ul>
+      </div>
+      
+      <div class="rounded-lg border border-zinc-800 bg-[#0f0f10] p-5">
+        <h3 class="font-semibold text-emerald-400 mb-3 text-lg">方案 C：卡片网格</h3>
+        <ul class="space-y-2 text-sm text-zinc-400">
+          <li class="flex items-start gap-2">
+            <span class="text-green-400 mt-0.5">✓</span>
+            <span>信息展示最完整</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-green-400 mt-0.5">✓</span>
+            <span>移动端自适应优秀</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-red-400 mt-0.5">✗</span>
+            <span>失去直观的高度对比</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-blue-400 mt-0.5">→</span>
+            <span><strong>适合场景：</strong>详细信息查阅和对比</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="mt-12 pb-12 text-center text-sm text-zinc-600 border-t border-zinc-800 pt-8">
+    <p class="mb-2">💡 请告诉我你喜欢哪个方案，或者提出修改意见</p>
+    <p class="text-xs">选定后我会实现到正式项目中</p>
+  </footer>
+  </div>
+</body>
+</html>
