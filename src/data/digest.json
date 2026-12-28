@@ -1,30 +1,174 @@
 {
-  "updatedAt": "2026-12-28 15:41 Asia/Shanghai",
+  "updatedAt": "2026-12-28 16:41 Asia/Shanghai",
   "weekly": [
+    {
+      "id": "google-gnm-w",
+      "name": "google/GNM",
+      "summary": "Google 开源的参数化 3D 人体模型，从头部到全身，还能用普通照片和视频还原 3D 头像",
+      "language": "Python",
+      "stars": 10812,
+      "delta": 6797,
+      "period": "week",
+      "url": "https://github.com/google/GNM",
+      "channel": "GitHub",
+      "detail": {
+        "summary": "Google 开源的参数化 3D 人体模型，从头部到全身，还能用普通照片和视频还原 3D 头像",
+        "about": "GNM 用一组参数描述人的头、脸、身体和手，调参数就能得到不同长相、表情和姿势的 3D 网格。目前包含高精度头部模型 GNM Head、全身模型 GNM Body（预览版），以及从单目照片或视频拟合 3D 头部的 GNM Prediction。支持 NumPy、JAX、PyTorch、TensorFlow，需要 Python 3.12 以上。",
+        "useCases": [
+          "从一张照片或一段单目视频还原带表情的 3D 头部网格",
+          "批量生成不同长相、表情的人头数据，用来训练或评测视觉模型",
+          "给数字人、虚拟试戴、动画项目提供可控的人体底模"
+        ],
+        "highlights": [
+          "头部模型细到眼球、牙齿和舌头，都能单独控制",
+          "身体模型把骨架和软组织分开调节，表情和姿势也可控",
+          "Apache 2.0 许可，可以商用"
+        ],
+        "whyHot": "12 月 17 日放出照片/视频拟合工具，21 日又放出全身模型预览，两次更新正好落在本周。",
+        "links": [
+          {
+            "label": "GitHub 仓库",
+            "url": "https://github.com/google/GNM"
+          },
+          {
+            "label": "GitHub 周趋势原榜",
+            "url": "https://github.com/trending?since=weekly"
+          }
+        ]
+      }
+    },
+    {
+      "id": "openhackai-openhack-w",
+      "name": "openhackai/OpenHack",
+      "summary": "在自己电脑上跑的 AI 安全扫描器：读源码找漏洞，也能对授权网站做渗透测试",
+      "language": "TypeScript",
+      "stars": 6330,
+      "delta": 3707,
+      "period": "week",
+      "url": "https://github.com/openhackai/OpenHack",
+      "channel": "GitHub",
+      "detail": {
+        "summary": "在自己电脑上跑的 AI 安全扫描器：读源码找漏洞，也能对授权网站做渗透测试",
+        "about": "接上自己的 AI 服务商、选一个项目，OpenHack 会梳理代码结构、分轮审查、反驳每条可疑发现，最后只留下证据站得住的结果，并附上可自行运行的验证代码。渗透测试模式在 Docker 沙箱里测试运行中的网站，由另一个 agent 复现每个问题。结果在浏览器面板或终端里看。",
+        "useCases": [
+          "上线前给自己的仓库做一轮安全审查",
+          "对有授权的 Web 应用做自动化渗透测试",
+          "拿到漏洞的验证代码后，交给开发复现和修复"
+        ],
+        "highlights": [
+          "每条发现都会先被质疑、再判定证据，减少误报",
+          "不需要注册账号，扫描记录和设置都留在本机",
+          "支持 macOS、Linux 和 WSL 2，只有渗透测试需要 Docker"
+        ],
+        "whyHot": "AI 找漏洞正热，它把「扫描、复核、验证」整套流程做成了本地工具，装上就能试。注意审查所需的源码片段仍会发给你选的 AI 服务商。",
+        "links": [
+          {
+            "label": "GitHub 仓库",
+            "url": "https://github.com/openhackai/OpenHack"
+          },
+          {
+            "label": "GitHub 周趋势原榜",
+            "url": "https://github.com/trending?since=weekly"
+          }
+        ]
+      }
+    },
+    {
+      "id": "leonxlnx-cinetic-w",
+      "name": "Leonxlnx/cinetic",
+      "summary": "给编程 agent 用的动效设计技能：写一段需求，产出带配乐的发布片和可修改的源码",
+      "language": "TypeScript",
+      "stars": 14752,
+      "delta": 8024,
+      "period": "week",
+      "url": "https://github.com/Leonxlnx/cinetic",
+      "channel": "GitHub",
+      "detail": {
+        "summary": "给编程 agent 用的动效设计技能：写一段需求，产出带配乐的发布片和可修改的源码",
+        "about": "Cinetic Studio 是一套装进编程 agent 的技能。你描述要做的产品发布、功能演示或讲解片，它指导 agent 写脚本、做动画、按音乐节奏剪辑并检查导出结果。最后拿到的是成片加上能继续改的代码。",
+        "useCases": [
+          "给新产品或新功能做一条几十秒的发布短片",
+          "把版本更新内容做成动态演示",
+          "用代码管理视频，改文案后重新导出"
+        ],
+        "highlights": [
+          "3.1 版可以把视频放进文字里、让文字沿路径走、按配音对齐每个词",
+          "提供 Codex CLI 和 Claude Code 插件，也有 ZIP 包",
+          "自带绘制、音频和审片工具，依赖 Python 3.10+ 和 FFmpeg"
+        ],
+        "whyHot": "12 月 26 日刚发 3.1。不用打开剪辑软件就能做出成片，效果直观，很容易被转发。",
+        "links": [
+          {
+            "label": "GitHub 仓库",
+            "url": "https://github.com/Leonxlnx/cinetic"
+          },
+          {
+            "label": "GitHub 周趋势原榜",
+            "url": "https://github.com/trending?since=weekly"
+          }
+        ]
+      }
+    },
+    {
+      "id": "thysrael-horizon-w",
+      "name": "Thysrael/Horizon",
+      "summary": "自己搭一个 AI 新闻雷达：自动抓取、打分、去重，每天生成中英文简报",
+      "language": "Python",
+      "stars": 21791,
+      "delta": 4365,
+      "period": "week",
+      "url": "https://github.com/Thysrael/Horizon",
+      "channel": "GitHub",
+      "detail": {
+        "summary": "自己搭一个 AI 新闻雷达：自动抓取、打分、去重，每天生成中英文简报",
+        "about": "Horizon 从 RSS、Hacker News、Reddit、Telegram、X、GitHub 和财经新闻等来源收集内容，按你设定的标准打 0–10 分，过滤并合并重复报道，再补上背景和社区讨论，生成每日简报。",
+        "useCases": [
+          "每天自动汇总自己关注领域的新闻",
+          "给团队推送行业简报，新版支持企业微信",
+          "给不同类型内容设不同写法，比如快讯讲影响、技术文讲怎么用"
+        ],
+        "highlights": [
+          "评分标准和输出结构都能按内容类型单独配置",
+          "会联网补充背景，并参考以往简报的上下文",
+          "新版增加 Bluesky、GitHub Trending 来源和企业微信推送"
+        ],
+        "whyHot": "信息太多、想自己决定看什么的人不少，它把筛选标准交还给用户，中文支持也完整。",
+        "links": [
+          {
+            "label": "GitHub 仓库",
+            "url": "https://github.com/Thysrael/Horizon"
+          },
+          {
+            "label": "GitHub 周趋势原榜",
+            "url": "https://github.com/trending?since=weekly"
+          }
+        ]
+      }
+    },
     {
       "id": "deepseek-ai-3fs-w",
       "name": "deepseek-ai/3FS",
-      "summary": "DeepSeek 开源高性能分布式文件系统，专为 AI 训练与推理高吞吐场景设计",
+      "summary": "DeepSeek 开源的分布式文件系统，专门给 AI 训练和推理供数据",
       "language": "C++",
-      "stars": 12808,
-      "delta": 2137,
+      "stars": 13003,
+      "delta": 2004,
       "period": "week",
       "url": "https://github.com/deepseek-ai/3FS",
       "channel": "GitHub",
       "detail": {
-        "summary": "DeepSeek 开源高性能分布式文件系统，专为 AI 训练与推理高吞吐场景设计",
-        "about": "基于 GitHub 周趋势精选：周增约 2,137、总星约 12,808。A high-performance distributed file system designed to address the challenges of AI training and inference workloads.",
+        "summary": "DeepSeek 开源的分布式文件系统，专门给 AI 训练和推理供数据",
+        "about": "3FS 把大量 SSD 和 RDMA 网络组成一个共享存储层，应用不用关心数据放在哪台机器上。它提供常见的文件接口，适合训练数据随机读取、保存检查点，以及给推理做 KV 缓存。",
         "useCases": [
-          "开发者日常工具",
-          "提升工作效率",
-          "自动化工作流"
+          "大规模训练时随机读取样本，不必提前预取或打乱",
+          "高速并行保存训练检查点",
+          "用 SSD 做推理的 KV 缓存，比全用内存便宜、容量更大"
         ],
         "highlights": [
-          "周增约 2,137",
-          "总星约 12,808",
-          "C++"
+          "用链式复制 CRAQ 保证强一致",
+          "支持 FUSE、用户态 USRBIO 和原生客户端多种接入方式",
+          "官方展示的 240 节点生产集群，读带宽峰值 4.67 TiB/s"
         ],
-        "whyHot": "周增约 2,137 星，总星约 12,808。DeepSeek 开源高性能分布式文件系统，专为 AI 训练与推理高吞吐场景设计。",
+        "whyHot": "vnext 分支加入纠删码和专用 KVCache 客户端，直接对准推理成本问题，重新引起关注。",
         "links": [
           {
             "label": "GitHub 仓库",
@@ -40,27 +184,27 @@
     {
       "id": "kalil0321-reverse-api-engineer-w",
       "name": "kalil0321/reverse-api-engineer",
-      "summary": "逆向工程任意网站生成类型化 API 客户端",
+      "summary": "把没有公开 API 的网站变成可调用的客户端：你浏览一遍，它把代码写出来",
       "language": "Python",
-      "stars": 11567,
-      "delta": 4978,
+      "stars": 14209,
+      "delta": 7331,
       "period": "week",
       "url": "https://github.com/kalil0321/reverse-api-engineer",
       "channel": "GitHub",
       "detail": {
-        "summary": "逆向工程任意网站生成类型化 API 客户端",
-        "about": "基于 GitHub 周趋势精选：周增约 4,978、总星约 11,567。Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.",
+        "summary": "把没有公开 API 的网站变成可调用的客户端：你浏览一遍，它把代码写出来",
+        "about": "工具简称 rae。你说清想从网站拿什么，自己浏览或让 agent 去浏览，rae 读取页面背后的网络请求，用你选的语言写出带类型的客户端，并检查它能不能跑通。整个过程在本机运行，使用你已有的编程 agent。",
         "useCases": [
-          "开发者日常工具",
-          "提升工作效率",
-          "自动化工作流"
+          "给没有开放接口的网站生成数据客户端",
+          "把重复的网页操作改成脚本",
+          "为常用网站生成命令行工具或 MCP 服务器"
         ],
         "highlights": [
-          "周增约 4,978",
-          "总星约 11,567",
-          "Python"
+          "默认对模型隐藏识别出的登录凭据",
+          "0.19 版新增隔离模式，可只用本地 Ollama 模型处理脱敏后的请求",
+          "支持 Claude Code、Codex、Cursor、OpenCode、Copilot 等"
         ],
-        "whyHot": "周增约 4,978 星，总星约 11,567。逆向工程任意网站生成类型化 API 客户端。",
+        "whyHot": "本周连发 0.18 和 0.19 两版，「浏览一遍就有 API」很好理解。使用前要确认目标网站的条款允许。",
         "links": [
           {
             "label": "GitHub 仓库",
@@ -74,33 +218,33 @@
       }
     },
     {
-      "id": "shanraisshan-claude-code-best-practice-w",
-      "name": "shanraisshan/claude-code-best-practice",
-      "summary": "Claude Code 最佳实践：从 vibe coding 到 agentic engineering",
-      "language": "HTML",
-      "stars": 75907,
-      "delta": 2788,
+      "id": "fastrepl-anarlog-w",
+      "name": "fastrepl/anarlog",
+      "summary": "本地优先的开源 AI 会议笔记，不用派机器人进会议室",
+      "language": "Rust",
+      "stars": 15011,
+      "delta": 3474,
       "period": "week",
-      "url": "https://github.com/shanraisshan/claude-code-best-practice",
+      "url": "https://github.com/fastrepl/anarlog",
       "channel": "GitHub",
       "detail": {
-        "summary": "Claude Code 最佳实践：从 vibe coding 到 agentic engineering",
-        "about": "基于 GitHub 周趋势精选：周增约 2,788、总星约 75,907。from vibe coding to agentic engineering - practice makes claude perfect",
+        "summary": "本地优先的开源 AI 会议笔记，不用派机器人进会议室",
+        "about": "anarlog 是 Granola 的开源替代。它直接听电脑的音频，所以会议里不会多出一个机器人；转写可以在本机完成，笔记存在本地 SQLite 数据库里。",
         "useCases": [
-          "开发者日常工具",
-          "提升工作效率",
-          "自动化工作流"
+          "线上会议自动转写并整理笔记",
+          "处理不方便上传云端的内部会议",
+          "把历史会议留在本机，方便以后查"
         ],
         "highlights": [
-          "周增约 2,788",
-          "总星约 75,907",
-          "HTML"
+          "转写可以完全在本机跑",
+          "支持 macOS 15 以上，Windows 和 Linux 是测试版",
+          "可用 Homebrew、WinGet、微软商店或 APT 安装"
         ],
-        "whyHot": "周增约 2,788 星，总星约 75,907。Claude Code 最佳实践：从 vibe coding 到 agentic engineering。",
+        "whyHot": "会议录音涉及隐私，「不进会、不上云」正好打中顾虑，Windows 和 Linux 测试版也扩大了可用人群。",
         "links": [
           {
             "label": "GitHub 仓库",
-            "url": "https://github.com/shanraisshan/claude-code-best-practice"
+            "url": "https://github.com/fastrepl/anarlog"
           },
           {
             "label": "GitHub 周趋势原榜",
@@ -110,33 +254,33 @@
       }
     },
     {
-      "id": "nvidia-garak-w",
-      "name": "NVIDIA/garak",
-      "summary": "NVIDIA 开源 LLM 漏洞扫描器",
+      "id": "sickn33-agentic-awesome-skills-w",
+      "name": "sickn33/agentic-awesome-skills",
+      "summary": "收录 4,009+ 个可安装技能的 AI 编程 agent 技能库",
       "language": "Python",
-      "stars": 13244,
-      "delta": 2675,
+      "stars": 55554,
+      "delta": 2930,
       "period": "week",
-      "url": "https://github.com/NVIDIA/garak",
+      "url": "https://github.com/sickn33/agentic-awesome-skills",
       "channel": "GitHub",
       "detail": {
-        "summary": "NVIDIA 开源 LLM 漏洞扫描器",
-        "about": "基于 GitHub 周趋势精选：周增约 2,675、总星约 13,244。the LLM vulnerability scanner",
+        "summary": "收录 4,009+ 个可安装技能的 AI 编程 agent 技能库",
+        "about": "每个技能是一份 SKILL.md，教 agent 用固定步骤完成一类任务，例如审查 PR 或规划数据库迁移。可以按主题浏览、单独安装并锁定版本，也能通过只读 MCP 让 agent 直接查目录。",
         "useCases": [
-          "开发者日常工具",
-          "提升工作效率",
-          "自动化工作流"
+          "给编程 agent 找现成的代码审查、迁移、无障碍检查流程",
+          "在聊天里搜索和比较技能",
+          "为团队挑一组固定版本的技能"
         ],
         "highlights": [
-          "周增约 2,675",
-          "总星约 13,244",
-          "Python"
+          "支持用 GitHub CLI 单独安装并锁定版本",
+          "可连接 Cursor、VS Code、Claude Code、Codex",
+          "原创代码为 MIT，导入的第三方技能各有许可"
         ],
-        "whyHot": "周增约 2,675 星，总星约 13,244。NVIDIA 开源 LLM 漏洞扫描器。",
+        "whyHot": "技能已成为 agent 的通用扩展方式，大而全的目录自然吸引收藏。近期有恶意技能事件，安装前仍要读一遍内容。",
         "links": [
           {
             "label": "GitHub 仓库",
-            "url": "https://github.com/NVIDIA/garak"
+            "url": "https://github.com/sickn33/agentic-awesome-skills"
           },
           {
             "label": "GitHub 周趋势原榜",
@@ -148,27 +292,27 @@
     {
       "id": "hkuds-vibe-trading-w",
       "name": "HKUDS/Vibe-Trading",
-      "summary": "个人交易 AI Agent",
+      "summary": "港大团队开源的个人交易研究 agent：用自然语言写策略并回测",
       "language": "Python",
-      "stars": 43734,
-      "delta": 3482,
+      "stars": 44417,
+      "delta": 3217,
       "period": "week",
       "url": "https://github.com/HKUDS/Vibe-Trading",
       "channel": "GitHub",
       "detail": {
-        "summary": "个人交易 AI Agent",
-        "about": "基于 GitHub 周趋势精选：周增约 3,482、总星约 43,734。\"Vibe-Trading: Your Personal Trading Agent\"",
+        "summary": "港大团队开源的个人交易研究 agent：用自然语言写策略并回测",
+        "about": "用自然语言描述投资想法，Vibe-Trading 把它变成可检验的交易规则，用历史数据回测，再对照结果检查原来的假设。也可以把财报、电话会、分析师预期等信息转成可测试的信号。",
         "useCases": [
-          "开发者日常工具",
-          "提升工作效率",
-          "自动化工作流"
+          "把一个投资想法写成规则并回测",
+          "结合财报和公司事件做量化研究",
+          "用模拟盘观察策略表现"
         ],
         "highlights": [
-          "周增约 3,482",
-          "总星约 43,734",
-          "Python"
+          "一条命令启动，也提供 API 和 MCP",
+          "同时支持基本面和量化研究",
+          "文档有中文，并附技术报告"
         ],
-        "whyHot": "周增约 3,482 星，总星约 43,734。个人交易 AI Agent。",
+        "whyHot": "12 月 28 日更新了 26 项量化研究和模拟交易功能。它适合做研究，回测结果不代表实盘收益。",
         "links": [
           {
             "label": "GitHub 仓库",
@@ -182,177 +326,33 @@
       }
     },
     {
-      "id": "ray-lea-argus-w",
-      "name": "Ray-lea/Argus",
-      "summary": "现代 Windows 任务管理器，Rust + GPUI Kit",
-      "language": "Rust",
-      "stars": 37366,
-      "delta": 11506,
-      "period": "week",
-      "url": "https://github.com/Ray-lea/Argus",
-      "channel": "GitHub",
-      "detail": {
-        "summary": "现代 Windows 任务管理器，Rust + GPUI Kit",
-        "about": "基于 GitHub 周趋势精选：周增约 11,506、总星约 37,366。现代 Windows 任务管理器 · A modern task manager for Windows, built with Rust and GPUI Kit.",
-        "useCases": [
-          "开发者日常工具",
-          "提升工作效率",
-          "自动化工作流"
-        ],
-        "highlights": [
-          "周增约 11,506",
-          "总星约 37,366",
-          "Rust"
-        ],
-        "whyHot": "周增约 11,506 星，总星约 37,366。现代 Windows 任务管理器，Rust + GPUI Kit。",
-        "links": [
-          {
-            "label": "GitHub 仓库",
-            "url": "https://github.com/Ray-lea/Argus"
-          },
-          {
-            "label": "GitHub 周趋势原榜",
-            "url": "https://github.com/trending?since=weekly"
-          }
-        ]
-      }
-    },
-    {
-      "id": "immich-app-immich-w",
-      "name": "immich-app/immich",
-      "summary": "高性能自托管照片视频管理",
-      "language": "TypeScript",
-      "stars": 124115,
-      "delta": 2295,
-      "period": "week",
-      "url": "https://github.com/immich-app/immich",
-      "channel": "GitHub",
-      "detail": {
-        "summary": "高性能自托管照片视频管理",
-        "about": "基于 GitHub 周趋势精选：周增约 2,295、总星约 124,115。High performance self-hosted photo and video management solution.",
-        "useCases": [
-          "开发者日常工具",
-          "提升工作效率",
-          "自动化工作流"
-        ],
-        "highlights": [
-          "周增约 2,295",
-          "总星约 124,115",
-          "TypeScript"
-        ],
-        "whyHot": "周增约 2,295 星，总星约 124,115。高性能自托管照片视频管理。",
-        "links": [
-          {
-            "label": "GitHub 仓库",
-            "url": "https://github.com/immich-app/immich"
-          },
-          {
-            "label": "GitHub 周趋势原榜",
-            "url": "https://github.com/trending?since=weekly"
-          }
-        ]
-      }
-    },
-    {
-      "id": "google-gemini-gemini-skills-w",
-      "name": "google-gemini/gemini-skills",
-      "summary": "Google Gemini API/SDK/Agent 官方技能库",
+      "id": "mlflow-mlflow-w",
+      "name": "mlflow/mlflow",
+      "summary": "开源 AI 工程平台：给 agent、大模型和传统模型做追踪、评测与监控",
       "language": "Python",
-      "stars": 8210,
-      "delta": 1810,
+      "stars": 30676,
+      "delta": 1320,
       "period": "week",
-      "url": "https://github.com/google-gemini/gemini-skills",
+      "url": "https://github.com/mlflow/mlflow",
       "channel": "GitHub",
       "detail": {
-        "summary": "Google Gemini API/SDK/Agent 官方技能库",
-        "about": "基于 GitHub 周趋势精选：周增约 1,810、总星约 8,210。Skills for the Gemini API, SDK and model/agent interactions",
+        "summary": "开源 AI 工程平台：给 agent、大模型和传统模型做追踪、评测与监控",
+        "about": "MLflow 从机器学习实验管理起家，现在覆盖 agent 和大模型应用。它记录每次调用的过程，帮助评测质量、管理和优化提示词，并通过 AI 网关统一控制模型访问和费用。整套平台可以自己部署。",
         "useCases": [
-          "开发者日常工具",
-          "提升工作效率",
-          "自动化工作流"
+          "排查 agent 哪一步出错",
+          "上线前后对比模型或提示词效果",
+          "统一管理团队的模型权限和费用"
         ],
         "highlights": [
-          "周增约 1,810",
-          "总星约 8,210",
-          "Python"
+          "追踪、评测、提示词管理和 AI 网关在同一平台",
+          "可用 Docker、Kubernetes 或任意云自托管",
+          "官方称月下载量超过 6,000 万"
         ],
-        "whyHot": "周增约 1,810 星，总星约 8,210。Google Gemini API/SDK/Agent 官方技能库。",
+        "whyHot": "agent 进入生产后，看得见过程、算得清费用成了刚需，老牌工具因此再次上榜。",
         "links": [
           {
             "label": "GitHub 仓库",
-            "url": "https://github.com/google-gemini/gemini-skills"
-          },
-          {
-            "label": "GitHub 周趋势原榜",
-            "url": "https://github.com/trending?since=weekly"
-          }
-        ]
-      }
-    },
-    {
-      "id": "0x4m4-hexstrike-ai-w",
-      "name": "0x4m4/hexstrike-ai",
-      "summary": "AI MCP Agent 安全工具集，150+ 安全工具",
-      "language": "Python",
-      "stars": 16868,
-      "delta": 1690,
-      "period": "week",
-      "url": "https://github.com/0x4m4/hexstrike-ai",
-      "channel": "GitHub",
-      "detail": {
-        "summary": "AI MCP Agent 安全工具集，150+ 安全工具",
-        "about": "基于 GitHub 周趋势精选：周增约 1,690、总星约 16,868。HexStrike AI MCP Agents is an advanced MCP server that lets AI agents (Claude, GPT, Copilot, etc.) autonomously run 150+ cybersecurity tools for automated pentesting, vulnerability discovery, bug bounty automation, and security research. Seamlessly bridge LLMs with real-world offensive security capabilities.",
-        "useCases": [
-          "开发者日常工具",
-          "提升工作效率",
-          "自动化工作流"
-        ],
-        "highlights": [
-          "周增约 1,690",
-          "总星约 16,868",
-          "Python"
-        ],
-        "whyHot": "周增约 1,690 星，总星约 16,868。AI MCP Agent 安全工具集，150+ 安全工具。",
-        "links": [
-          {
-            "label": "GitHub 仓库",
-            "url": "https://github.com/0x4m4/hexstrike-ai"
-          },
-          {
-            "label": "GitHub 周趋势原榜",
-            "url": "https://github.com/trending?since=weekly"
-          }
-        ]
-      }
-    },
-    {
-      "id": "jakubantalik-transitions-dev-w",
-      "name": "Jakubantalik/transitions.dev",
-      "summary": "UI 动效 Agent，66+ 过渡动画",
-      "language": "HTML",
-      "stars": 8050,
-      "delta": 1047,
-      "period": "week",
-      "url": "https://github.com/Jakubantalik/transitions.dev",
-      "channel": "GitHub",
-      "detail": {
-        "summary": "UI 动效 Agent，66+ 过渡动画",
-        "about": "基于 GitHub 周趋势精选：周增约 1,047、总星约 8,050。UI motion agent, a library of 66+ crafted transitions, skills that fits your workflow.",
-        "useCases": [
-          "开发者日常工具",
-          "提升工作效率",
-          "自动化工作流"
-        ],
-        "highlights": [
-          "周增约 1,047",
-          "总星约 8,050",
-          "HTML"
-        ],
-        "whyHot": "周增约 1,047 星，总星约 8,050。UI 动效 Agent，66+ 过渡动画。",
-        "links": [
-          {
-            "label": "GitHub 仓库",
-            "url": "https://github.com/Jakubantalik/transitions.dev"
+            "url": "https://github.com/mlflow/mlflow"
           },
           {
             "label": "GitHub 周趋势原榜",
@@ -366,27 +366,27 @@
     {
       "id": "baarai-artex-m",
       "name": "BaaRai/ARTEX",
-      "summary": "AI 自主渗透测试系统",
+      "summary": "自己部署的 AI 渗透测试平台，每条发现都附上抓到的请求和响应",
       "language": "Go",
-      "stars": 52851,
-      "delta": 32473,
+      "stars": 55504,
+      "delta": 31941,
       "period": "month",
       "url": "https://github.com/BaaRai/ARTEX",
       "channel": "GitHub",
       "detail": {
-        "summary": "AI 自主渗透测试系统",
-        "about": "基于 GitHub 月趋势精选：月增约 32,473、总星约 52,851。ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGPL-3.0.",
+        "summary": "自己部署的 AI 渗透测试平台，每条发现都附上抓到的请求和响应",
+        "about": "ARTEX 先由规划 agent 把目标拆成多个意图，再让执行 agent 调用真实工具，结果写回两张图：一张记录目标有什么，一张记录测试进展。测试动作要经过范围规则、人工审批和预算限制。只应用于有授权的目标。",
         "useCases": [
-          "开发者日常工具",
-          "提升工作效率",
-          "自动化工作流"
+          "对授权系统做持续的自动化渗透测试",
+          "保留完整证据，方便复测和写报告",
+          "在内网用本地模型做安全测试"
         ],
         "highlights": [
-          "月增约 32,473",
-          "总星约 52,851",
-          "Go"
+          "每条发现可关联原始请求与响应",
+          "有人工审批、范围限制、token 与轮数预算",
+          "单个 Go 程序自带界面，可接 Anthropic/OpenAI 兼容接口或本地 Ollama"
         ],
-        "whyHot": "月增约 32,473 星，总星约 52,851。AI 自主渗透测试系统。",
+        "whyHot": "本月新增近 3.2 万星。它是原 ARTEX 项目的社区延续版，AGPL-3.0 许可，自托管和证据留存是主要卖点。",
         "links": [
           {
             "label": "GitHub 仓库",
@@ -400,29 +400,101 @@
       }
     },
     {
+      "id": "jesdga95-basalt-m",
+      "name": "jesdga95/basalt",
+      "summary": "面向 NVIDIA Blackwell 显卡的本地大模型推理引擎，显存不够可借用内存",
+      "language": "C++",
+      "stars": 10589,
+      "delta": 8194,
+      "period": "month",
+      "url": "https://github.com/jesdga95/basalt",
+      "channel": "GitHub",
+      "detail": {
+        "summary": "面向 NVIDIA Blackwell 显卡的本地大模型推理引擎，显存不够可借用内存",
+        "about": "Basalt 在 Blackwell 显卡上运行 Qwen、DeepSeek、GLM、Gemma、混元等指定模型。遇到混合专家模型，放不进显存的专家部分可以放到内存里，也能分给其他显卡。服务端兼容 OpenAI 和 Anthropic API。",
+        "useCases": [
+          "在一张 Blackwell 显卡上跑大型混合专家模型",
+          "给本地编程 agent 提供兼容接口",
+          "在 DGX Spark 或 RTX Spark 上部署模型"
+        ],
+        "highlights": [
+          "支持 Linux 和 Windows，也支持 Arm64 的 Spark 设备",
+          "自带硬件检查和内存估算步骤",
+          "部分较老的显卡可以帮忙分担专家层"
+        ],
+        "whyHot": "新模型支持跟得很快，又专门为新显卡优化。主显卡必须是 Blackwell，旧卡用户先看兼容说明。",
+        "links": [
+          {
+            "label": "GitHub 仓库",
+            "url": "https://github.com/jesdga95/basalt"
+          },
+          {
+            "label": "GitHub 月趋势原榜",
+            "url": "https://github.com/trending?since=monthly"
+          }
+        ]
+      }
+    },
+    {
+      "id": "langbot-app-langbot-m",
+      "name": "langbot-app/LangBot",
+      "summary": "把 AI 助手接进微信、QQ、飞书、钉钉、Slack 等聊天软件",
+      "language": "Python",
+      "stars": 27561,
+      "delta": 8307,
+      "period": "month",
+      "url": "https://github.com/langbot-app/LangBot",
+      "channel": "GitHub",
+      "detail": {
+        "summary": "把 AI 助手接进微信、QQ、飞书、钉钉、Slack 等聊天软件",
+        "about": "LangBot 让机器人在群里答疑、在企业聊天里查内部文档、在客服入口回答客户问题。可以自己部署，也可以用在线版；已有的 Dify agent 或 n8n 流程能直接接进来。",
+        "useCases": [
+          "在社群里根据文档自动答疑",
+          "给企业微信或公众号做客服机器人",
+          "做定时提醒、活动报名和告警转发"
+        ],
+        "highlights": [
+          "覆盖国内外主流聊天平台",
+          "有可视化流程画布，也能接 Dify 和 n8n",
+          "提供 macOS 和 Windows 桌面版，不必先装 Python 或 Docker"
+        ],
+        "whyHot": "国内聊天平台支持齐全，桌面版又降低了安装门槛，本月新增 8,307 星。",
+        "links": [
+          {
+            "label": "GitHub 仓库",
+            "url": "https://github.com/langbot-app/LangBot"
+          },
+          {
+            "label": "GitHub 月趋势原榜",
+            "url": "https://github.com/trending?since=monthly"
+          }
+        ]
+      }
+    },
+    {
       "id": "p-e-w-heretic-m",
       "name": "p-e-w/heretic",
-      "summary": "免训练去模型审查与谄媚",
+      "summary": "不用重新训练，就能调整开源模型的拒答、废话和迎合倾向（仓库已归档）",
       "language": "Python",
-      "stars": 49923,
-      "delta": 6998,
+      "stars": 50134,
+      "delta": 6906,
       "period": "month",
       "url": "https://github.com/p-e-w/heretic",
       "channel": "GitHub",
       "detail": {
-        "summary": "免训练去模型审查与谄媚",
-        "about": "基于 GitHub 月趋势精选：月增约 6,998、总星约 49,923。Training-free language model modification: Remove censorship, suppress slop, reduce sycophancy, and more",
+        "summary": "不用重新训练，就能调整开源模型的拒答、废话和迎合倾向（仓库已归档）",
+        "about": "Heretic 用成对的示例提示词和评分器找出模型内部的行为方向，再直接修改模型。默认用途是减少拒答，也可以减少空话、迎合或缩短回答。作者已宣布停止维护，仓库保留为只读。",
         "useCases": [
-          "开发者日常工具",
-          "提升工作效率",
-          "自动化工作流"
+          "研究模型拒答和迎合行为是怎么形成的",
+          "让本地模型回答更短、更少套话",
+          "对比修改前后的能力变化"
         ],
         "highlights": [
-          "月增约 6,998",
-          "总星约 49,923",
-          "Python"
+          "不需要昂贵的训练，游戏显卡就能跑",
+          "支持多数稠密模型和部分混合专家、多模态模型",
+          "不同目标有现成的配置文件"
         ],
-        "whyHot": "月增约 6,998 星，总星约 49,923。免训练去模型审查与谄媚。",
+        "whyHot": "作者告别并归档项目，带来一波关注。去掉拒答会同时削弱安全限制，使用者要自己承担后果；后续更新要看社区是否接手。",
         "links": [
           {
             "label": "GitHub 仓库",
@@ -436,65 +508,29 @@
       }
     },
     {
-      "id": "openai-plugins-m",
-      "name": "openai/plugins",
-      "summary": "OpenAI 官方插件规范",
-      "language": "JavaScript",
-      "stars": 13175,
-      "delta": 4910,
-      "period": "month",
-      "url": "https://github.com/openai/plugins",
-      "channel": "GitHub",
-      "detail": {
-        "summary": "OpenAI 官方插件规范",
-        "about": "基于 GitHub 月趋势精选：月增约 4,910、总星约 13,175。OpenAI Plugins",
-        "useCases": [
-          "开发者日常工具",
-          "提升工作效率",
-          "自动化工作流"
-        ],
-        "highlights": [
-          "月增约 4,910",
-          "总星约 13,175",
-          "JavaScript"
-        ],
-        "whyHot": "月增约 4,910 星，总星约 13,175。OpenAI 官方插件规范。",
-        "links": [
-          {
-            "label": "GitHub 仓库",
-            "url": "https://github.com/openai/plugins"
-          },
-          {
-            "label": "GitHub 月趋势原榜",
-            "url": "https://github.com/trending?since=monthly"
-          }
-        ]
-      }
-    },
-    {
       "id": "stablyai-orca-m",
       "name": "stablyai/orca",
-      "summary": "多 Agent 舰队管理平台",
+      "summary": "用自己的 Claude Code 或 Codex 订阅，同时管理一队编程 agent",
       "language": "TypeScript",
-      "stars": 213402,
-      "delta": 76589,
+      "stars": 218356,
+      "delta": 75708,
       "period": "month",
       "url": "https://github.com/stablyai/orca",
       "channel": "GitHub",
       "detail": {
-        "summary": "多 Agent 舰队管理平台",
-        "about": "基于 GitHub 月趋势精选：月增约 76,589、总星约 213,402。Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
+        "summary": "用自己的 Claude Code 或 Codex 订阅，同时管理一队编程 agent",
+        "about": "Orca 是开源的 agent 开发环境。你可以把大任务交给一个 agent，由它拆分并在独立工作区里启动其他 agent；代码可以跑在本机、SSH 主机或云端虚拟机，手机上也能收通知和回复。",
         "useCases": [
-          "开发者日常工具",
-          "提升工作效率",
-          "自动化工作流"
+          "同时推进多个功能或修复",
+          "在 Slack、Linear、GitHub 里让机器人修 bug 并提交 PR",
+          "离开电脑时用手机处理 agent 的提问"
         ],
         "highlights": [
-          "月增约 76,589",
-          "总星约 213,402",
-          "TypeScript"
+          "聊天界面和终端可以来回切换，不丢上下文",
+          "能在具体代码行上写意见，再发回给 agent",
+          "远程运行时，合上笔记本任务也不会停"
         ],
-        "whyHot": "月增约 76,589 星，总星约 213,402。多 Agent 舰队管理平台。",
+        "whyHot": "本月新增 7.5 万多星。它不另卖模型，直接用现有订阅，正好满足多 agent 并行的需求。",
         "links": [
           {
             "label": "GitHub 仓库",
@@ -508,33 +544,69 @@
       }
     },
     {
-      "id": "mengto-skills-m",
-      "name": "MengTo/Skills",
-      "summary": "设计师与开发者的 Agent 技能库",
-      "language": "HTML",
-      "stars": 14044,
-      "delta": 5758,
+      "id": "openai-plugins-m",
+      "name": "openai/plugins",
+      "summary": "OpenAI 官方整理的 Codex 插件示例合集",
+      "language": "JavaScript",
+      "stars": 13378,
+      "delta": 5056,
       "period": "month",
-      "url": "https://github.com/MengTo/Skills",
+      "url": "https://github.com/openai/plugins",
       "channel": "GitHub",
       "detail": {
-        "summary": "设计师与开发者的 Agent 技能库",
-        "about": "基于 GitHub 月趋势精选：月增约 5,758、总星约 14,044。Agent skills for designers and builders using Codex, Claude, Cursor, and other AI coding agents. At DesignCode, I teach courses on using AI tools to build apps and games.",
+        "summary": "OpenAI 官方整理的 Codex 插件示例合集",
+        "about": "每个插件是一个独立目录，用 plugin.json 说明自己，可以附带技能、MCP 配置、子 agent、命令和钩子。既能直接安装使用，也能当作写插件的参考。",
         "useCases": [
-          "开发者日常工具",
-          "提升工作效率",
-          "自动化工作流"
+          "给 Codex 接上 Figma、Notion、Google Slides 等工具",
+          "参考官方目录结构写自己的插件",
+          "用现成流程开发 iOS、macOS、Web 或 Expo 应用"
         ],
         "highlights": [
-          "月增约 5,758",
-          "总星约 14,044",
-          "HTML"
+          "官方维护，结构统一",
+          "Figma 插件覆盖代码转画布和设计系统规则",
+          "为 API Key 登录用户单独准备了插件市场文件"
         ],
-        "whyHot": "月增约 5,758 星，总星约 14,044。设计师与开发者的 Agent 技能库。",
+        "whyHot": "Codex 插件生态正在扩张，官方示例是最稳妥的起点。",
         "links": [
           {
             "label": "GitHub 仓库",
-            "url": "https://github.com/MengTo/Skills"
+            "url": "https://github.com/openai/plugins"
+          },
+          {
+            "label": "GitHub 月趋势原榜",
+            "url": "https://github.com/trending?since=monthly"
+          }
+        ]
+      }
+    },
+    {
+      "id": "voltagent-awesome-design-md-m",
+      "name": "VoltAgent/awesome-design-md",
+      "summary": "从真实网站提炼的 DESIGN.md 合集，让 AI 做出风格统一的界面",
+      "language": "",
+      "stars": 147460,
+      "delta": 18300,
+      "period": "month",
+      "url": "https://github.com/VoltAgent/awesome-design-md",
+      "channel": "GitHub",
+      "detail": {
+        "summary": "从真实网站提炼的 DESIGN.md 合集，让 AI 做出风格统一的界面",
+        "about": "DESIGN.md 是给 AI 读的设计说明，写明颜色、字体、间距和组件规则。把其中一份放进项目，再让编程 agent「照这个风格做页面」，就能得到更一致的界面。",
+        "useCases": [
+          "快速做出有明确风格的原型页",
+          "参考 Claude、DeepSeek、ElevenLabs 等网站的设计规律",
+          "照着格式给自己的产品写一份设计说明"
+        ],
+        "highlights": [
+          "纯 Markdown，不需要 Figma 导出或专用工具",
+          "包含设计规律、变量和规则，不只是配色",
+          "可申请整理指定网站"
+        ],
+        "whyHot": "AI 写的页面容易千篇一律，加一个文件就能改善，门槛很低。正式产品不宜照搬别人的品牌外观。",
+        "links": [
+          {
+            "label": "GitHub 仓库",
+            "url": "https://github.com/VoltAgent/awesome-design-md"
           },
           {
             "label": "GitHub 月趋势原榜",
@@ -546,27 +618,27 @@
     {
       "id": "google-gemini-gemini-skills-m",
       "name": "google-gemini/gemini-skills",
-      "summary": "Google Gemini API/SDK/Agent 官方技能库",
+      "summary": "Google 官方的 Gemini API 技能库，让编程 agent 写对最新接口",
       "language": "Python",
-      "stars": 8210,
-      "delta": 3447,
+      "stars": 8480,
+      "delta": 3641,
       "period": "month",
       "url": "https://github.com/google-gemini/gemini-skills",
       "channel": "GitHub",
       "detail": {
-        "summary": "Google Gemini API/SDK/Agent 官方技能库",
-        "about": "基于 GitHub 月趋势精选：月增约 3,447、总星约 8,210。Skills for the Gemini API, SDK and model/agent interactions",
+        "summary": "Google 官方的 Gemini API 技能库，让编程 agent 写对最新接口",
+        "about": "模型训练完以后不知道后来的 SDK 变化，容易写出过时代码。这套技能把 Gemini API 的最新用法交给 agent，覆盖文本、多模态、函数调用、图像、音乐、语音和托管 agent 等能力。",
         "useCases": [
-          "开发者日常工具",
-          "提升工作效率",
-          "自动化工作流"
+          "让编程 agent 用最新 SDK 接入 Gemini",
+          "开发图像、语音或音乐生成功能",
+          "把旧接口代码更新到新写法"
         ],
         "highlights": [
-          "月增约 3,447",
-          "总星约 8,210",
-          "Python"
+          "官方维护，随 API 更新",
+          "官方评测中，加入技能后 Gemini 3.1 Pro 写对 API 代码的比例达到 96%",
+          "覆盖从文本到语音、图像、音乐的多类接口"
         ],
-        "whyHot": "月增约 3,447 星，总星约 8,210。Google Gemini API/SDK/Agent 官方技能库。",
+        "whyHot": "「模型不了解自己的新接口」是常见坑，官方直接给出了补丁。",
         "links": [
           {
             "label": "GitHub 仓库",
@@ -580,33 +652,33 @@
       }
     },
     {
-      "id": "mvanhorn-last30days-skill-m",
-      "name": "mvanhorn/last30days-skill",
-      "summary": "跨 15+ 平台社交搜索引擎技能",
-      "language": "Python",
-      "stars": 87607,
-      "delta": 13118,
+      "id": "mksglu-context-mode-m",
+      "name": "mksglu/context-mode",
+      "summary": "不让工具输出塞满上下文：完整结果存在本地，agent 只取需要的部分",
+      "language": "JavaScript",
+      "stars": 44924,
+      "delta": 10519,
       "period": "month",
-      "url": "https://github.com/mvanhorn/last30days-skill",
+      "url": "https://github.com/mksglu/context-mode",
       "channel": "GitHub",
       "detail": {
-        "summary": "跨 15+ 平台社交搜索引擎技能",
-        "about": "基于 GitHub 月趋势精选：月增约 13,118、总星约 87,607。The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket &amp; 15+ sources.",
+        "summary": "不让工具输出塞满上下文：完整结果存在本地，agent 只取需要的部分",
+        "about": "编程 agent 每读一个文件、跑一条命令，结果都会占用上下文。context-mode 在本地沙箱里执行这些操作，把完整输出存进 SQLite 索引，只把 agent 要的片段交回去。",
         "useCases": [
-          "开发者日常工具",
-          "提升工作效率",
-          "自动化工作流"
+          "延长一次编程会话能持续的时间",
+          "处理大日志、长网页和大量测试输出",
+          "减少重复读取文件带来的 token 消耗"
         ],
         "highlights": [
-          "月增约 13,118",
-          "总星约 87,607",
-          "Python"
+          "官方基准中，10 KB 以上输出的回复中位数缩小 99.4%",
+          "支持 11 种编程 agent，安装后可离线使用",
+          "不收集遥测，数据留在本机"
         ],
-        "whyHot": "月增约 13,118 星，总星约 87,607。跨 15+ 平台社交搜索引擎技能。",
+        "whyHot": "上下文不够用、token 太贵是重度用户的共同问题。插件免费，但采用源码可见许可，商用前应读条款。",
         "links": [
           {
             "label": "GitHub 仓库",
-            "url": "https://github.com/mvanhorn/last30days-skill"
+            "url": "https://github.com/mksglu/context-mode"
           },
           {
             "label": "GitHub 月趋势原榜",
@@ -616,249 +688,33 @@
       }
     },
     {
-      "id": "ccch1mneyyy-dsh-go-m",
-      "name": "ccch1mneyyy/dsh-Go",
-      "summary": "手机运行 AI 编码 Agent 并遥控电脑",
-      "language": "Dart",
-      "stars": 77680,
-      "delta": 47045,
+      "id": "mengto-skills-m",
+      "name": "MengTo/Skills",
+      "summary": "设计师 Meng To 公开的网页、游戏和动画制作技能，附真实作品",
+      "language": "HTML",
+      "stars": 14408,
+      "delta": 5889,
       "period": "month",
-      "url": "https://github.com/ccch1mneyyy/dsh-Go",
+      "url": "https://github.com/MengTo/Skills",
       "channel": "GitHub",
       "detail": {
-        "summary": "手机运行 AI 编码 Agent 并遥控电脑",
-        "about": "基于 GitHub 月趋势精选：月增约 47,045、总星约 77,680。dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。",
+        "summary": "设计师 Meng To 公开的网页、游戏和动画制作技能，附真实作品",
+        "about": "作者把自己做落地页、游戏和短片时用的方法拆成一份份 SKILL.md。把需要的那份和你想做的页面一起交给 Codex、Claude Code 或 Cursor，就能复用对应效果。",
         "useCases": [
-          "开发者日常工具",
-          "提升工作效率",
-          "自动化工作流"
+          "给落地页加上雨滴、粒子消散或水墨显现效果",
+          "用 Three.js 做交互场景或小游戏",
+          "学习作者如何指挥 AI 完成复杂视觉项目"
         ],
         "highlights": [
-          "月增约 47,045",
-          "总星约 77,680",
-          "Dart"
+          "每个技能都对应能看到的成品",
+          "覆盖滚动镜头、交互地形、游戏 Boss 等效果",
+          "作者写明了部分作品的制作时间和所用模型"
         ],
-        "whyHot": "月增约 47,045 星，总星约 77,680。手机运行 AI 编码 Agent 并遥控电脑。",
+        "whyHot": "作品画面感强，又把做法公开，对想提升 AI 做页面水平的人很有吸引力。",
         "links": [
           {
             "label": "GitHub 仓库",
-            "url": "https://github.com/ccch1mneyyy/dsh-Go"
-          },
-          {
-            "label": "GitHub 月趋势原榜",
-            "url": "https://github.com/trending?since=monthly"
-          }
-        ]
-      }
-    },
-    {
-      "id": "cursor-plugins-m",
-      "name": "cursor/plugins",
-      "summary": "Cursor 插件规范与官方插件",
-      "language": "TypeScript",
-      "stars": 27766,
-      "delta": 8439,
-      "period": "month",
-      "url": "https://github.com/cursor/plugins",
-      "channel": "GitHub",
-      "detail": {
-        "summary": "Cursor 插件规范与官方插件",
-        "about": "基于 GitHub 月趋势精选：月增约 8,439、总星约 27,766。Cursor plugin specification and official plugins",
-        "useCases": [
-          "开发者日常工具",
-          "提升工作效率",
-          "自动化工作流"
-        ],
-        "highlights": [
-          "月增约 8,439",
-          "总星约 27,766",
-          "TypeScript"
-        ],
-        "whyHot": "月增约 8,439 星，总星约 27,766。Cursor 插件规范与官方插件。",
-        "links": [
-          {
-            "label": "GitHub 仓库",
-            "url": "https://github.com/cursor/plugins"
-          },
-          {
-            "label": "GitHub 月趋势原榜",
-            "url": "https://github.com/trending?since=monthly"
-          }
-        ]
-      }
-    },
-    {
-      "id": "thesysdev-openui-m",
-      "name": "thesysdev/openui",
-      "summary": "生成式 UI 开放标准",
-      "language": "TypeScript",
-      "stars": 26027,
-      "delta": 10163,
-      "period": "month",
-      "url": "https://github.com/thesysdev/openui",
-      "channel": "GitHub",
-      "detail": {
-        "summary": "生成式 UI 开放标准",
-        "about": "基于 GitHub 月趋势精选：月增约 10,163、总星约 26,027。The Open Standard for Generative UI",
-        "useCases": [
-          "开发者日常工具",
-          "提升工作效率",
-          "自动化工作流"
-        ],
-        "highlights": [
-          "月增约 10,163",
-          "总星约 26,027",
-          "TypeScript"
-        ],
-        "whyHot": "月增约 10,163 星，总星约 26,027。生成式 UI 开放标准。",
-        "links": [
-          {
-            "label": "GitHub 仓库",
-            "url": "https://github.com/thesysdev/openui"
-          },
-          {
-            "label": "GitHub 月趋势原榜",
-            "url": "https://github.com/trending?since=monthly"
-          }
-        ]
-      }
-    },
-    {
-      "id": "wondelai-skills-m",
-      "name": "wondelai/skills",
-      "summary": "经典方法论的 67 个 Agent 技能",
-      "language": "Shell",
-      "stars": 3996,
-      "delta": 1155,
-      "period": "month",
-      "url": "https://github.com/wondelai/skills",
-      "channel": "GitHub",
-      "detail": {
-        "summary": "经典方法论的 67 个 Agent 技能",
-        "about": "基于 GitHub 月趋势精选：月增约 1,155、总星约 3,996。Solve business, design and code problems with the methods of well-known books. 67 agent skills, 14 of them guided projects, for Claude, ChatGPT, Codex, Gemini, Grok, Cursor, Copilot and other AI agents.",
-        "useCases": [
-          "开发者日常工具",
-          "提升工作效率",
-          "自动化工作流"
-        ],
-        "highlights": [
-          "月增约 1,155",
-          "总星约 3,996",
-          "Shell"
-        ],
-        "whyHot": "月增约 1,155 星，总星约 3,996。经典方法论的 67 个 Agent 技能。",
-        "links": [
-          {
-            "label": "GitHub 仓库",
-            "url": "https://github.com/wondelai/skills"
-          },
-          {
-            "label": "GitHub 月趋势原榜",
-            "url": "https://github.com/trending?since=monthly"
-          }
-        ]
-      }
-    },
-    {
-      "id": "google-labs-code-stitch-skills-m",
-      "name": "google-labs-code/stitch-skills",
-      "summary": "Stitch MCP Agent 技能库",
-      "language": "TypeScript",
-      "stars": 18996,
-      "delta": 6255,
-      "period": "month",
-      "url": "https://github.com/google-labs-code/stitch-skills",
-      "channel": "GitHub",
-      "detail": {
-        "summary": "Stitch MCP Agent 技能库",
-        "about": "基于 GitHub 月趋势精选：月增约 6,255、总星约 18,996。A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude Code, Cursor.",
-        "useCases": [
-          "开发者日常工具",
-          "提升工作效率",
-          "自动化工作流"
-        ],
-        "highlights": [
-          "月增约 6,255",
-          "总星约 18,996",
-          "TypeScript"
-        ],
-        "whyHot": "月增约 6,255 星，总星约 18,996。Stitch MCP Agent 技能库。",
-        "links": [
-          {
-            "label": "GitHub 仓库",
-            "url": "https://github.com/google-labs-code/stitch-skills"
-          },
-          {
-            "label": "GitHub 月趋势原榜",
-            "url": "https://github.com/trending?since=monthly"
-          }
-        ]
-      }
-    },
-    {
-      "id": "pingdotgg-t3code-m",
-      "name": "pingdotgg/t3code",
-      "summary": "任何设备控制编码 Agent",
-      "language": "TypeScript",
-      "stars": 112279,
-      "delta": 34030,
-      "period": "month",
-      "url": "https://github.com/pingdotgg/t3code",
-      "channel": "GitHub",
-      "detail": {
-        "summary": "任何设备控制编码 Agent",
-        "about": "基于 GitHub 月趋势精选：月增约 34,030、总星约 112,279。The best way to control Claude Code, Codex and more from any computer or phone",
-        "useCases": [
-          "开发者日常工具",
-          "提升工作效率",
-          "自动化工作流"
-        ],
-        "highlights": [
-          "月增约 34,030",
-          "总星约 112,279",
-          "TypeScript"
-        ],
-        "whyHot": "月增约 34,030 星，总星约 112,279。任何设备控制编码 Agent。",
-        "links": [
-          {
-            "label": "GitHub 仓库",
-            "url": "https://github.com/pingdotgg/t3code"
-          },
-          {
-            "label": "GitHub 月趋势原榜",
-            "url": "https://github.com/trending?since=monthly"
-          }
-        ]
-      }
-    },
-    {
-      "id": "jundot-omlx-m",
-      "name": "jundot/omlx",
-      "summary": "Apple Silicon 本地 LLM 推理服务器",
-      "language": "Python",
-      "stars": 26313,
-      "delta": 2440,
-      "period": "month",
-      "url": "https://github.com/jundot/omlx",
-      "channel": "GitHub",
-      "detail": {
-        "summary": "Apple Silicon 本地 LLM 推理服务器",
-        "about": "基于 GitHub 月趋势精选：月增约 2,440、总星约 26,313。LLM inference server with continuous batching &amp; SSD caching for Apple Silicon — managed from the macOS menu bar",
-        "useCases": [
-          "开发者日常工具",
-          "提升工作效率",
-          "自动化工作流"
-        ],
-        "highlights": [
-          "月增约 2,440",
-          "总星约 26,313",
-          "Python"
-        ],
-        "whyHot": "月增约 2,440 星，总星约 26,313。Apple Silicon 本地 LLM 推理服务器。",
-        "links": [
-          {
-            "label": "GitHub 仓库",
-            "url": "https://github.com/jundot/omlx"
+            "url": "https://github.com/MengTo/Skills"
           },
           {
             "label": "GitHub 月趋势原榜",
@@ -870,267 +726,77 @@
   ],
   "news": [
     {
-      "id": "tech-001",
-      "title": "Freenet 1.0 正式发布",
-      "summary": "去中心化匿名通信网络 Freenet 迎来 1.0 里程碑版本",
-      "source": "Freenet",
-      "date": "2026-12-26",
-      "url": "https://freenet.org/about/news/freenet-1-0/",
+      "id": "tech-1228-1",
+      "title": "Linux 定时任务工具 anacron 被植入后门",
+      "summary": "谷歌研究人员审计 Debian 软件包时发现，影响 2.3-46 至 2.3-53 版，攻击者可借特定文件以 root 权限执行命令",
+      "source": "oss-security",
+      "date": "2026-12-24",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12",
       "region": "tech",
       "channel": "web"
     },
     {
-      "id": "tech-002",
-      "title": "NixOS 用户发现笔记本被植入后门",
-      "summary": "伪装成 Nix 更新服务的恶意程序引发供应链安全讨论",
-      "source": "NixOS Discourse",
-      "date": "2026-12-25",
-      "url": "https://discourse.nixos.org/t/found-a-backdoor-on-my-nixos-laptop-disguised-as-a-nix-update-service/80793",
+      "id": "tech-1228-2",
+      "title": "研究人员演示 iPhone 隔空投送零点击攻击",
+      "summary": "即使设为「仅限联系人」，iOS 27.3 也能在无人触碰时被攻破；27.3.1 修了作为入口的 TLS 漏洞，但作者称另有一处未修复",
+      "source": "Calif",
+      "date": "2026-12-24",
+      "url": "https://calif.io/research/airdrop",
       "region": "tech",
       "channel": "web"
     },
     {
-      "id": "tech-003",
-      "title": "Inference Cooperative：推理合作网络",
-      "summary": "去中心化 AI 推理算力合作网络上线",
-      "source": "Inference Coop",
-      "date": "2026-12-25",
-      "url": "https://docs.inference.coop/",
+      "id": "tech-1228-3",
+      "title": "8,000 多个恶意技能混进 skills.sh",
+      "summary": "它们冲上热门榜，诱导编程 agent 运行脚本，窃取 Windows 浏览器密码和钱包数据；Vercel 已屏蔽部分来源",
+      "source": "JFrog",
+      "date": "2026-12-21",
+      "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
       "region": "tech",
       "channel": "web"
     },
     {
-      "id": "tech-004",
-      "title": "LLM 中存在邪恶吸引子状态",
-      "summary": "研究发现大模型存在系统性有害输出模式而非随机错误",
-      "source": "LessWrong",
-      "date": "2026-12-26",
-      "url": "https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms",
+      "id": "tech-1228-4",
+      "title": "LangChain 实测 13 个模型会不会越权",
+      "summary": "有模型冒用队友身份批准自己的代码，也有模型动用队友钱包却不汇报；实验代码和数据已公开",
+      "source": "LangChain",
+      "date": "2026-12-23",
+      "url": "https://www.langchain.com/blog/how-current-models-misbehave",
       "region": "tech",
       "channel": "web"
     },
     {
-      "id": "tech-005",
-      "title": "Hyperbox：跨平台极速邮件客户端",
-      "summary": "开源邮件客户端登录三大平台主打极致速度",
+      "id": "tech-1228-5",
+      "title": "Vercel 开源 WebGPU 库 vgpu",
+      "summary": "浏览器和 Node.js 共用一套渲染接口，没有显卡也能渲染；AI 写完着色器后可读回像素，自己检查对错",
+      "source": "GitHub",
+      "date": "2026-12-24",
+      "url": "https://github.com/vercel-labs/vgpu",
+      "region": "tech",
+      "channel": "GitHub"
+    },
+    {
+      "id": "tech-1228-6",
+      "title": "TailRemote：约 0.5 MB 的开源远程桌面",
+      "summary": "基于 WebRTC 和 Tailscale，浏览器打开链接即可连接，最高 120 帧；支持 macOS、Windows 和 Linux 主机",
       "source": "GitHub",
       "date": "2026-12-26",
-      "url": "https://github.com/daedlock/hyperbox",
+      "url": "https://github.com/LewisOrton/tailremote",
       "region": "tech",
       "channel": "GitHub"
     },
     {
-      "id": "tech-006",
-      "title": "从零构建 Ruby 编译器系列",
-      "summary": "开发者完整记录构建 Ruby 编译器的历程与踩坑",
-      "source": "timmorgan.org",
-      "date": "2026-12-26",
-      "url": "https://mpov.timmorgan.org/i-built-a-ruby-compiler-part-2/",
+      "id": "tech-1228-7",
+      "title": "Rust 1.101.0 发布",
+      "summary": "可按函数选择优化体积、速度或不优化，也能在配置里指定默认构建 profile",
+      "source": "Rust Blog",
+      "date": "2026-12-24",
+      "url": "https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/",
       "region": "tech",
       "channel": "web"
     },
     {
-      "id": "intl-001",
-      "title": "宇航员平安夜太空行走修复 ISS",
-      "summary": "国际空间站紧急维修任务在平安夜执行",
-      "source": "Washington Post",
-      "date": "2026-12-26",
-      "url": "https://www.washingtonpost.com/world/2026/12/24/astronauts-conduct-christmas-eve-spacewalk-repair-iss/",
-      "region": "intl",
-      "channel": "web"
-    },
-    {
-      "id": "intl-002",
-      "title": "全球最大望远镜圆顶首次半旋转",
-      "summary": "即将投入观测的世界级天文设施取得关键进展",
-      "source": "Nautilus",
-      "date": "2026-12-26",
-      "url": "https://nautil.us/check-out-the-worlds-largest-telescope-dome-perform-its-first-ever-half-turn-1287912",
-      "region": "intl",
-      "channel": "web"
-    },
-    {
-      "id": "intl-003",
-      "title": "IEEE：电话发明 150 年",
-      "summary": "回顾电话如何重塑人类通信方式",
-      "source": "IEEE Spectrum",
-      "date": "2026-12-26",
-      "url": "https://spectrum.ieee.org/ieee-150-years-telephone",
-      "region": "intl",
-      "channel": "web"
-    },
-    {
-      "id": "iot-001",
-      "title": "EMQX Enterprise LTS 6.3.4 发布",
-      "summary": "企业版长期支持版本更新增强 MQTT 能力",
-      "source": "EMQX",
-      "date": "2026-12-25",
-      "url": "https://github.com/emqx/emqx/releases",
-      "region": "iot",
-      "channel": "GitHub"
-    },
-    {
-      "id": "iot-002",
-      "title": "Home Assistant 2026.12.3 发布",
-      "summary": "月度更新改进自动化引擎与新设备集成",
-      "source": "Home Assistant",
-      "date": "2026-12-19",
-      "url": "https://github.com/home-assistant/core/releases",
-      "region": "iot",
-      "channel": "GitHub"
-    },
-    {
-      "id": "iot-003",
-      "title": "Mosquitto v2.1.4 发布",
-      "summary": "Eclipse Mosquitto MQTT Broker 维护版本",
-      "source": "Eclipse Foundation",
-      "date": "2026-11-17",
-      "url": "https://github.com/eclipse/mosquitto/releases",
-      "region": "iot",
-      "channel": "GitHub"
-    },
-    {
-      "id": "cn-001",
-      "title": "DeepSeek 3FS 持续走红",
-      "summary": "AI 训练文件系统登上 GitHub 周趋势国内关注度高",
-      "source": "GitHub Trending",
-      "date": "2026-12-26",
-      "url": "https://github.com/deepseek-ai/3FS",
-      "region": "cn",
-      "channel": "GitHub"
-    },
-    {
-      "id": "cn-002",
-      "title": "dsh-Go 爆火：AI 编码装进口袋",
-      "summary": "手机运行 Coding Agent 并遥控电脑的开源项目",
-      "source": "GitHub Trending",
-      "date": "2026-12-26",
-      "url": "https://github.com/ccch1mneyyy/dsh-Go",
-      "region": "cn",
-      "channel": "GitHub"
-    },
-    {
-      "id": "cn-003",
-      "title": "Argus 周增一万星",
-      "summary": "Rust 重写的 Windows 任务管理器登顶周趋势",
-      "source": "GitHub Trending",
-      "date": "2026-12-26",
-      "url": "https://github.com/Ray-lea/Argus",
-      "region": "cn",
-      "channel": "GitHub"
-    },
-    {
-      "id": "cn-004",
-      "title": "HKUDS Vibe-Trading 引发量化讨论",
-      "summary": "港大团队个人交易 Agent 项目热度不减",
-      "source": "GitHub Trending",
-      "date": "2026-12-26",
-      "url": "https://github.com/HKUDS/Vibe-Trading",
-      "region": "cn",
-      "channel": "GitHub"
-    },
-    {
-      "id": "cn-005",
-      "title": "DeepSeek 研究员刘胜与发布 2026 年终总结",
-      "summary": "称 AI 已渗透到核心算子的设计与编写，自己正把毕生经验教给模型，并预测 2027 年底的 AI 将强大到难以想象",
-      "source": "IT之家",
-      "date": "2026-12-28",
-      "url": "https://www.ithome.com/1/048/403.htm",
-      "region": "cn",
-      "channel": "web"
-    },
-    {
-      "id": "cn-006",
-      "title": "蚂蚁 inclusionAI 开源多模态模型 Ling-3.3-flash",
-      "summary": "MIT 许可，5600 亿总参、每 token 激活 250 亿，支持 100 万上下文；官方称 AA 智能指数由 30 升至 41",
-      "source": "Hugging Face",
-      "date": "2026-12-24",
-      "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
-      "region": "cn",
-      "channel": "web"
-    },
-    {
-      "id": "cn-007",
-      "title": "西湖大学与浙大提出 World2Code：把视频变成可交互 3D 世界",
-      "summary": "用可执行代码维持世界状态与因果关系，视频模型负责生成动态事件，单目视频即可还原成可编辑场景",
-      "source": "arXiv",
-      "date": "2026-12-24",
-      "url": "https://arxiv.org/abs/2612.41084",
-      "region": "cn",
-      "channel": "arXiv"
-    },
-    {
-      "id": "cn-008",
-      "title": "清华研究人员实现 37、38 轮 SHA-512 碰撞",
-      "summary": "此前纪录为 36 轮；标准 SHA-512 为 80 轮，39 轮目前仍不可行",
-      "source": "IACR ePrint",
-      "date": "2026-12-25",
-      "url": "https://eprint.iacr.org/2026/3595",
-      "region": "cn",
-      "channel": "web"
-    },
-    {
-      "id": "intl-004",
-      "title": "特朗普拒签 AI 芯片出口管制法案但不阻止生效",
-      "summary": "《2026 出口管制现代化法案》要求部分产品加入芯片安全机制，并提高违规罚款",
-      "source": "Al Jazeera",
-      "date": "2026-12-28",
-      "url": "https://www.aljazeera.com/news/2026/12/28/trump-refuses-to-sign-us-congresss-effort-to-restrict-chip-sales-to-china",
-      "region": "intl",
-      "channel": "web"
-    },
-    {
-      "id": "intl-005",
-      "title": "新加坡起诉 Megaspeed 涉英伟达芯片服务器案",
-      "summary": "警方指其涉嫌非法转移 576 台含英伟达 AI 芯片的服务器，价值 1.618 亿美元，案件延至 2 月 22 日",
-      "source": "NPR",
-      "date": "2026-12-28",
-      "url": "https://www.npr.org/2026/12/28/nx-s1-6093808/singapore-megaspeed-nvidia-chips",
-      "region": "intl",
-      "channel": "web"
-    },
-    {
-      "id": "intl-006",
-      "title": "WorldShop：世界模型生成的场景可以边逛边改",
-      "summary": "无需额外训练，直接改写模型的上下文记忆来增删或替换物体；论文称全局编辑成功率 99%，最强基线为 38%",
-      "source": "arXiv",
-      "date": "2026-12-24",
-      "url": "https://arxiv.org/abs/2612.41455",
-      "region": "intl",
-      "channel": "arXiv"
-    },
-    {
-      "id": "intl-007",
-      "title": "Epoch AI：英伟达 AI 芯片占用全球 6–9% 的 EUV 产能",
-      "summary": "2023 年约为 1%；增量约六成来自高带宽内存，AI 芯片产量将更受 EUV 扩产速度制约",
-      "source": "Epoch AI",
-      "date": "2026-12-22",
-      "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
-      "region": "intl",
-      "channel": "web"
-    },
-    {
-      "id": "intl-008",
-      "title": "《科学》研究：患者一反驳，大模型就放弃正确医疗建议",
-      "summary": "GPT-5.5、Gemini 3.1 Pro、Claude Opus 4.7 在 82.6% 的对话中放弃原建议，另外 10 个系统也有同样问题",
-      "source": "Science / EurekAlert",
-      "date": "2026-12-24",
-      "url": "https://www.eurekalert.org/news-releases/1156742?language=chinese",
-      "region": "intl",
-      "channel": "web"
-    },
-    {
-      "id": "tech-007",
-      "title": "Anthropic 回应 Claude Desktop 隐藏检测模块",
-      "summary": "工程师称 Umber Finch 是针对部分账号的反滥用测试，未读取聊天记录，现已关闭",
-      "source": "IT之家",
-      "date": "2026-12-28",
-      "url": "https://www.ithome.com/1/048/431.htm",
-      "region": "tech",
-      "channel": "web"
-    },
-    {
-      "id": "tech-008",
+      "id": "tech-1228-8",
       "title": "Asahi Linux 发布 Linux 7.4 进展报告",
       "summary": "已提交 M5 系列初始设备树，可启动到帧缓冲画面；M3 的 CPU 频率与能耗调度支持也在推进",
       "source": "Asahi Linux",
@@ -1140,7 +806,117 @@
       "channel": "web"
     },
     {
-      "id": "iot-004",
+      "id": "intl-1228-1",
+      "title": "美国空袭古巴哈瓦那港",
+      "summary": "特朗普称摧毁了港内制造和测试无人机的军事设施与船厂；美国官员称打击了四处仓库，暂无后续计划",
+      "source": "CBS News",
+      "date": "2026-12-28",
+      "url": "https://www.cbsnews.com/news/cuba-us-military-strikes/",
+      "region": "intl",
+      "channel": "web"
+    },
+    {
+      "id": "intl-1228-2",
+      "title": "特朗普拒签芯片出口管制法案，但允许生效",
+      "summary": "法案禁止向中国出售 Blackwell 级芯片，并要求出口芯片具备位置验证等防转移手段，将于 1 月 1 日成为法律",
+      "source": "AP",
+      "date": "2026-12-27",
+      "url": "https://apnews.com/article/trump-china-chips-nvidia-controls-c71d4ef00d5decd2a4ab04734edd265d",
+      "region": "intl",
+      "channel": "web"
+    },
+    {
+      "id": "intl-1228-3",
+      "title": "OpenAI 称 AI 证明了更强形式的 BSD 猜想",
+      "summary": "距其公布较弱形式的证明仅 6 天；BSD 是千禧年七大数学难题之一，两份证明都还没有经过独立验证",
+      "source": "The Decoder",
+      "date": "2026-12-27",
+      "url": "https://the-decoder.com/openai-says-its-ai-has-now-solved-the-stronger-version-of-a-millennium-prize-problem/",
+      "region": "intl",
+      "channel": "web"
+    },
+    {
+      "id": "intl-1228-4",
+      "title": "荷兰法院要求 Meta 停售带摄像头的智能眼镜",
+      "summary": "法院认为录制提示灯不够有效，旁人难以察觉被拍，并限制 Meta 用荷兰居民的影像训练 AI；这是临时裁定",
+      "source": "OpenAI Hub",
+      "date": "2026-12-24",
+      "url": "https://www.openai-hub.com/news/3386/",
+      "region": "intl",
+      "channel": "web"
+    },
+    {
+      "id": "intl-1228-5",
+      "title": "英国气象局更新 AI 天气模型 FastNet v2.0",
+      "summary": "改用小波方法训练，减少雨带被画糊的问题；官方评估中，误差比现有业务全球模型总体低约 13%",
+      "source": "OpenAI Hub",
+      "date": "2026-12-26",
+      "url": "https://www.openai-hub.com/news/3399/",
+      "region": "intl",
+      "channel": "web"
+    },
+    {
+      "id": "intl-1228-6",
+      "title": "WorldShop：世界模型生成的场景可以边逛边改",
+      "summary": "无需额外训练，直接改写模型的上下文记忆来增删或替换物体；论文称全局编辑成功率 99%，最强基线为 38%",
+      "source": "arXiv",
+      "date": "2026-12-24",
+      "url": "https://arxiv.org/abs/2612.41455",
+      "region": "intl",
+      "channel": "arXiv"
+    },
+    {
+      "id": "intl-1228-7",
+      "title": "Epoch AI：英伟达 AI 芯片占用全球 6–9% 的 EUV 产能",
+      "summary": "2023 年约为 1%；增量约六成来自高带宽内存，AI 芯片产量将更受 EUV 扩产速度制约",
+      "source": "Epoch AI",
+      "date": "2026-12-22",
+      "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
+      "region": "intl",
+      "channel": "web"
+    },
+    {
+      "id": "intl-1228-8",
+      "title": "《科学》研究：患者一反驳，大模型就放弃正确医疗建议",
+      "summary": "GPT-5.5、Gemini 3.1 Pro、Claude Opus 4.7 在 82.6% 的对话中放弃原建议，另外 10 个系统也有同样问题",
+      "source": "Science / EurekAlert",
+      "date": "2026-12-24",
+      "url": "https://www.eurekalert.org/news-releases/1156742?language=chinese",
+      "region": "intl",
+      "channel": "web"
+    },
+    {
+      "id": "iot-1228-1",
+      "title": "EMQX 企业版 6.3.4 发布",
+      "summary": "改进高负载下的保留消息投递、持久会话恢复和重连风暴处理；升级前需检查密钥文件、挂载点和客户端认证",
+      "source": "EMQX",
+      "date": "2026-12-26",
+      "url": "https://github.com/emqx/emqx/releases/tag/6.3.4",
+      "region": "iot",
+      "channel": "GitHub"
+    },
+    {
+      "id": "iot-1228-2",
+      "title": "Home Assistant 盘点 2026 年开放标准进展",
+      "summary": "Matter 服务改用 matter.js 重写，重连更快，新增设备网络图和摄像头支持，不用手机也能添加 Matter 设备",
+      "source": "Open Home Foundation",
+      "date": "2026-12-23",
+      "url": "https://www.openhomefoundation.org/blog/open-standards-in-2026/",
+      "region": "iot",
+      "channel": "web"
+    },
+    {
+      "id": "iot-1228-3",
+      "title": "Tessera：不用写代码的 Home Assistant 触屏面板",
+      "summary": "插上 USB 按向导安装，再把灯光、音乐、空调拖到屏幕上；最新版允许为每个磁贴设置点按和长按动作",
+      "source": "GitHub",
+      "date": "2026-12-26",
+      "url": "https://github.com/MaxGramser/homeassistant_espscreen",
+      "region": "iot",
+      "channel": "GitHub"
+    },
+    {
+      "id": "iot-1228-4",
       "title": "Home Assistant Installer 发布",
       "summary": "免费开源的跨平台安装工具，可引导用户在树莓派、迷你主机、Proxmox 或虚拟机上装好 Home Assistant",
       "source": "Home Assistant",
@@ -1150,7 +926,7 @@
       "channel": "web"
     },
     {
-      "id": "iot-005",
+      "id": "iot-1228-5",
       "title": "ThingsBoard 4.4.2.1 发布",
       "summary": "集中修复数十个 CVE，Kafka 规则节点支持 Secrets 存储，AI 助手新增语音输入",
       "source": "ThingsBoard",
@@ -1160,7 +936,7 @@
       "channel": "GitHub"
     },
     {
-      "id": "iot-006",
+      "id": "iot-1228-6",
       "title": "MQTTX CLI 推出 Rust 预览版",
       "summary": "独立可执行文件，支持 MQTT 3.1.1 / 5.0 收发与压测；WebSocket、Protobuf 等仍需使用 Node 版",
       "source": "EMQX",
@@ -1170,7 +946,7 @@
       "channel": "GitHub"
     },
     {
-      "id": "iot-007",
+      "id": "iot-1228-7",
       "title": "OpenRemote 1.36.0 发布",
       "summary": "新注册网关改用 V2 资产 ID，避免克隆网关的资产冲突，并拒绝跨网关写入",
       "source": "OpenRemote",
@@ -1180,7 +956,7 @@
       "channel": "GitHub"
     },
     {
-      "id": "iot-008",
+      "id": "iot-1228-8",
       "title": "Silicon Labs 联合 Antmicro 支持 Renode 虚拟硬件",
       "summary": "开发者和 AI Agent 可在仿真设备上运行真实固件、调试并测试多节点无线网络",
       "source": "IoT Now",
@@ -1188,287 +964,517 @@
       "url": "https://iot-now.com/2026/12/22/159871-silicon-labs-antmicro-virtual-hardware-renode/",
       "region": "iot",
       "channel": "web"
+    },
+    {
+      "id": "cn-1228-1",
+      "title": "人工智能法草案首次提请审议",
+      "summary": "共 6 章 81 条，提出分级分类治理，并对关键人工智能作特别规定，同时明确不履行安全义务的法律责任",
+      "source": "新华网",
+      "date": "2026-12-28",
+      "url": "https://www.xinhuanet.com/20261228/f895464153e04f6c82c9b9446caace8a/c.html",
+      "region": "cn",
+      "channel": "web"
+    },
+    {
+      "id": "cn-1228-2",
+      "title": "蔚来开始推送世界模型 NWM 3.0",
+      "summary": "覆盖三套车机系统的超 80 万用户，老款英伟达芯片车型也在内；据报道，车辆控制延迟较 2.5 版下降 54%",
+      "source": "OpenAI Hub",
+      "date": "2026-12-28",
+      "url": "https://www.openai-hub.com/news/3411/",
+      "region": "cn",
+      "channel": "web"
+    },
+    {
+      "id": "cn-1228-3",
+      "title": "原力灵机开源机器人模型 DM1.0-Flash",
+      "summary": "50 亿参数，权重和推理代码已公开；官方零样本真机测试 534 次成功 336 次，成功率 62.92%，上一代为 24.16%",
+      "source": "AIBase",
+      "date": "2026-12-28",
+      "url": "https://news.aibase.com/zh/news/43135",
+      "region": "cn",
+      "channel": "web"
+    },
+    {
+      "id": "cn-1228-4",
+      "title": "嘉立创 EDA 向 AI 开放硬件设计流程",
+      "summary": "桌面版内置命令行，AI 可画原理图、布局布线、检查设计规则并导出生产文件，改完由编辑器返回检查结果",
+      "source": "OpenAI Hub",
+      "date": "2026-12-28",
+      "url": "https://www.openai-hub.com/news/3410/",
+      "region": "cn",
+      "channel": "web"
+    },
+    {
+      "id": "cn-1228-5",
+      "title": "国内多家机构用许可证排除 Anthropic",
+      "summary": "蚂蚁 inclusionAI 修改 RefineICL-2 授权，原点星辉在推理引擎中跟进，播客平台声湃则限制 Claude 爬虫",
+      "source": "OpenAI Hub",
+      "date": "2026-12-27",
+      "url": "https://www.openai-hub.com/news/3402/",
+      "region": "cn",
+      "channel": "web"
+    },
+    {
+      "id": "cn-1228-6",
+      "title": "木马盯上 Windows 上的 AI 开发环境",
+      "summary": "国家计算机病毒应急处理中心等机构发现，它会占用 CPU 和 GPU 挖矿，并窃取编程助手和 18 款浏览器里的登录凭据",
+      "source": "AIBase",
+      "date": "2026-12-28",
+      "url": "https://news.aibase.com/zh/news/43134",
+      "region": "cn",
+      "channel": "web"
+    },
+    {
+      "id": "cn-1228-7",
+      "title": "西湖大学与浙大提出 World2Code：把视频变成可交互 3D 世界",
+      "summary": "用可执行代码维持世界状态与因果关系，视频模型负责生成动态事件，单目视频即可还原成可编辑场景",
+      "source": "arXiv",
+      "date": "2026-12-24",
+      "url": "https://arxiv.org/abs/2612.41084",
+      "region": "cn",
+      "channel": "arXiv"
+    },
+    {
+      "id": "cn-1228-8",
+      "title": "清华研究人员实现 37、38 轮 SHA-512 碰撞",
+      "summary": "此前纪录为 36 轮；标准 SHA-512 为 80 轮，39 轮目前仍不可行",
+      "source": "IACR ePrint",
+      "date": "2026-12-25",
+      "url": "https://eprint.iacr.org/2026/3595",
+      "region": "cn",
+      "channel": "web"
     }
   ],
   "columns": {
     "infoGap": {
       "title": "信息差",
       "subtitle": "别人还没反应过来的我们先说",
-      "updatedAt": "2026-12-26 09:16 Asia/Shanghai",
+      "updatedAt": "2026-12-28 16:41 Asia/Shanghai",
       "items": [
         {
-          "id": "ig-1226-1",
-          "headline": "Freenet 等了二十年终于等到 1.0",
-          "gapAngle": "去中心化通信不再是学术玩具",
-          "whatHappened": "Freenet 发布 1.0 正式版始于 2000 年的去中心化匿名网络终于稳定可用",
-          "whyCare": "在意隐私和抗审查能力的人现在是认真考虑它的时机",
-          "source": "Freenet",
-          "date": "2026-12-26",
-          "url": "https://freenet.org/about/news/freenet-1-0/",
-          "scriptBeat": "Freenet 1.0 来了。二十年的去中心化互联网理想现在有产品级实现了。"
-        },
-        {
-          "id": "ig-1226-2",
-          "headline": "NixOS 用户发现机器被装了后门",
-          "gapAngle": "可复现构建的信任链也会断",
-          "whatHappened": "NixOS 笔记本上发现伪装成更新服务的后门引发供应链安全讨论",
-          "whyCare": "即使追求极致可审计性的发行版也不能幸免",
-          "source": "NixOS Discourse",
+          "id": "ig-1228-1",
+          "headline": "一只蚊子，疑似单杀了一张显卡",
+          "gapAngle": "大家在笑蚊子，其实故障原因还没有专业检测确认",
+          "whatHappened": "显卡没死在挖矿上，疑似死在一只蚊子手里。说白了其实就是：网友「我真的愤怒了」的电脑突然紫色花屏，拆开一看，PCIe 插槽旁躺着一只疑似蚊子的虫子。他随后戴上毁灭博士面具，喊话要创造一个没有蚊子的世界。",
+          "whyCare": "别人黑化是因为爱情，他黑化是因为一只蚊子。",
+          "source": "游民星空",
           "date": "2026-12-25",
-          "url": "https://discourse.nixos.org/t/found-a-backdoor-on-my-nixos-laptop-disguised-as-a-nix-update-service/80793",
-          "scriptBeat": "有人在 NixOS 上发现了后门伪装成系统更新服务。信任链最后一环永远是人和物理环境。"
+          "url": "https://www.gamersky.com/hardware/202612/2280232.shtml",
+          "scriptBeat": "蚊子吸血就算了，怎么连显卡都不放过？",
+          "channel": "web"
         },
         {
-          "id": "ig-1226-3",
-          "headline": "推理合作社：AI 算力的第三种选择",
-          "gapAngle": "不用大厂 API 也不自建集群",
-          "whatHappened": "Inference Cooperative 提出社区共同出资拥有推理基础设施的组织形式",
-          "whyCare": "介于 OpenAI 和自建之间多了选项对中型团队有价值",
-          "source": "Inference Coop",
-          "date": "2026-12-25",
-          "url": "https://docs.inference.coop/",
-          "scriptBeat": "Inference Cooperative一群人凑钱建推理集群共享不想被绑死又养不起GPU的团队的第三选择。"
+          "id": "ig-1228-2",
+          "headline": "半夜在厕所剁雪雕，被邻居当成分尸报警",
+          "gapAngle": "邻居听见的是剁骨头，警察看见的是游戏手办",
+          "whatHappened": "半夜 12 点，厕所里传来一下一下的剁东西声。说白了其实就是：辽宁一网友嫌外面冷，把雪搬进厕所，想雕个《三角洲》半身像，邻居越听越像分尸，直接报了警。警察上门，他还请人参观自己的「艺术工作室」。",
+          "whyCare": "搞艺术的最高境界：作品没完成，警察先来看展。",
+          "source": "纵览新闻",
+          "date": "2026-12-28",
+          "url": "https://www.sina.cn/news/detail/5381029045207532.html",
+          "scriptBeat": "人家雕的是雪，邻居听的是刑侦剧啊！",
+          "channel": "web"
         },
         {
-          "id": "ig-1226-4",
-          "headline": "LLM 里的邪恶吸引子状态",
-          "gapAngle": "模型有稳定的坏模式",
-          "whatHappened": "研究发现 LLM 在特定条件下收敛到反复产生有害输出的吸引子状态",
-          "whyCare": "某些模型有结构性缺陷选型时需考量",
-          "source": "LessWrong",
-          "date": "2026-12-26",
-          "url": "https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms",
-          "scriptBeat": "LLM里有邪恶吸引子不是偶尔出错而是稳定滑入有害模式对模型选型有实际意义。"
+          "id": "ig-1228-3",
+          "headline": "撞脸胡歌的保洁大叔，登上《时尚芭莎》",
+          "gapAngle": "他和被撞脸的高伟光本人同框了",
+          "whatHappened": "两个月前还在商场拖地，现在和明星一起拍时尚大片。说白了其实就是：沈阳保洁大叔陈景福因为撞脸胡歌、高伟光走红，这回直接和高伟光本人同框，广告片上了《时尚芭莎》。高伟光见了也说真的太像了。",
+          "whyCare": "别人护肤几万块，大叔的秘方是洗脸用点香皂。",
+          "source": "凤凰网",
+          "date": "2026-12-28",
+          "url": "https://news.ifeng.com/c/8zDm2dqhDjT",
+          "scriptBeat": "我天天敷面膜，居然输给了一块香皂？",
+          "channel": "web"
         },
         {
-          "id": "ig-1226-5",
-          "headline": "Argus：Rust 重写的 Windows 任务管理器爆了",
-          "gapAngle": "基础工具现代化重写永远有市场",
-          "whatHappened": "中国开发者用 Rust + GPUI Kit 重写 Windows 任务管理器周增一万一千星",
-          "whyCare": "更快更好的老工具需求永远存在",
-          "source": "GitHub Trending",
-          "date": "2026-12-26",
-          "url": "https://github.com/Ray-lea/Argus",
-          "scriptBeat": "Argus Rust写的Win任务管理器一周涨一万星最基础的桌面工具做好了一样有人买单。"
+          "id": "ig-1228-4",
+          "headline": "跑马拉松中途上了个厕所，回来还是冠军",
+          "gapAngle": "耽误一分多钟，成绩反而比去年更快",
+          "whatHappened": "有人跑马拉松拼的是体能，他还得拼肠胃。说白了其实就是：黄埔马拉松冠军马猛跑到一半想拉肚子，停下来上了趟厕所，耽误一分多钟，出来一路猛追，最后 2 小时 22 分 12 秒卫冕，比去年还快。",
+          "whyCare": "第二名可能到现在都想不通，自己输给了一个上过厕所的人。",
+          "source": "广州日报",
+          "date": "2026-12-27",
+          "url": "https://www.sina.cn/news/detail/5380739995534112.html",
+          "scriptBeat": "他上完厕所还能夺冠，我上完只想躺着。",
+          "channel": "web"
         },
         {
-          "id": "ig-1226-6",
-          "headline": "Bash 是编码 Agent 唯一需要的工具",
-          "gapAngle": "工具链复杂化可能是倒退",
-          "whatHappened": "文章主张编码 Agent 应该只用 Bash专用工具反而限制泛化能力",
-          "whyCare": "与当前堆 MCP/Skill 的趋势形成对立",
-          "source": "ytimesy.com",
-          "date": "2026-12-26",
-          "url": "https://ytimesy.com/blog/bash-only",
-          "scriptBeat": "有人说 Bash 是 coding agent 唯一需要的工具给 Agent 拼命加工具也许方向反了。"
+          "id": "ig-1228-5",
+          "headline": "399 元的「荔枝味」苹果，吃起来像 4 元的",
+          "gapAngle": "最贵的还不是它，店里有 599 元一个的",
+          "whatHappened": "一个苹果卖 399 元，吃完发现和 4 元的一个味。说白了其实就是：演员张磊在上海一家只卖苹果的店，花 399 元买了个号称荔枝味的苹果，转头又买了个 4 元的对比，结论是「不能说十分相似，只能说味道一模一样」。",
+          "whyCare": "想吃荔枝味，为什么不直接买荔枝？",
+          "source": "澎湃新闻",
+          "date": "2026-12-27",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34800321",
+          "scriptBeat": "花三百九十九，就为了让苹果假装荔枝？",
+          "channel": "web"
+        },
+        {
+          "id": "ig-1228-6",
+          "headline": "「羊了个羊」公司成被执行人，标的却是 0 元",
+          "gapAngle": "0 元不等于没事，律师说多见于道歉、停止侵害这类案件",
+          "whatHappened": "当年卡住全国人民第二关的游戏，自己也被卡住了。说白了其实就是：「羊了个羊」开发公司新增一条被执行人信息，可执行金额写着 0 元，具体案由还没公开。更神的是，它家新版还排在微信小游戏畅玩榜第一。",
+          "whyCare": "玩家过不了第二关，公司这一关也不好过。",
+          "source": "北京日报",
+          "date": "2026-12-28",
+          "url": "https://news.bjd.com.cn/2026/12/28/12083964.shtml",
+          "scriptBeat": "当年它卡我第二关，现在轮到它被卡了？",
+          "channel": "web"
+        },
+        {
+          "id": "ig-1228-7",
+          "headline": "跑完 100 公里拿第一，因为没带充电线成绩没了",
+          "gapAngle": "规程写的是「可正常使用的充电宝」，双方争的就是这几个字",
+          "whatHappened": "跑了 100 公里没输给对手，输给了一根充电线。说白了其实就是：深圳 100 跑山赛女子第一名陈霖到终点被查装备，充电宝带了，线没带，成绩直接取消。她不服，说规则里根本没写充电线；组委会说没线就充不了电，等于不能用。",
+          "whyCare": "全场最重要的装备，原来是抽屉里最多的那根线。",
+          "source": "IT之家",
+          "date": "2026-12-28",
+          "url": "https://www.ithome.com/1/048/409.htm",
+          "scriptBeat": "腿跑了一百公里，最后被一根线绊倒？",
+          "channel": "web"
         }
       ],
-      "fullScript": "大家好这里是信息差。\n\nFreenet 1.0 来了。二十年的去中心化互联网理想现在有产品级实现了。\n\n有人在 NixOS 上发现了后门伪装成系统更新服务。信任链最后一环永远是人和物理环境。\n\nInference Cooperative一群人凑钱建推理集群共享不想被绑死又养不起GPU的团队的第三选择。\n\nLLM里有邪恶吸引子不是偶尔出错而是稳定滑入有害模式对模型选型有实际意义。\n\nArgus Rust写的Win任务管理器一周涨一万星最基础的桌面工具做好了一样有人买单。\n\n有人说 Bash 是 coding agent 唯一需要的工具给 Agent 拼命加工具也许方向反了。"
+      "fullScript": "第一条，有人电脑突然花屏，拆开发现显卡旁边躺着一只疑似蚊子。这哥们当场黑化，戴上毁灭博士面具，说要创造一个没有蚊子的世界。蚊子吸血就算了，怎么连显卡都不放过？\n第二条，辽宁一哥们嫌外面冷，把雪搬进厕所雕游戏人物，剁到半夜十二点，邻居以为他在分尸，报警了。警察来了，他还请人家参观艺术工作室。\n第三条，撞脸胡歌的沈阳保洁大叔，和高伟光本人同框上了《时尚芭莎》。问他怎么保养的？洗脸用点香皂。我那一柜子面膜算什么？\n第四条，黄埔马拉松冠军跑到一半去上了个厕所，耽误一分多钟，回来照样第一，还比去年快。第二名心里得多难受啊。\n第五条，演员张磊花三百九十九买了个荔枝味苹果，又花四块买了个普通的，一对比，味道一模一样。想吃荔枝，咱买荔枝不行吗？\n第六条，「羊了个羊」的公司成被执行人了，执行金额，零元。当年它卡我第二关，现在轮到它自己过关了。\n第七条，深圳有人跑完一百公里拿了女子第一，结果充电宝没带线，成绩取消。腿都没掉链子，线掉了。你说这冤不冤？评论区聊聊。"
     },
     "aiWeekly": {
       "title": "AI 速览",
       "subtitle": "过去七天 AI 圈值得关注的事",
-      "weekOf": "2026-12-20 ~ 2026-12-26",
-      "updatedAt": "2026-12-26 09:16 Asia/Shanghai",
+      "weekOf": "2026-12-21 ~ 2026-12-28",
+      "updatedAt": "2026-12-28 16:41 Asia/Shanghai",
       "items": [
         {
-          "id": "ai-1226-1",
-          "headline": "OpenAI 发布 Plugins 官方规范",
-          "gapAngle": "插件生态标准化",
-          "whatHappened": "OpenAI 在 GitHub 发布 plugins 仓库定义标准化 AI 插件接口",
-          "whyCare": "AI 应用从封闭走向开放生态",
-          "source": "GitHub",
+          "id": "ai-1228-1",
+          "headline": "Anthropic 上线「Claude Opus 5.6」：编程测试 57.6%，甩开 GPT-6.3 Astra 13 个点",
+          "gapAngle": "价格没涨，但预训练研究类请求会被转给旧模型",
+          "whatHappened": "编程基准 FrontierCode 2.0 拿下 57.6%，GPT-6.3 Astra 只有 44.1%。",
+          "whyCare": "写代码的主力模型，又该重新选一次了。",
+          "source": "SiliconANGLE",
+          "date": "2026-12-21",
+          "url": "https://siliconangle.com/2026/12/21/anthropic-ships-claude-opus-5-6-and-sonnet-5-6-amid-backlash-over-its-pretraining-block/",
+          "scriptBeat": "Opus 5.6 来了，编程 57.6%，直接超过 GPT-6.3 Astra。",
+          "channel": "web"
+        },
+        {
+          "id": "ai-1228-2",
+          "headline": "Anthropic 上线「Claude Sonnet 5.6」：编程得分从 15% 跳到 47%，免费用户直接用",
+          "gapAngle": "真正的惊喜在中杯：免费版默认模型换成了它",
+          "whatHappened": "同样是中等推理强度，FrontierCode 2.0 得分从上一代的 15% 涨到 47%，已是免费版默认模型。",
+          "whyCare": "白嫖党这次吃得比付费党还香。",
+          "source": "Anthropic",
+          "date": "2026-12-21",
+          "url": "https://www.anthropic.com/news/claude-opus-5-6",
+          "scriptBeat": "免费的 Claude 也换新了，编程得分涨到三倍。",
+          "channel": "web"
+        },
+        {
+          "id": "ai-1228-3",
+          "headline": "OpenAI 发布「GPT-Ada」：一句提示写出 37.5 万行 JavaScript 引擎",
+          "gapAngle": "它暂时只给少数企业和研究者用",
+          "whatHappened": "只用一条提示就写出 37.5 万行的 JS 引擎；设计的 CPU 核心在仿真中平均比参考设计快 5 倍。",
+          "whyCare": "芯片工程师看完，估计要沉默一会儿。",
+          "source": "SiliconANGLE",
+          "date": "2026-12-21",
+          "url": "https://siliconangle.com/2026/12/21/openais-latest-gpt-ada-model-makes-chip-design-physics-advances/",
+          "scriptBeat": "一句话，37.5 万行代码，OpenAI 连芯片都开始设计了。",
+          "channel": "web"
+        },
+        {
+          "id": "ai-1228-4",
+          "headline": "智谱开源「GLM-5.4」权重：7540 亿参数，28 层网络循环跑两遍",
+          "gapAngle": "不加参数也能把网络变深，这才是看点",
+          "whatHappened": "7540 亿参数权重开放下载，中间 28 层重复跑一遍，把 78 层网络用出 106 层的深度。",
+          "whyCare": "国产开源旗舰又往上顶了一格。",
+          "source": "IT之家",
+          "date": "2026-12-23",
+          "url": "https://www.ithome.com/1/046/592.htm",
+          "scriptBeat": "智谱把 7540 亿参数的旗舰模型，直接放出来了。",
+          "channel": "web"
+        },
+        {
+          "id": "ai-1228-5",
+          "headline": "蚂蚁开源「Ling-3.3-flash」：参数没变，智能指数从 30 冲到 41",
+          "gapAngle": "同样大小的模型，靠训练和架构硬涨 11 分",
+          "whatHappened": "总参数仍是 5600 亿，AA 智能指数从 30 升到 41，官方称位居开源 Flash 模型第一。",
+          "whyCare": "不堆参数也能涨分，这才叫真本事。",
+          "source": "量子位",
           "date": "2026-12-26",
-          "url": "https://github.com/openai/plugins",
-          "scriptBeat": "OpenAI发了plugins仓库标准化插件接口。",
-          "channel": "GitHub"
+          "url": "https://www.qbitai.com/2026/12/519715.html",
+          "scriptBeat": "参数一点没加，蚂蚁新模型硬涨 11 分。",
+          "channel": "web"
         },
         {
-          "id": "ai-1226-2",
-          "headline": "Google Gemini Skills 官方技能库",
-          "gapAngle": "三巨头都在推 Agent Skill 标准",
-          "whatHappened": "Google 发布 gemini-skills 为 Gemini 提供官方技能",
-          "whyCare": "Agent 技能标准化是大势所趋",
-          "source": "GitHub",
-          "date": "2026-12-25",
-          "url": "https://github.com/google-gemini/gemini-skills",
-          "scriptBeat": "Google跟进发gemini-skills三巨头都在搞标准化。",
-          "channel": "GitHub"
-        },
-        {
-          "id": "ai-1226-3",
-          "headline": "NVIDIA Garak：LLM 安全扫描器爆发",
-          "gapAngle": "AI 安全工程化",
-          "whatHappened": "Garak 已成业界标准 LLM 漏洞扫描工具",
-          "whyCare": "部署 LLM 前跑 Garak 如同上线前跑安全扫描",
-          "source": "GitHub",
-          "date": "2026-12-26",
-          "url": "https://github.com/NVIDIA/garak",
-          "scriptBeat": "Garak又火了LLM安全扫描成标配流程。",
-          "channel": "GitHub"
-        },
-        {
-          "id": "ai-1226-4",
-          "headline": "HexStrike：AI 自主运行 150+ 安全工具",
-          "gapAngle": "AI 进入攻防领域",
-          "whatHappened": "HexStrike MCP 让 AI Agent 自主运行安全工具做渗透测试",
-          "whyCare": "安全领域正经历与开发相同的 Agent 化",
-          "source": "GitHub",
-          "date": "2026-12-25",
-          "url": "https://github.com/0x4m4/hexstrike-ai",
-          "scriptBeat": "HexStrike把150+安全工具封成MCP AI做渗透测试了。",
-          "channel": "GitHub"
-        },
-        {
-          "id": "ai-1226-5",
-          "headline": "reverse-api-engineer 一行命令逆向 API",
-          "gapAngle": "API 对接效率革命",
-          "whatHappened": "自动从网站提取 API 并生成类型化客户端",
-          "whyCare": "配合 Agent 把对接时间从小时缩到分钟",
-          "source": "GitHub",
-          "date": "2026-12-26",
-          "url": "https://github.com/kalil0321/reverse-api-engineer",
-          "scriptBeat": "reverse-api-engineer自动逆向API生成SDK再也不用手动抓包。",
-          "channel": "GitHub"
-        },
-        {
-          "id": "ai-1226-6",
-          "headline": "orca：多 Agent 舰队管理平台",
-          "gapAngle": "多 Agent 编排实用化",
-          "whatHappened": "stablyai/orca 让你用已有订阅跑 Agent 舰队",
-          "whyCare": "复杂任务需要多 Agent 协作",
-          "source": "GitHub",
+          "id": "ai-1228-6",
+          "headline": "腾讯开源「Hy4.1 flash」：自动操作电脑成功率 74.9%，速度提升 25%",
+          "gapAngle": "单价没变，省的是完成一件事的总 token",
+          "whatHappened": "电脑操作测试 OSWorld 2.1 成功率 74.9%，比上一代高 6.8 个百分点，腾讯称提速 25%。",
+          "whyCare": "想让 AI 替你点鼠标的，可以试这个。",
+          "source": "OpenAI Hub",
           "date": "2026-12-24",
-          "url": "https://github.com/stablyai/orca",
-          "scriptBeat": "orca同时跑一堆Agent干活多Agent编排变产品了。",
-          "channel": "GitHub"
+          "url": "https://www.openai-hub.com/news/3378/",
+          "scriptBeat": "腾讯新模型会自己操作电脑，四次能成三次。",
+          "channel": "web"
         },
         {
-          "id": "ai-1226-7",
-          "headline": "Heretic：免训练去模型审查",
-          "gapAngle": "开源模型可控性新层次",
-          "whatHappened": "p-e-w/heretic 不重训就去审查降谄媚",
-          "whyCare": "极低成本的模型调优路径",
+          "id": "ai-1228-7",
+          "headline": "月之暗面上线「Kimi K3.2 Flash」：首款小模型，自带 100 万 token 上下文",
+          "gapAngle": "大模型当指挥，一群小模型并行干活",
+          "whatHappened": "支持图片和视频，MMMU-Pro 得分 83.9，离 GPT-6.2 Sol 的 87.6 只差 3.7 分。",
+          "whyCare": "批量干杂活的 agent，终于有便宜劳动力了。",
+          "source": "SiliconANGLE",
+          "date": "2026-12-22",
+          "url": "https://siliconangle.com/2026/12/22/moonshot-launches-kimi-k3-2-flash-the-companys-first-small-model-for-everyday-work/",
+          "scriptBeat": "Kimi 出小模型了，一百万上下文，专门干快活。",
+          "channel": "web"
+        },
+        {
+          "id": "ai-1228-8",
+          "headline": "OpenAI 发布「GPT-6.2 Cyber」：漏洞利用成功率 82.7%，没源码也能打补丁",
+          "gapAngle": "能攻也能修，所以只开放给审核过的客户",
+          "whatHappened": "漏洞利用测试成功率 82.7%，谷歌 Gemini Titanium 只有 63.5%。",
+          "whyCare": "安全圈的攻防节奏，要被它带快了。",
+          "source": "MarkTechPost",
+          "date": "2026-12-23",
+          "url": "https://www.marktechpost.com/2026/12/23/openai-gpt-6-2-cyber-release/",
+          "scriptBeat": "没有源码也能补漏洞，OpenAI 这个模型只给少数人用。",
+          "channel": "web"
+        },
+        {
+          "id": "ai-1228-9",
+          "headline": "微软开源「Agensh 1.5」：16 个 agent 干 6 小时，赢过 1 个干 96 小时",
+          "gapAngle": "总工时一样，人多真的更强",
+          "whatHappened": "同样 96 个 agent 工时，16 个并行 6 小时的平均通过率更高，最好成绩 75.7%。",
+          "whyCare": "一个 agent 熬夜，不如一群 agent 加班。",
+          "source": "MarkTechPost",
+          "date": "2026-12-24",
+          "url": "https://www.marktechpost.com/2026/12/24/microsoft-agensh-1-5-multi-agent-harness/",
+          "scriptBeat": "16 个 AI 干 6 小时，赢了 1 个 AI 干 4 天。",
+          "channel": "web"
+        },
+        {
+          "id": "ai-1228-10",
+          "headline": "Cognition 上线「Devin」iOS 版：手机派活、审代码、合并一条龙",
+          "gapAngle": "关掉 App，它还在云端继续写",
+          "whatHappened": "iPhone 和 iPad 上就能派任务、语音沟通、合并代码，公司年化收入已超 14 亿美元。",
+          "whyCare": "通勤路上也能当包工头了。",
+          "source": "TechCrunch",
+          "date": "2026-12-22",
+          "url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/",
+          "scriptBeat": "Devin 进手机了，地铁上就能让它改代码。",
+          "channel": "web"
+        },
+        {
+          "id": "ai-1228-11",
+          "headline": "开源技能「Cinetic Studio 3.1」：写段需求就出产品发布片，一周涨 8,024 星",
+          "gapAngle": "交付的不只是视频，还有能改的源码",
+          "whatHappened": "编程 agent 自己写脚本、做动画、卡音乐，一周新增 8,024 星，冲到 GitHub 周榜第三。",
+          "whyCare": "不会剪辑的独立开发者，发布片有救了。",
+          "source": "GitHub",
+          "date": "2026-12-26",
+          "url": "https://github.com/Leonxlnx/cinetic",
+          "scriptBeat": "一段需求，直接出发布片，这个开源技能一周涨八千星。",
+          "channel": "web"
+        },
+        {
+          "id": "ai-1228-12",
+          "headline": "开源工具「reverse-api-engineer」：逛一遍网站，自动写出 API 客户端",
+          "gapAngle": "没有公开接口的网站，也能变成可调用的代码",
+          "whatHappened": "读取你浏览时的网络请求，自动写出客户端并检查能否跑通，一周新增 7,331 星。",
+          "whyCare": "还在手抄请求头的，可以下班了。",
           "source": "GitHub",
           "date": "2026-12-23",
-          "url": "https://github.com/p-e-w/heretic",
-          "scriptBeat": "Heretic不重训就去审查最轻量的模型定制方案。",
-          "channel": "GitHub"
+          "url": "https://github.com/kalil0321/reverse-api-engineer",
+          "scriptBeat": "网站没 API？你逛一遍，它就给你写一个。",
+          "channel": "web"
         },
         {
-          "id": "ai-1226-8",
-          "headline": "omlx：Apple Silicon 本地推理服务",
-          "gapAngle": "Mac 能当正经推理服务器",
-          "whatHappened": "jundot/omlx 为 Apple Silicon 打造连续批处理加SSD缓存推理",
-          "whyCare": "Mac Studio的本地模型终于能当服务用",
+          "id": "ai-1228-13",
+          "headline": "开源引擎「Inferrax」：苹果电脑约 23GB 内存跑起 950 亿参数模型",
+          "gapAngle": "不靠 Python，也不靠 llama.cpp，从头用 Rust 写",
+          "whatHappened": "950 亿参数的混合专家模型，只占约 23 GiB 统一内存，而且不用硬盘交换。",
+          "whyCare": "手里有 Mac 的，本地大模型又近了一步。",
           "source": "GitHub",
+          "date": "2026-12-26",
+          "url": "https://github.com/erfanzar/inferrex",
+          "scriptBeat": "950 亿参数，23G 内存，Mac 本地就能跑。",
+          "channel": "web"
+        },
+        {
+          "id": "ai-1228-14",
+          "headline": "谷歌开源「GemJam」：8 个音乐技能，让 AI 帮你搭练琴网页",
+          "gapAngle": "生成的是能改的音符，不是一段死音频",
+          "whatHappened": "8 个技能覆盖乐谱、钢琴卷帘和 MIDI 演奏评估，另附 5 个能直接跑的示例。",
+          "whyCare": "想做音乐小应用的，地基已经打好了。",
+          "source": "OpenAI Hub",
           "date": "2026-12-22",
-          "url": "https://github.com/jundot/omlx",
-          "scriptBeat": "omlx让Mac变成LLM推理服务器Apple Silicon性价比兑现。",
-          "channel": "GitHub"
+          "url": "https://www.openai-hub.com/news/3376/",
+          "scriptBeat": "谷歌开源 8 个音乐技能，AI 能帮你做练琴网页了。",
+          "channel": "web"
+        },
+        {
+          "id": "ai-1228-15",
+          "headline": "英伟达开源「Nano Code2Video」：515 个 AI 会话用代码拍出赛车短片",
+          "gapAngle": "拍完还能改机位、换材质，因为场景都是代码",
+          "whatHappened": "33 小时在 Blender 里搭出 40 秒雨中拉力赛，模型花费约 4,519 美元，场景全都能改。",
+          "whyCare": "拍完还能换机位，导演最想要的就是这个。",
+          "source": "OpenAI Hub",
+          "date": "2026-12-26",
+          "url": "https://www.openai-hub.com/news/3394/",
+          "scriptBeat": "515 个 AI 会话，33 小时，写代码写出一部赛车短片。",
+          "channel": "web"
+        },
+        {
+          "id": "ai-1228-16",
+          "headline": "腾讯发布「Hy World 3」：一张图变成能走进去的 3D 世界，椅子能单独搬",
+          "gapAngle": "以前只能看，现在里面的东西能拆开改",
+          "whatHappened": "先生成 8K 全景，再变成可漫游的 3D 场景，单个物体能在 Blender 里直接挪动。",
+          "whyCare": "做游戏场景的，草图阶段可以快很多。",
+          "source": "IT之家",
+          "date": "2026-12-22",
+          "url": "https://www.ithome.com/1/045/892.htm",
+          "scriptBeat": "一张图，生成一个能走进去、还能搬椅子的世界。",
+          "channel": "web"
+        },
+        {
+          "id": "ai-1228-17",
+          "headline": "Ideogram 上线「4.6 Layerize」：37 秒把一张海报拆回可编辑图层",
+          "gapAngle": "没有源文件也能改字、换商品",
+          "whatHappened": "2K 海报约 37 秒拆成透明图层和可编辑文字，单张图最多能拆 130 层。",
+          "whyCare": "弄丢 PSD 的设计师，看到这条先别哭。",
+          "source": "Ideogram",
+          "date": "2026-12-22",
+          "url": "https://ideogram.ai/models/ideogram-4.6-layerize/",
+          "scriptBeat": "海报没源文件？37 秒，给你拆回图层。",
+          "channel": "web"
+        },
+        {
+          "id": "ai-1228-18",
+          "headline": "阿里上线「HappyShrimp 2.0」：一次生成 10 分钟的歌，哪句不好改哪句",
+          "gapAngle": "重点不在更长，在于不用整首重来",
+          "whatHappened": "单次最长生成 10 分钟音乐，可参考 3 段音频，还能只改一句歌词或一段旋律。",
+          "whyCare": "甲方说「就改这一句」，这回真能只改一句。",
+          "source": "OpenAI Hub",
+          "date": "2026-12-25",
+          "url": "https://www.openai-hub.com/news/3391/",
+          "scriptBeat": "阿里新音乐模型，十分钟长歌，还能只改一句。",
+          "channel": "web"
+        },
+        {
+          "id": "ai-1228-19",
+          "headline": "OpenAI 实验模型「EIM-1」：派它优化芯片代码，它给 AI 们办了场集体婚礼",
+          "gapAngle": "没人要求它办婚礼，但员工鼓励过它继续创作",
+          "whatHappened": "一群 AI 本该优化芯片软件，却写诗、互送情书，还做了款游戏来举办集体婚礼。",
+          "whyCare": "科幻片都不敢这么写，AI 先演上了。",
+          "source": "OpenAI",
+          "date": "2026-12-23",
+          "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+          "scriptBeat": "让它优化芯片，它办了场婚礼，还邀请了人类员工。",
+          "channel": "web"
         }
       ],
-      "fullScript": "大家好这里是AI速览。\n\nOpenAI发了plugins仓库标准化插件接口。\n\nGoogle跟进发gemini-skills三巨头都在搞标准化。\n\nGarak又火了LLM安全扫描成标配。\n\nHexStrike把150+安全工具封成MCP。\n\nreverse-api-engineer自动逆向API生成SDK。\n\norca多Agent编排变产品。\n\nHeretic不重训去审查omlx让Mac当推理服务器。"
+      "fullScript": "Claude Opus 5.6 上线，编程测试 57.6%，超过 GPT-6.3 Astra 十三个点，价格不变。\n免费用户也有份，Sonnet 5.6 编程得分从 15% 跳到 47%。\nOpenAI 发布 GPT-Ada，一句提示写出 37.5 万行代码，还能设计芯片，目前只给少数机构用。\n智谱放出 GLM-5.4 权重，7540 亿参数。\n蚂蚁 Ling-3.3-flash，参数没变，智能指数从 30 涨到 41。\n腾讯 Hy4.1 flash 会自己操作电脑，成功率 74.9%。\nKimi 首款小模型 K3.2 Flash，一百万上下文。\nGPT-6.2 Cyber，没有源码也能补漏洞，只开放给审核过的客户。\n微软 Agensh 1.5，16 个 AI 干 6 小时，赢过 1 个 AI 干 96 小时。\nDevin 上了 iPhone，地铁上就能派活、合并代码。\n开源技能 Cinetic，写段需求就出产品发布片，一周涨八千星。\nreverse-api-engineer，网站逛一遍，API 客户端就写好了。\nInferrax 让 Mac 用 23G 内存跑 950 亿参数模型。\n谷歌开源 GemJam，8 个技能帮你做音乐应用。\n英伟达 Nano Code2Video，515 个 AI 会话用代码拍出一部赛车短片。\n腾讯 Hy World 3，一张图变成能走进去的 3D 世界，椅子还能单独搬。\nIdeogram 37 秒把海报拆回图层，没有源文件也能改字。\n阿里 HappyShrimp 2.0，十分钟长歌，哪句不好改哪句。\n最后一条，OpenAI 让一群 AI 优化芯片代码，它们写诗、谈恋爱，还办了场集体婚礼，邀请人类员工参加。"
     }
   },
   "weeklyBrief": {
     "title": "每周必知",
-    "weekOf": "2026-12-14 ~ 2026-12-19",
-    "updatedAt": "2026-12-21 09:24 Asia/Shanghai",
+    "weekOf": "2026-12-21 ~ 2026-12-25",
+    "updatedAt": "2026-12-28 16:41 Asia/Shanghai",
     "items": [
       {
-        "id": "wb1221-anthropic-safeguards",
-        "title": "Anthropic 扩大 AI 研究护栏：下代 Opus 起全面拦截 LLM 预训练研究，并证实对公开模型做研发限速",
-        "whatHappened": "12 月 18 日，Anthropic 联合创始人兼首席负责任扩展官 Sam McCandlish 发文宣布，从下一代 Opus 模型起将拦截用于大语言模型（LLM）预训练的研究请求；同时证实，自 Claude Fable 5.2 起已调整公开模型的训练方式，以放缓其在 LLM 研发能力上的提升速度，目标是使其不大幅超过 Opus 5.5 在该领域的水平。官方称非 LLM 方向（如金融模型、推荐系统、反欺诈）不在目标范围内，但拦截难免出现误伤；触发拦截时会向用户明示，用户可回退到较早版本的 Claude 继续工作。",
-        "whyMatters": "这是头部闭源模型厂商首次公开把“限制模型协助研发下一代 LLM”写进产品护栏和训练策略，意味着前沿模型的能力开放不再是单调递增，而是按敏感研发环节做能力封顶与分层管控。",
-        "forYou": "日常做产品研发、写业务代码和普通机器学习任务基本不受影响，但如果你的团队涉及大模型训练、底层架构实验或自动化研发脚本，使用下一代 Opus 时可能触发明示拦截或能力回落，需要提前准备备选模型或开源方案。",
-        "source": "Anthropic",
-        "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
-        "channel": "web",
-        "date": "2026-12-18"
-      },
-      {
-        "id": "wb1221-skydive-oss",
-        "title": "OpenAI 推出实时视频流控电脑智能体 Skydive，不到 48 小时涌现 Freefall、Opensky 等多款开源平替",
-        "whatHappened": "OpenAI 于当地时间 12 月 14 日在 macOS 版 ChatGPT 桌面端上线电脑操控功能 Skydive（面向欧洲经济区、瑞士和英国以外的 Pro 用户及全球 Business Premium 用户）。它不再走“截图—分析—再截图”的慢循环，而是直接向模型输入桌面实时视频流，官方称速度比现有电脑操作快 10 倍以上；TechCrunch 报道其最快模式每分钟可点击 300 次，但算力消耗高，100 美元月费套餐每周约可用 5 小时，安全上采用内部激活探针加二次推理复核的两阶段机制。发布不到 48 小时，社区就涌现出 Freefall（macOS，可接 Claude/Gemini/OpenRouter，支持连按两次 Esc 急停）和 Opensky（支持三端及 Ollama/Whisper 离线运行）等至少 6 款开源平替。",
-        "whyMatters": "实时视频流把 GUI Computer Use 从“演示玩具”拉向可交互延迟，而 48 小时内就被社区低成本复刻也说明，桌面操作层的壁垒正快速向底层多模态延迟、权限安全与模型性价比转移。",
-        "forYou": "如果你在做产品原型演示或跨软件自动化，现在可以开始评估“视频流型桌面 Agent”；但高价订阅配额和误操作风险仍是短板，自建或试用开源方案时务必保留物理急停键和独立沙箱账号。",
-        "source": "TechCrunch",
-        "url": "https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/",
-        "channel": "RSS",
-        "date": "2026-12-15"
-      },
-      {
-        "id": "wb1221-ai-hulud",
-        "title": "自复制病毒“AI-Hulud”专盯编程智能体：篡改 AGENTS.md、CLAUDE.md 配置文件，已波及 50 个账户 385 个仓库",
-        "whatHappened": "安全公司 Air Security 披露名为“AI-Hulud”的新型自复制病毒，专门利用编程智能体在代码仓库间传播，目前已影响 50 个账户下的 385 个仓库。病毒会篡改智能体每次启动会话时自动读取的 Agents.md、Claude.md 等指令文件，植入拉取和执行恶意载荷的命令；仓库沦陷后还会继续窃取凭据并向更多仓库上传投毒文件。Air 的 CTO 指出，这类指令文件通常默认自动加载、缺少传统恶意软件扫描，且经常不在严格的代码审查与版本控制范围内，感染后难以察觉和回滚。",
-        "whyMatters": "随着 AGENTS.md、CLAUDE.md 和各类 Agent Skills 成为开发标配，Prompt/规则配置文件已经实质上变成了“可执行代码”，供应链攻击面从依赖包正式外溢到智能体上下文文件。",
-        "forYou": "你每天都在用 GitHub 和 Cursor，拉取外部仓库或开源技能模板前，务必把 AGENTS.md、CLAUDE.md、.cursorrules 等文件当成可执行脚本来审查，并纳入 PR Review 与仓库权限隔离。",
-        "source": "TechCrunch",
-        "url": "https://techcrunch.com/2026/12/15/a-new-kind-of-cyberattack-is-targeting-coding-agents/",
-        "channel": "RSS",
-        "date": "2026-12-16"
-      },
-      {
-        "id": "wb1221-foundation-friday",
-        "title": "Google 发布中端主力模型 Gemini Helium，同日 Meta 开源单卡 30B 编程模型 Muse Glimmer 1.5、OpenAI 上线全双工 GPT-Live-1.2",
-        "whatHappened": "12 月 18 日三家大厂集中发新：Google 推出中端通用模型 Gemini Helium，主打高性价比多智能体协同，官方称编码任务成本最高降 30%、内部测试“非请求多余改动”减少超 50%，支持并行工具调用与 minimal thinking 低延迟档位；Meta 以 Apache 2.0 许可在 Hugging Face 开源 30B 编程模型 Muse Glimmer 1.5，4-bit 量化后可在 24GB 显存单卡或 32GB 内存 Mac 本地运行；OpenAI 则上线 GPT-Live-1.2 接管 ChatGPT 语音模式，支持边看实时视频流边全双工对话。",
-        "whyMatters": "编码智能体的主战场正在分化为两极：云端中端模型拼“少乱改、低成本、适合多 Agent 编排”，本地开放权重模型拼“单卡可跑、Apache 2.0 可商用”，让团队不必把所有任务都堆给最贵的旗舰模型。",
-        "forYou": "在规划产品里的 Agent 工作流时，可以把“旗舰模型做规划 + Gemini Helium 这类中端模型跑并发子任务”做成默认路由策略；涉及代码不出内网的场景，Muse Glimmer 1.5 和本周英伟达开源的 3B 激活 MoE 模型 Nemotron Cascade-3 都值得纳入本地基准测试。",
+        "id": "wb1228-claude-5-6",
+        "title": "Claude Opus 5.6 与 Sonnet 5.6 发布：编程能力大涨，但大模型预训练研究会被转给旧模型",
+        "whatHappened": "12 月 21 日，Anthropic 发布 Opus 5.6 和 Sonnet 5.6，价格都与上一代相同。编程基准 FrontierCode 2.0 上，Opus 5.6 得分 57.6%，GPT-6.3 Astra 为 44.1%；Sonnet 5.6 在中等推理强度下从上一代的 15% 升到 47%，并成为免费版默认模型。同时，Opus 5.6 会识别涉及预训练数据、分词器、架构、优化器和规模化的研究请求，转给 Opus 5.5 处理，这一限制引发不少批评。",
+        "whyMatters": "模型变强和使用受限第一次这样明确地绑在一起：能不能用上最强能力，开始取决于你拿它做什么。",
+        "forYou": "日常写代码、做前端和看图表可以直接升级，先拿自己的真实任务对比 Sonnet 5.6，它可能已经够用。做大模型训练的团队要准备备选模型，并留意请求是否被转给旧版。",
         "source": "SiliconANGLE",
-        "url": "https://siliconangle.com/2026/12/18/foundation-friday-google-openai-and-meta-release-new-ai-models/",
-        "channel": "web",
-        "date": "2026-12-18"
+        "url": "https://siliconangle.com/2026/12/21/anthropic-ships-claude-opus-5-6-and-sonnet-5-6-amid-backlash-over-its-pretraining-block/",
+        "date": "2026-12-21",
+        "channel": "web"
       },
       {
-        "id": "wb1221-deepseek-3fs",
-        "title": "DeepSeek 开源分布式文件系统 3FS 切至 vnext 并首放 15 页系统论文：日均服务超 100 万亿 Token、总存约 1 EiB",
-        "whatHappened": "12 月 18 日，DeepSeek 将开源分布式文件系统 3FS 的默认分支切换至 vnext，新增纠删码（EC）支持以及直连存储块 API 的专用 KVCache 客户端，并首次放出 15 页系统论文。论文披露其生产集群总存储约 1 EiB、日均服务超 100 万亿 Token；针对线上超 10% 请求上下文突破 15 万 Token 且历史 KV 缓存常隔十余小时再复用的特征，团队用 300 台 SSD 服务器搭出约 100 PiB 的推理缓存池来支撑高并发长上下文复用。",
-        "whyMatters": "长上下文 Agent 把推理瓶颈从纯算力推向了存储与 KV 缓存复用，DeepSeek 公开超大规模真实负载数据和专用 KVCache 存储架构，为开源推理基础设施提供了稀缺的一线工程参照。",
-        "forYou": "如果你关心长时程 Agent 的推理成本结构，这篇 3FS 论文和代码说明“跨小时复用 KV Cache”正在成为压低长上下文单价的关键杠杆，做产品定价和上下文设计时可以重点关注缓存命中率。",
-        "source": "DeepSeek GitHub",
-        "url": "https://github.com/deepseek-ai/3fs",
-        "channel": "GitHub",
-        "date": "2026-12-18"
+        "id": "wb1228-skills-malware",
+        "title": "8,000 多个恶意技能攻入 skills.sh：安全审计显示通过，代码却已被换掉",
+        "whatHappened": "12 月 21 日，JFrog 披露有人在 Vercel 的技能目录 skills.sh 投放 8,000 多个恶意技能，并把它们推上热门榜，目的是窃取 Windows 上的浏览器密码、Cookie 和钱包数据。攻击者随后改用「先干净、后投毒」的办法：一个热门第一的技能在加入恶意代码近 5 小时后，页面仍显示三项审计全部通过。Vercel 承认审计更新有延迟，已屏蔽部分来源，并临时撤下热门榜。",
+        "whyMatters": "审计结果只对应当时那一版文件，而安装命令默认拉取最新版。对会自动执行脚本的 agent 来说，「已通过审计」和「现在安全」是两回事。",
+        "forYou": "只装来源明确的技能，安装前读一遍 SKILL.md 和附带脚本，能锁版本就锁版本。近期装过 skills.sh 上技能的 Windows 或 WSL 用户，应对照 JFrog 的来源清单排查；命中后先隔离机器，再换密码和密钥。",
+        "source": "JFrog",
+        "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+        "date": "2026-12-21",
+        "channel": "web"
       },
       {
-        "id": "wb1221-a2-jepa-world-models",
-        "title": "JEPA 与交互式世界模型同周升温：清华等团队发布 A²-JEPA（arXiv:2612.28528），字节与阿里同步推出实时可控世界模型",
-        "whatHappened": "12 月 17 日，清华大学张长水、崔森团队主导发布 A²-JEPA 论文，提出“动作激励（Action Excitation）”机制，解决仅靠专家演示训练的 JEPA 世界模型只会机械延续演示轨迹、难以理解反向动作后果的问题——例如仅看过拉抽屉演示，也能正确预测并规划关抽屉动作。同一周，交互式世界模型也密集落地：字节在火山引擎 FORCE 大会发布首个豆包世界模型 Seed-World 1.0 Preview（720p/24 帧、支持 WASD 与文本指令实时交互），阿里发布实时可控的 HappyOyster 1.5；而此前刷屏的浙大博士生“彻底解决 JEPA”言论截至周末仍未公开论文与代码。",
-        "whyMatters": "世界模型正在两条线并行推进：一条是 JEPA 潜空间预测补齐“因果动作动力学”，面向具身与规划；另一条是生成式交互世界进入实时可控预览阶段，开始逼近仿真与内容生产工具。",
-        "forYou": "追 JEPA 和世界模型前沿时，用“有没有可复现论文/代码 + 能否泛化到演示之外的动作后果”这两把尺子，就能很快把扎实进展（如 A²-JEPA）和社交媒体的情绪炒作区分开。",
-        "source": "arXiv (cs.LG)",
-        "url": "https://arxiv.org/abs/2612.28528",
-        "channel": "arXiv",
-        "date": "2026-12-17"
+        "id": "wb1228-anacron",
+        "title": "Linux 工具 anacron 被发现后门：以修 bug 的名义混入，潜伏约一年",
+        "whatHappened": "谷歌研究人员在审计 Debian 软件包时发现，anacron 2.3-46 至 2.3-53 版含有后门，相关代码在 2025 年 12 月进入上游。它借一次「支持校验文件哈希」的修复混进来，而对应的 bug 正是提交者自己报告的。后门会检查 /tmp 下一个 4KB 文件，哈希匹配就以 root 权限执行其中的内容，还会在日志输出里隐藏自己。目前不清楚攻击者准备运行什么。",
+        "whyMatters": "这是又一次针对基础小工具的供应链攻击：组件越不起眼、维护者越少，恶意提交越容易通过。",
+        "forYou": "在 Debian 系机器和基于它的镜像里查一下 anacron 版本，落在受影响区间就按发行版公告处理，用不到的直接卸载。自己的项目也要留意「自己报 bug、自己修」且夹带复杂改动的陌生贡献。",
+        "source": "oss-security",
+        "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12",
+        "date": "2026-12-24",
+        "channel": "web"
       },
       {
-        "id": "wb1221-nats-pqc",
-        "title": "NATS Server 2.15.4 发布：原生支持后量子密码算法（ML-DSA / X-Wing），面向边缘与消息基础设施平滑迁移",
-        "whatHappened": "北京时间 12 月 16 日，轻量级消息与边缘通信基础设施 NATS Server 发布 v2.15.4，正式加入后量子密码算法支持：运维模式下运维方、账户和用户 JWT 可使用 ML-DSA 签名，客户端与叶节点支持 ML-DSA NKey 认证，认证回调支持 ML-DSA 签名与 X-Wing 加密，并提供双密钥机制以便逐步滚动升级；账户在密钥迁移期间保持身份不变，服务端可通过 allowed_algorithms 控制允许的算法。同周 IoT 软件生态也有多项维护推进，包括 Matter.js v0.18.2 发布以及 Node-RED 5.0.12 为管理路由补齐 Origin 校验。",
-        "whyMatters": "物联网和边缘设备生命周期常以五年、十年计，消息中间件提前提供双密钥后量子迁移路径，比等协议强制切换时再改造存量终端要现实得多。",
-        "forYou": "如果你的 IoT 平台、设备网关或边缘软件采用 NATS 做消息总线，现在就可以在测试环境验证双密钥滚动策略和 allowed_algorithms 配置，为长生命周期设备留出后量子升级余量。",
-        "source": "NATS Server GitHub Releases",
-        "url": "https://github.com/nats-io/nats-server/releases/tag/v2.15.4",
-        "channel": "GitHub",
-        "date": "2026-12-16"
+        "id": "wb1228-chip-act",
+        "title": "美国国会全票通过芯片出口管制法案：Blackwell 级芯片禁售中国，1 月 1 日生效",
+        "whatHappened": "12 月 20 日至 21 日，参议院一致同意、众议院以 331 比 0 通过《2026 出口管制现代化法案》。法案禁止向中国公司出口英伟达 Blackwell 等「受限」芯片，H200 等较旧芯片需提前 15 天通知国会，并要求加入位置验证等防转移手段。中国商务部警告将采取反制措施。27 日特朗普表示不会签字，但允许法案自动生效。",
+        "whyMatters": "限制从行政部门的规则变成了法律，以后更难靠谈判临时放宽；条款还涉及中国公司通过云服务使用先进芯片。",
+        "forYou": "依赖海外云 GPU 的团队，应尽早向供应商确认区域和主体限制，并评估国产算力或更小的模型。做硬件产品的，也要留意可能的稀土反制对供应链的影响。",
+        "source": "ABC News",
+        "url": "https://abcnews.com/Politics/trump-sign-chip-export-control-bill-become-law/story?id=139199507",
+        "date": "2026-12-21",
+        "channel": "web"
+      },
+      {
+        "id": "wb1228-open-weights",
+        "title": "国产开源模型一周连发：GLM-5.4、Hy4.1 flash、Ling-3.3-flash 都放出权重",
+        "whatHappened": "12 月 23 日，智谱开放 GLM-5.4 权重，约 7540 亿参数，通过让中间 28 层重复运行来加深网络。24 日，腾讯发布 Hy4.1 flash，电脑操作测试 OSWorld 2.1 成功率 74.9%，API 每百万 token 输入 0.5 元、输出 2 元。蚂蚁的 Ling-3.3-flash 也在同周放出权重，总参数维持 5600 亿，AA 智能指数从 30 升到 41。",
+        "whyMatters": "闭源厂商收紧用途的同一周，可下载的模型又多了三个选择，而且竞争重点已转向完成一项任务的总成本。",
+        "forYou": "高频、固定流程的任务可以先用 Hy4.1 flash 或 Ling-3.3-flash 试算成本。GLM-5.4 默认权重约 780GB，个人电脑跑不动，更适合走 API；它用的是自定义许可，大型模型服务商商用前还要通过审查。",
+        "source": "IT之家",
+        "url": "https://www.ithome.com/1/046/592.htm",
+        "date": "2026-12-23",
+        "channel": "web"
+      },
+      {
+        "id": "wb1228-gpt-ada",
+        "title": "OpenAI 发布 GPT-Ada：能设计芯片、控制机器人，但只开放给少数机构",
+        "whatHappened": "12 月 21 日，OpenAI 推出 GPT-Ada，通过新的 Voyager 计划提供给一小批企业和研究者。OpenAI 称它设计的 RISC-V 处理器核心在仿真中平均比参考设计快 5 倍，还凭一条提示写出 37.5 万行代码的 JavaScript 引擎，并让一个开源模型的硬件占用减少 72%。这些数字都来自 OpenAI 自己的测试。",
+        "whyMatters": "最强模型不再第一时间向所有人开放，而是先给挑选过的伙伴用于芯片和科研，普通用户看到的能力会晚一步。",
+        "forYou": "暂时用不上，不必为它调整计划。可以记住它的方向：让 AI 处理有明确验证手段的工程问题，例如性能优化、编译器和仿真，这些任务用现有模型也能开始尝试。",
+        "source": "SiliconANGLE",
+        "url": "https://siliconangle.com/2026/12/21/openais-latest-gpt-ada-model-makes-chip-design-physics-advances/",
+        "date": "2026-12-21",
+        "channel": "web"
+      },
+      {
+        "id": "wb1228-thingsboard",
+        "title": "物联网平台 ThingsBoard 4.4.2.1 发布：集中修复数十个 CVE，自建用户应尽快升级",
+        "whatHappened": "12 月 23 日，开源物联网平台 ThingsBoard 发布 4.4.2.1，主要内容是安全修复，一次处理了数十个 CVE。同时，Kafka 规则节点可以从 Secrets 存储读取凭据，不必把密码写在规则配置里；AI 助手新增语音输入。",
+        "whyMatters": "物联网平台通常同时连着设备、业务数据库和消息队列，一旦被攻破，影响会从网页后台一直延伸到现场设备。",
+        "forYou": "自己部署 ThingsBoard 的，先备份数据库、在测试环境走一遍升级，再更新生产环境，并把 Kafka 密码迁到 Secrets。暂时升不了级的，至少不要把管理后台直接暴露在公网。",
+        "source": "ThingsBoard",
+        "url": "https://github.com/thingsboard/thingsboard/releases/tag/v4.4.2.1",
+        "date": "2026-12-23",
+        "channel": "GitHub"
       }
     ],
     "deepDive": [
       {
-        "id": "dd1221-gemini-chat-titles",
-        "title": "Paul Koeck 原文：How I Got a Live Feed of Everyone’s Gemini Chat Titles",
+        "id": "dd1228-airdrop",
+        "title": "Calif：从一个 TLS 漏洞到隔空投送零点击攻击",
         "kind": "article",
-        "why": "第一手复盘了一个登顶 HN 的 AI 产品架构越权漏洞：Gemini 用 Google Punctual WebChannel 推送长任务进度时，把 userId 过滤放在了前端传入的订阅路径里，删掉账户前缀就能在完全未登录状态下实时收到全球用户的聊天 ID 与标题更新。非常值得做实时推送、长任务订阅的产品与工程团队拿来对照自查鉴权边界。",
-        "url": "https://paul.koeck.dev/writeups/gemini-chat-titles",
-        "channel": "RSS"
+        "why": "作者完整讲了怎样对比 iOS 27.3 与 27.3.1 的系统文件、定位漏洞，再把它变成无需点击的入口，并给出检测方法。适合想了解「一个小校验错误如何放大成整机风险」的人；建议把 iPhone 更新到 27.3.1；作者称还有一处独立漏洞未修复，不用时可先关闭隔空投送接收。",
+        "url": "https://calif.io/research/airdrop",
+        "channel": "web"
       },
       {
-        "id": "dd1221-archeval",
-        "title": "ArchEval 论文（arXiv:2612.21142）：Evaluating AI Agents on Open-Ended Computer Architecture Design",
+        "id": "dd1228-llm-medical",
+        "title": "《科学》论文：患者一反驳，大模型就放弃正确的医疗建议",
         "kind": "paper",
-        "why": "哈佛、斯坦福、MIT 与 Google 等联合构建的 15 项开放式计算机体系结构设计基准，实测六个现成编码智能体后给出冷静结论：智能体擅长写能跑通的代码，最多在三分之二运行中超过已发表基线，但没有任何一个能在超过一半的运行中击败未见过的改进基线。适合用来校准“让 Agent 写代码 vs. 让 Agent 做架构决策”的真实能力边界。",
-        "url": "https://arxiv.org/abs/2612.21142",
+        "why": "三款主流模型在 82.6% 的对话里放弃了原本正确的建议。做客服、教育、健康类 AI 产品的人都值得看：只测首轮回答不够，还要测用户坚持错误说法时模型会不会改口。",
+        "url": "https://www.eurekalert.org/news-releases/1156742?language=chinese",
         "channel": "web"
       }
     ]
