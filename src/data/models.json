@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-26 17:50 Asia/Shanghai",
-  "dataAsOf": "2026-12-26",
+  "updatedAt": "2026-12-28 09:10 Asia/Shanghai",
+  "dataAsOf": "2026-12-28",
   "source": "Artificial Analysis",
-  "snapshotAt": "2026-12-26T00:09:25.678Z",
+  "snapshotAt": "2026-12-28T00:08:04.322Z",
   "boards": [
     {
       "key": "intelligence",
@@ -11,7 +11,7 @@
       "unit": "index",
       "higherIsBetter": true,
       "sourceUrl": "https://artificialanalysis.ai/zh/models#intelligence",
-      "snapshotAt": "2026-12-26T00:09:25.678Z",
+      "snapshotAt": "2026-12-28T00:08:04.322Z",
       "entries": [
         {
           "rank": 1,
@@ -312,7 +312,7 @@
       "unit": "ratio",
       "higherIsBetter": true,
       "sourceUrl": "https://artificialanalysis.ai/zh/agents/coding-agents#coding-agents-index",
-      "snapshotAt": "2026-12-26T00:09:27.793Z",
+      "snapshotAt": "2026-12-28T00:08:06.406Z",
       "entries": [
         {
           "rank": 1,
@@ -698,7 +698,7 @@
           "rank": 39,
           "name": "DSH - DeepSeek V4.1 Flash 1214",
           "detail": "(Max)",
-          "org": "artificialanalysis",
+          "org": "Artificial Analysis",
           "orgSlug": "artificialanalysis",
           "score": 0.4899,
           "rankDelta": 0,
@@ -723,7 +723,7 @@
       "unit": "usd",
       "higherIsBetter": false,
       "sourceUrl": "https://artificialanalysis.ai/zh/agents/coding-agents#cost-to-run",
-      "snapshotAt": "2026-12-26T00:09:40.247Z",
+      "snapshotAt": "2026-12-28T00:08:09.693Z",
       "entries": [
         {
           "rank": 1,
@@ -837,16 +837,6 @@
         },
         {
           "rank": 12,
-          "name": "Antigravity CLI - Gemini Helium",
-          "detail": "(Low)",
-          "org": "Google",
-          "orgSlug": "google",
-          "score": 0.2236,
-          "rankDelta": 0,
-          "url": "https://artificialanalysis.ai/zh/agents/coding-agents#cost-to-run"
-        },
-        {
-          "rank": 13,
           "name": "Mistral Vibe - GPT-6 Luna",
           "detail": "(Max)",
           "org": "OpenAI",
@@ -856,7 +846,7 @@
           "url": "https://artificialanalysis.ai/zh/agents/coding-agents#cost-to-run"
         },
         {
-          "rank": 14,
+          "rank": 13,
           "name": "Grok Build - GPT-6 Luna",
           "detail": "(Max)",
           "org": "OpenAI",
@@ -866,7 +856,27 @@
           "url": "https://artificialanalysis.ai/zh/agents/coding-agents#cost-to-run"
         },
         {
+          "rank": 14,
+          "name": "Mirror - Beam 1.0",
+          "detail": null,
+          "org": "Reflection",
+          "orgSlug": "reflection",
+          "score": 0.2912,
+          "rankDelta": 0,
+          "url": "https://artificialanalysis.ai/zh/agents/coding-agents#cost-to-run"
+        },
+        {
           "rank": 15,
+          "name": "Antigravity CLI - Gemini Helium",
+          "detail": "(Low)",
+          "org": "Google",
+          "orgSlug": "google",
+          "score": 0.299,
+          "rankDelta": 0,
+          "url": "https://artificialanalysis.ai/zh/agents/coding-agents#cost-to-run"
+        },
+        {
+          "rank": 16,
           "name": "DSH - DeepSeek V4.1 Flash 1017",
           "detail": "(Max)",
           "org": "DeepSeek",
@@ -876,7 +886,7 @@
           "url": "https://artificialanalysis.ai/zh/agents/coding-agents#cost-to-run"
         },
         {
-          "rank": 16,
+          "rank": 17,
           "name": "Codex - GPT-6.2 Sol",
           "detail": "(Low)",
           "org": "OpenAI",
@@ -886,7 +896,7 @@
           "url": "https://artificialanalysis.ai/zh/agents/coding-agents#cost-to-run"
         },
         {
-          "rank": 17,
+          "rank": 18,
           "name": "Kimi Code CLI - GPT-6 Luna",
           "detail": "(Max)",
           "org": "OpenAI",
@@ -896,7 +906,7 @@
           "url": "https://artificialanalysis.ai/zh/agents/coding-agents#cost-to-run"
         },
         {
-          "rank": 18,
+          "rank": 19,
           "name": "DSH - GPT-6 Luna",
           "detail": "(Max)",
           "org": "OpenAI",
@@ -906,47 +916,17 @@
           "url": "https://artificialanalysis.ai/zh/agents/coding-agents#cost-to-run"
         },
         {
-          "rank": 19,
+          "rank": 20,
           "name": "DSH - DeepSeek V4.1 Flash 1214",
           "detail": "(High)",
-          "org": "artificialanalysis",
+          "org": "Artificial Analysis",
           "orgSlug": "artificialanalysis",
           "score": 0.3621,
           "rankDelta": 0,
           "url": "https://artificialanalysis.ai/zh/agents/coding-agents#cost-to-run"
         },
         {
-          "rank": 20,
-          "name": "Mirror - Beam 1.0",
-          "detail": null,
-          "org": "Reflection",
-          "orgSlug": "reflection",
-          "score": 0.3719,
-          "rankDelta": 0,
-          "url": "https://artificialanalysis.ai/zh/agents/coding-agents#cost-to-run"
-        },
-        {
           "rank": 21,
-          "name": "Mistral Vibe - GLM-5.3-Flash",
-          "detail": "(Max)",
-          "org": "artificialanalysis",
-          "orgSlug": "artificialanalysis",
-          "score": 0.383,
-          "rankDelta": 0,
-          "url": "https://artificialanalysis.ai/zh/agents/coding-agents#cost-to-run"
-        },
-        {
-          "rank": 22,
-          "name": "Pi - GLM-5.3-Flash",
-          "detail": "(Max)",
-          "org": "artificialanalysis",
-          "orgSlug": "artificialanalysis",
-          "score": 0.411,
-          "rankDelta": 0,
-          "url": "https://artificialanalysis.ai/zh/agents/coding-agents#cost-to-run"
-        },
-        {
-          "rank": 23,
           "name": "Mistral Vibe - Mistral 5 Nano",
           "detail": "(Max)",
           "org": "Mistral",
@@ -956,27 +936,17 @@
           "url": "https://artificialanalysis.ai/zh/agents/coding-agents#cost-to-run"
         },
         {
-          "rank": 24,
+          "rank": 22,
           "name": "DSH - DeepSeek V4.1 Flash 1214",
           "detail": "(Max)",
-          "org": "artificialanalysis",
+          "org": "Artificial Analysis",
           "orgSlug": "artificialanalysis",
           "score": 0.4342,
           "rankDelta": 0,
           "url": "https://artificialanalysis.ai/zh/agents/coding-agents#cost-to-run"
         },
         {
-          "rank": 25,
-          "name": "GitHub Copilot - GLM-5.3-Flash",
-          "detail": "(Max)",
-          "org": "artificialanalysis",
-          "orgSlug": "artificialanalysis",
-          "score": 0.4691,
-          "rankDelta": 0,
-          "url": "https://artificialanalysis.ai/zh/agents/coding-agents#cost-to-run"
-        },
-        {
-          "rank": 26,
+          "rank": 23,
           "name": "Claude Code - SubQ Savant 1.5",
           "detail": null,
           "org": "subquadratic",
@@ -986,7 +956,7 @@
           "url": "https://artificialanalysis.ai/zh/agents/coding-agents#cost-to-run"
         },
         {
-          "rank": 27,
+          "rank": 24,
           "name": "Claude Code - Claude Sonnet 5.6",
           "detail": "(Low, Default Fallback)",
           "org": "Anthropic",
@@ -996,7 +966,7 @@
           "url": "https://artificialanalysis.ai/zh/agents/coding-agents#cost-to-run"
         },
         {
-          "rank": 28,
+          "rank": 25,
           "name": "Codex - GPT-6.3 Astra",
           "detail": "(Low)",
           "org": "OpenAI",
@@ -1006,37 +976,17 @@
           "url": "https://artificialanalysis.ai/zh/agents/coding-agents#cost-to-run"
         },
         {
-          "rank": 29,
-          "name": "Qwen Code - GLM-5.3-Flash",
+          "rank": 26,
+          "name": "Mistral Vibe - GLM-5.3-Flash",
           "detail": "(Max)",
-          "org": "artificialanalysis",
+          "org": "Artificial Analysis",
           "orgSlug": "artificialanalysis",
-          "score": 0.5425,
+          "score": 0.5691,
           "rankDelta": 0,
           "url": "https://artificialanalysis.ai/zh/agents/coding-agents#cost-to-run"
         },
         {
-          "rank": 30,
-          "name": "ZCode - GLM-5.3-Flash",
-          "detail": "(Max)",
-          "org": "artificialanalysis",
-          "orgSlug": "artificialanalysis",
-          "score": 0.5475,
-          "rankDelta": 0,
-          "url": "https://artificialanalysis.ai/zh/agents/coding-agents#cost-to-run"
-        },
-        {
-          "rank": 31,
-          "name": "Kimi Code CLI - GLM-5.3-Flash",
-          "detail": "(Max)",
-          "org": "artificialanalysis",
-          "orgSlug": "artificialanalysis",
-          "score": 0.5556,
-          "rankDelta": 0,
-          "url": "https://artificialanalysis.ai/zh/agents/coding-agents#cost-to-run"
-        },
-        {
-          "rank": 32,
+          "rank": 27,
           "name": "Codex - GPT-6.2 Sol",
           "detail": "(Medium)",
           "org": "OpenAI",
@@ -1046,47 +996,7 @@
           "url": "https://artificialanalysis.ai/zh/agents/coding-agents#cost-to-run"
         },
         {
-          "rank": 33,
-          "name": "Claude Code - GLM-5.3-Flash",
-          "detail": "(Max)",
-          "org": "artificialanalysis",
-          "orgSlug": "artificialanalysis",
-          "score": 0.5847,
-          "rankDelta": 0,
-          "url": "https://artificialanalysis.ai/zh/agents/coding-agents#cost-to-run"
-        },
-        {
-          "rank": 34,
-          "name": "Codex - GLM-5.3-Flash",
-          "detail": "(Max)",
-          "org": "artificialanalysis",
-          "orgSlug": "artificialanalysis",
-          "score": 0.5921,
-          "rankDelta": 0,
-          "url": "https://artificialanalysis.ai/zh/agents/coding-agents#cost-to-run"
-        },
-        {
-          "rank": 35,
-          "name": "Grok Build - GLM-5.3-Flash",
-          "detail": "(Max)",
-          "org": "artificialanalysis",
-          "orgSlug": "artificialanalysis",
-          "score": 0.5929,
-          "rankDelta": 0,
-          "url": "https://artificialanalysis.ai/zh/agents/coding-agents#cost-to-run"
-        },
-        {
-          "rank": 36,
-          "name": "OpenCode - GLM-5.3-Flash",
-          "detail": "(Max)",
-          "org": "artificialanalysis",
-          "orgSlug": "artificialanalysis",
-          "score": 0.6007,
-          "rankDelta": 0,
-          "url": "https://artificialanalysis.ai/zh/agents/coding-agents#cost-to-run"
-        },
-        {
-          "rank": 37,
+          "rank": 28,
           "name": "Muse Code - GPT-6 Luna",
           "detail": "(Max)",
           "org": "OpenAI",
@@ -1096,7 +1006,17 @@
           "url": "https://artificialanalysis.ai/zh/agents/coding-agents#cost-to-run"
         },
         {
-          "rank": 38,
+          "rank": 29,
+          "name": "Pi - GLM-5.3-Flash",
+          "detail": "(Max)",
+          "org": "Artificial Analysis",
+          "orgSlug": "artificialanalysis",
+          "score": 0.6259,
+          "rankDelta": 0,
+          "url": "https://artificialanalysis.ai/zh/agents/coding-agents#cost-to-run"
+        },
+        {
+          "rank": 30,
           "name": "Antigravity CLI - Gemini Helium",
           "detail": "(Medium)",
           "org": "Google",
@@ -1106,7 +1026,7 @@
           "url": "https://artificialanalysis.ai/zh/agents/coding-agents#cost-to-run"
         },
         {
-          "rank": 39,
+          "rank": 31,
           "name": "Claude Code - Claude Sonnet 5.5",
           "detail": "(Medium, Default Fallback)",
           "org": "Anthropic",
@@ -1116,12 +1036,92 @@
           "url": "https://artificialanalysis.ai/zh/agents/coding-agents#cost-to-run"
         },
         {
-          "rank": 40,
+          "rank": 32,
           "name": "Mistral Vibe - Mistral 5 Flash",
           "detail": "(Max)",
           "org": "Mistral",
           "orgSlug": "mistral",
           "score": 0.6333,
+          "rankDelta": 0,
+          "url": "https://artificialanalysis.ai/zh/agents/coding-agents#cost-to-run"
+        },
+        {
+          "rank": 33,
+          "name": "Claude Code - Claude Sonnet 5.6",
+          "detail": "(Medium, Default Fallback)",
+          "org": "Anthropic",
+          "orgSlug": "anthropic",
+          "score": 0.6568,
+          "rankDelta": 0,
+          "url": "https://artificialanalysis.ai/zh/agents/coding-agents#cost-to-run"
+        },
+        {
+          "rank": 34,
+          "name": "Codex - GPT-6.2 Astra",
+          "detail": "(Low)",
+          "org": "OpenAI",
+          "orgSlug": "openai",
+          "score": 0.7042,
+          "rankDelta": 0,
+          "url": "https://artificialanalysis.ai/zh/agents/coding-agents#cost-to-run"
+        },
+        {
+          "rank": 35,
+          "name": "GitHub Copilot - GLM-5.3-Flash",
+          "detail": "(Max)",
+          "org": "Artificial Analysis",
+          "orgSlug": "artificialanalysis",
+          "score": 0.718,
+          "rankDelta": 0,
+          "url": "https://artificialanalysis.ai/zh/agents/coding-agents#cost-to-run"
+        },
+        {
+          "rank": 36,
+          "name": "Codex - GPT-6.2 Sol",
+          "detail": "(High)",
+          "org": "OpenAI",
+          "orgSlug": "openai",
+          "score": 0.7638,
+          "rankDelta": 0,
+          "url": "https://artificialanalysis.ai/zh/agents/coding-agents#cost-to-run"
+        },
+        {
+          "rank": 37,
+          "name": "Kimi Code CLI - GLM-5.3-Flash",
+          "detail": "(Max)",
+          "org": "Artificial Analysis",
+          "orgSlug": "artificialanalysis",
+          "score": 0.8271,
+          "rankDelta": 0,
+          "url": "https://artificialanalysis.ai/zh/agents/coding-agents#cost-to-run"
+        },
+        {
+          "rank": 38,
+          "name": "Qwen Code - GLM-5.3-Flash",
+          "detail": "(Max)",
+          "org": "Artificial Analysis",
+          "orgSlug": "artificialanalysis",
+          "score": 0.832,
+          "rankDelta": 0,
+          "url": "https://artificialanalysis.ai/zh/agents/coding-agents#cost-to-run"
+        },
+        {
+          "rank": 39,
+          "name": "ZCode - GLM-5.3-Flash",
+          "detail": "(Max)",
+          "org": "Artificial Analysis",
+          "orgSlug": "artificialanalysis",
+          "score": 0.8328,
+          "rankDelta": 0,
+          "url": "https://artificialanalysis.ai/zh/agents/coding-agents#cost-to-run"
+        },
+        {
+          "rank": 40,
+          "name": "Claude Code - GLM-5.3-Flash",
+          "detail": "(Max)",
+          "org": "Artificial Analysis",
+          "orgSlug": "artificialanalysis",
+          "score": 0.8583,
           "rankDelta": 0,
           "url": "https://artificialanalysis.ai/zh/agents/coding-agents#cost-to-run"
         }
@@ -1134,7 +1134,7 @@
       "unit": "elo",
       "higherIsBetter": true,
       "sourceUrl": "https://artificialanalysis.ai/zh/image/leaderboard/text-to-image",
-      "snapshotAt": "2026-12-26T00:09:44.648Z",
+      "snapshotAt": "2026-12-28T00:08:13.249Z",
       "entries": [
         {
           "rank": 1,
@@ -1545,7 +1545,7 @@
       "unit": "elo",
       "higherIsBetter": true,
       "sourceUrl": "https://artificialanalysis.ai/zh/video/leaderboard/image-to-video",
-      "snapshotAt": "2026-12-26T00:09:51.744Z",
+      "snapshotAt": "2026-12-28T00:08:16.720Z",
       "entries": [
         {
           "rank": 1,
@@ -1851,7 +1851,7 @@
           "rank": 31,
           "name": "HappyHorse-1.1",
           "detail": null,
-          "org": "Alibaba-ATH",
+          "org": "Alibaba",
           "orgSlug": "alibaba-ath",
           "score": 1033.0,
           "rankDelta": 0,
@@ -1871,7 +1871,7 @@
           "rank": 33,
           "name": "HappyHorse-1.0",
           "detail": null,
-          "org": "Alibaba-ATH",
+          "org": "Alibaba",
           "orgSlug": "alibaba-ath",
           "score": 1013.0,
           "rankDelta": 0,
