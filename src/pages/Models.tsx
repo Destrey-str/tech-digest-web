@@ -196,7 +196,7 @@ export default function Models({ embedded = false }: ModelsProps) {
         </header>
       )}
 
-      <main className={`mx-auto max-w-6xl ${embedded ? '' : 'pb-20 pt-6'} px-4 sm:px-6 lg:px-8`}>
+      <main className={`mx-auto max-w-7xl ${embedded ? '' : 'pb-20 pt-6'} px-4 sm:px-6 lg:px-8`}>
         {/* Hero — Trendkiln style */}
         <section>
           <h1 className="text-2xl font-semibold tracking-tight text-zinc-50 sm:text-3xl">
@@ -253,7 +253,7 @@ export default function Models({ embedded = false }: ModelsProps) {
 
         {/* Detail table */}
         <section className="mt-4">
-          <div className="overflow-x-auto rounded-xl border border-line">
+          <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-line bg-panel text-left text-ink-muted">
