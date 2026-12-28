@@ -117,13 +117,15 @@ function logoUrl(slug: string): string | null {
 /* Chart geometry (mirrors Trendkiln's aa-chart-svg: 960×380)         */
 /* ------------------------------------------------------------------ */
 
-// Widened canvas (1280×500) with horizontal labels directly under each bar,
-// so every score/icon/name maps to exactly one column. Height = 280 × score/max.
-const CHART_W = 1280
-const CHART_H = 500
-const BASELINE_Y = 360
-const BAR_MAX_H = 280
+// Trendkiln geometry: 960-wide canvas, 24 bars (step 35.33), baseline y=232,
+// bar height = 196 × score/max. Labels are rotated -38° so long names never
+// collide. Extra bottom space for the rotated labels + org icons.
+const CHART_W = 960
+const CHART_H = 460
+const BASELINE_Y = 232
+const BAR_MAX_H = 196
 const CHART_COUNT = 24
+const LOGO_SIZE = 20
 
 function formatScore(score: number, unit: string): string {
   if (unit === 'usd') return `$${score.toFixed(2)}`
@@ -385,18 +387,18 @@ function AaBarChart({
     )
   }
 
-  // Direct proportion: height = 280 × score/max.
+  // Direct proportion, exactly like Trendkiln: step 35.33, bar 23.83 wide,
+  // height = 196 × score/max.
   const maxScore = Math.max(...entries.map((e) => e.score))
-  const step = (CHART_W - 96) / CHART_COUNT
-  const barW = 30
-  const logoSize = 24
+  const step = (CHART_W - 112) / CHART_COUNT
+  const barW = 23.8333
   const dimmed = tip !== null
 
   return (
     <div className="aa-chart-wrap relative rounded-xl border border-line bg-[#0a0a0b] p-2 sm:p-4">
       <div className="overflow-x-auto">
         <svg
-          className="block h-auto w-full min-w-[860px]"
+          className="block h-auto w-full min-w-[760px]"
           viewBox={`0 0 ${CHART_W} ${CHART_H}`}
           width="100%"
           height={CHART_H}
@@ -407,7 +409,7 @@ function AaBarChart({
           <line x1={48} x2={CHART_W - 48} y1={BASELINE_Y} y2={BASELINE_Y} stroke="#3f3f46e6" strokeWidth={1} />
 
           {entries.map((e, i) => {
-            const centerX = 48 + step * (i + 0.5)
+            const centerX = 56 + step * (i + 0.5)
             const h = maxScore > 0 ? (e.score / maxScore) * BAR_MAX_H : 0
             const barY = BASELINE_Y - h
             const color = orgColor(e.orgSlug)
@@ -437,42 +439,42 @@ function AaBarChart({
                     y={barY}
                     width={barW}
                     height={h}
-                    rx={5}
+                    rx={4}
                     fill={color}
                     opacity={isHovered ? 1 : dimmed ? 0.35 : 0.92}
                     style={{ transition: 'opacity .15s ease, filter .15s ease' }}
                   />
                   <text
                     x={centerX}
-                    y={barY - 10}
+                    y={barY - 8}
                     textAnchor="middle"
                     fill="#f4f4f5"
-                    fontSize={16}
+                    fontSize={11}
                     fontWeight={700}
                     style={{ fontVariantNumeric: 'tabular-nums' }}
                   >
                     {formatScore(e.score, board.unit)}
                   </text>
 
-                  {/* Icon directly under the bar — clearly lit on dark background */}
+                  {/* Org icon under the baseline — light fill, readable on dark bg */}
                   {url ? (
                     <image
                       href={url}
-                      x={centerX - logoSize / 2}
-                      y={BASELINE_Y + 12}
-                      width={logoSize}
-                      height={logoSize}
+                      x={centerX - LOGO_SIZE / 2}
+                      y={BASELINE_Y + 6}
+                      width={LOGO_SIZE}
+                      height={LOGO_SIZE}
                       preserveAspectRatio="xMidYMid meet"
                       style={{ pointerEvents: 'none' }}
                     />
                   ) : (
-                    <g transform={`translate(${centerX}, ${BASELINE_Y + 24})`}>
-                      <circle r={12} fill={color} opacity={0.9} />
+                    <g transform={`translate(${centerX}, ${BASELINE_Y + 16})`}>
+                      <circle r={10} fill={color} opacity={0.9} />
                       <text
                         textAnchor="middle"
                         dominantBaseline="central"
                         fill="#fafafa"
-                        fontSize={10}
+                        fontSize={9}
                         fontWeight={700}
                         pointerEvents="none"
                       >
@@ -481,32 +483,21 @@ function AaBarChart({
                     </g>
                   )}
 
-                  {/* Name + mode on one line, directly under the icon */}
-                  <text
-                    x={centerX}
-                    y={BASELINE_Y + 62}
-                    textAnchor="middle"
-                    fill="#e4e4e7"
-                    fontSize={15}
-                    fontWeight={600}
-                  >
-                    {e.name}
-                    {e.detail && (
-                      <tspan fill="#a1a1aa" fontSize={13} fontWeight={500}>
-                        {' '}
-                        {e.detail}
-                      </tspan>
-                    )}
-                  </text>
-                  <text
-                    x={centerX}
-                    y={BASELINE_Y + 86}
-                    textAnchor="middle"
-                    fill="#71717a"
-                    fontSize={12}
-                  >
-                    #{e.rank} · {e.org}
-                  </text>
+                  {/* Rotated -38° label: name with (max)/(high) suffix inline */}
+                  <g transform={`translate(${centerX}, ${BASELINE_Y + 36}) rotate(-38)`}>
+                    <text x={0} y={0} textAnchor="end" fill="#e4e4e7" fontSize={10} fontWeight={600}>
+                      {e.name}
+                      {e.detail && (
+                        <tspan fill="#a1a1aa" fontWeight={400}>
+                          {' '}
+                          {e.detail}
+                        </tspan>
+                      )}
+                    </text>
+                    <text x={0} y={13} textAnchor="end" fill="#71717a" fontSize={9}>
+                      #{e.rank} · {e.org}
+                    </text>
+                  </g>
                 </a>
               </g>
             )
