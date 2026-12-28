@@ -5,6 +5,8 @@
 // 流程：
 // 1. 抓取 trendkiln.pages.dev/models?kind=<kind> 的 SSR 页面（5 个榜单）。
 // 2. 解码 __NUXT_DATA__（Nuxt devalue 扁平数组）还原 payload.items。
+//    另从 Artificial Analysis 官方榜单页取开放权重模型，生成「开源模型能力排行榜」；
+//    该来源失败时沿用上一次的数据，不影响其他榜单。
 // 3. 校验：非空、rank 连续、分数为有限数；失败则不写入。
 // 4. 与当前 src/data/models.json 对比，快照时间戳相同且内容一致则不改动。
 
@@ -13,6 +15,9 @@ import { ROOT, log, warn, shanghaiStamp, shanghaiDate, readJson, writeJsonAtomic
 
 const MODELS_PATH = path.join(ROOT, 'src', 'data', 'models.json')
 const BASE_URL = 'https://trendkiln.pages.dev/models'
+
+const OPEN_KEY = 'open_weights'
+const OPEN_SOURCE_URL = 'https://artificialanalysis.ai/leaderboards/models'
 
 const KINDS = ['intelligence', 'coding_index', 'coding_cost', 'text_to_image', 'image_to_video']
 
@@ -37,6 +42,12 @@ const META = {
     nameCN: '图生视频',
     desc: 'Image-to-Video Leaderboard · Elo 评分（越高越好）',
   },
+}
+
+// Artificial Analysis 官方厂商名（小写）→ 本站使用的 orgSlug；未列出的直接用小写原名。
+const AA_ORG_SLUG = {
+  kimi: 'moonshot',
+  'z.ai': 'zhipu',
 }
 
 // slug（小写）→ 显示名；未列出的原样保留。
@@ -72,6 +83,10 @@ const ORG_DISPLAY = {
   sublinear: 'Sublinear',
   'alibaba-ath': 'Alibaba',
   artificialanalysis: 'Artificial Analysis',
+  inclusionai: 'InclusionAI',
+  baidu: 'Baidu',
+  xiaomi: 'Xiaomi',
+  cohere: 'Cohere',
 }
 
 /** 反序列化 Nuxt devalue 扁平数组。数字槽位存字面量，其余按引用递归展开。 */
@@ -170,11 +185,104 @@ async function fetchBoard(kind) {
   }
 }
 
+/** 从 text 的 start 位置（必须是 '['）截取完整的 JSON 数组并解析。 */
+function parseArrayAt(text, start) {
+  let depth = 0
+  let inString = false
+  for (let i = start; i < text.length; i++) {
+    const c = text[i]
+    if (inString) {
+      if (c === '\\') i++
+      else if (c === '"') inString = false
+    } else if (c === '"') inString = true
+    else if (c === '[') depth++
+    else if (c === ']' && --depth === 0) return JSON.parse(text.slice(start, i + 1))
+  }
+  throw new Error('JSON 数组不完整')
+}
+
+/** 官方页面不提供名次变化，按本站上一次快照计算；同一天重复运行时保留当天已算出的变化。 */
+function openRankDelta(entry, previous, today) {
+  const old = previous?.entries?.find((e) => e.url === entry.url)
+  if (!old) return 0
+  if (previous.snapshotAt === today && old.rank === entry.rank) return old.rankDelta
+  return old.rank - entry.rank
+}
+
+async function fetchOpenBoard(previous) {
+  const html = await fetchText(OPEN_SOURCE_URL, { timeoutMs: 45000 })
+  const flight = [...html.matchAll(/self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)/g)]
+    .map((m) => JSON.parse(m[1]))
+    .join('')
+  const marker = '"initialModels":'
+  const at = flight.indexOf(marker)
+  if (at < 0) throw new Error('未找到 initialModels')
+  const models = parseArrayAt(flight, at + marker.length)
+
+  // 同一模型有多个推理档位时只保留最高分，与「智能指数」榜的口径一致。
+  const best = new Map()
+  for (const m of models) {
+    if (m.isOpenWeights !== true || m.deprecated || !Number.isFinite(m.intelligenceIndex)) continue
+    const slug = m.release?.slug
+    if (!slug) throw new Error(`${m.name} 缺少 release.slug`)
+    if (!best.has(slug) || m.intelligenceIndex > best.get(slug).intelligenceIndex) best.set(slug, m)
+  }
+  if (best.size < 5) throw new Error(`开放权重模型只有 ${best.size} 个，页面结构可能已变化`)
+
+  const today = shanghaiDate()
+  const entries = [...best.entries()]
+    .sort(([, a], [, b]) => b.intelligenceIndex - a.intelligenceIndex)
+    .map(([slug, m], i) => {
+      const orgRaw = String(m.modelCreatorName ?? '').trim()
+      const orgSlug = AA_ORG_SLUG[orgRaw.toLowerCase()] ?? orgRaw.toLowerCase()
+      const { primary, detail } = splitName(m.shortName || m.name)
+      const entry = {
+        rank: i + 1,
+        name: primary,
+        detail,
+        org: ORG_DISPLAY[orgSlug] ?? orgRaw,
+        orgSlug,
+        score: Math.round(m.intelligenceIndex * 10000) / 10000,
+        rankDelta: 0,
+        url: `https://artificialanalysis.ai/models/${slug}`,
+      }
+      entry.rankDelta = openRankDelta(entry, previous, today)
+      return entry
+    })
+
+  return {
+    key: OPEN_KEY,
+    nameCN: '开源模型能力排行榜',
+    description: '开放权重模型 · Artificial Analysis Intelligence Index 综合智能评分（越高越好）',
+    unit: 'index',
+    higherIsBetter: true,
+    sourceUrl: OPEN_SOURCE_URL,
+    snapshotAt: today,
+    entries,
+  }
+}
+
 async function main() {
+  let current = null
+  try {
+    current = await readJson(MODELS_PATH)
+  } catch {
+    warn('读取当前 models.json 失败，将以新数据覆盖。')
+  }
+
   const boards = []
   for (const kind of KINDS) {
     boards.push(await fetchBoard(kind))
     log(`已抓取 ${kind}：${boards[boards.length - 1].entries.length} 条`)
+  }
+
+  const previousOpen = current?.boards?.find((b) => b.key === OPEN_KEY)
+  try {
+    boards.push(await fetchOpenBoard(previousOpen))
+    log(`已抓取 ${OPEN_KEY}：${boards[boards.length - 1].entries.length} 条`)
+  } catch (err) {
+    warn(`开源模型榜抓取失败，${previousOpen ? '沿用上一次数据' : '本次不显示该榜'}：${err?.message || err}`)
+    if (previousOpen) boards.push(previousOpen)
   }
 
   const snap = boards[0].snapshotAt ?? new Date().toISOString()
@@ -190,13 +298,6 @@ async function main() {
       { name: 'Artificial Analysis — Image Leaderboard', url: 'https://artificialanalysis.ai/image/leaderboard/text-to-image' },
       { name: 'Artificial Analysis — Video Leaderboard', url: 'https://artificialanalysis.ai/video/leaderboard/image-to-video' },
     ],
-  }
-
-  let current = null
-  try {
-    current = await readJson(MODELS_PATH)
-  } catch {
-    warn('读取当前 models.json 失败，将以新数据覆盖。')
   }
 
   // 内容与快照相同 → 不动文件，避免每日空提交。

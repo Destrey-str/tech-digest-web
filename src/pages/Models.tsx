@@ -74,6 +74,10 @@ const ORG_COLORS: Record<string, string> = {
   reflection: '#C4B5FD',
   sublinear: '#F472B6',
   'thinking machines': '#D4D4D8',
+  inclusionai: '#22D3EE',
+  baidu: '#2932E1',
+  xiaomi: '#FF6900',
+  cohere: '#FF7759',
 }
 
 /** Two-letter monogram for the fallback badge when no logo asset exists. */
@@ -105,6 +109,8 @@ const LOGO_FILES: Record<string, string> = {
   microsoft: 'microsoft.svg',
   bytedance: 'bytedance.svg',
   tencent: 'tencentqq.svg',
+  baidu: 'baidu.svg',
+  xiaomi: 'xiaomi.svg',
 }
 
 function logoUrl(slug: string): string | null {
@@ -406,7 +412,6 @@ function AaBarChart({
             {entries.map((e) => {
               const barH = maxScore > 0 ? (e.score / maxScore) * BAR_MAX_H : 0
               const color = orgColor(e.orgSlug)
-              const isHovered = tip?.entry === e
               return (
                 <a
                   key={`${e.rank}-${e.name}`}
@@ -414,8 +419,8 @@ function AaBarChart({
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${displayName(e)}，${e.org}，${formatScore(e.score, board.unit)}`}
-                  className="relative block shrink-0 transition-opacity duration-150"
-                  style={{ width: `${100 / CHART_COUNT}%`, opacity: tip && !isHovered ? 0.45 : 1 }}
+                  className="relative block shrink-0"
+                  style={{ width: `${100 / CHART_COUNT}%` }}
                   onMouseEnter={(ev) => {
                     const bar = ev.currentTarget.querySelector('[data-bar]')
                     if (bar) setTip({ entry: e, rect: bar.getBoundingClientRect() })
