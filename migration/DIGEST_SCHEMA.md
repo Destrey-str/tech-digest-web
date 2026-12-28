@@ -14,8 +14,8 @@
   "monthly": [ /* RepoItem，约 10 条，period = "month" */ ],
   "news":    [ /* NewsItem，cn / intl / tech / iot 各约 8 条 */ ],
   "columns": {
-    "infoGap":  { /* InfoGapColumn，约 6 条 */ },
-    "aiWeekly": { /* AiWeeklyColumn，约 8 条 */ }
+    "infoGap":  { /* InfoGapColumn，5–7 条 */ },
+    "aiWeekly": { /* AiWeeklyColumn，15–20 条 */ }
   },
   "weeklyBrief": { /* WeeklyBrief，可选；周一更新，工作日必须原样保留 */ }
 }
@@ -93,7 +93,7 @@
 | `title` | string | 当前为「信息差」 |
 | `subtitle` | string | 栏目副标题 |
 | `updatedAt` | string | `YYYY-MM-DD HH:mm Asia/Shanghai` |
-| `items` | ColumnItem[] | 约 6 条 |
+| `items` | ColumnItem[] | 5–7 条 |
 | `fullScript` | string | 完整口播稿，按「第一条…第二条…」串联 |
 
 ### columns.aiWeekly（AiWeeklyColumn）
@@ -104,7 +104,7 @@
 | `subtitle` | string | 栏目副标题 |
 | `weekOf` | string | 覆盖范围，如 `2026-12-21 ~ 2026-12-25` |
 | `updatedAt` | string | `YYYY-MM-DD HH:mm Asia/Shanghai` |
-| `items` | ColumnItem[] | 约 8 条 |
+| `items` | ColumnItem[] | 15–20 条 |
 | `fullScript` | string | 完整口播稿 |
 
 ## weeklyBrief（WeeklyBrief，「每周必知」）
