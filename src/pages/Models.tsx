@@ -127,7 +127,7 @@ const SCORE_H = 28
 const LABEL_MAX_W = 208
 /** Horizontal / vertical room a LABEL_MAX_W label needs once rotated -38°. */
 const LABEL_GUTTER = 148
-const LABEL_AREA_H = 182
+const LABEL_AREA_H = 174
 const TOOLTIP_W = 248
 
 function formatScore(score: number, unit: string): string {
@@ -459,9 +459,6 @@ function AaBarChart({
                       <div className="flex justify-end gap-1 whitespace-nowrap text-[11px] leading-[13px]">
                         <span className="min-w-0 truncate font-semibold text-zinc-200">{e.name}</span>
                         {e.detail && <span className="shrink-0 text-zinc-400">{shortDetail(e.detail)}</span>}
-                      </div>
-                      <div className="truncate text-[9px] leading-[11px] text-zinc-500">
-                        #{e.rank} · {e.org}
                       </div>
                     </div>
                   </div>
