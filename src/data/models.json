@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-28 16:00 Asia/Shanghai",
-  "dataAsOf": "2026-12-28",
+  "updatedAt": "2026-12-29 16:10 Asia/Shanghai",
+  "dataAsOf": "2026-12-29",
   "source": "Artificial Analysis",
-  "snapshotAt": "2026-12-28T00:08:04.322Z",
+  "snapshotAt": "2026-12-29T00:13:42.294Z",
   "boards": [
     {
       "key": "intelligence",
@@ -11,7 +11,7 @@
       "unit": "index",
       "higherIsBetter": true,
       "sourceUrl": "https://artificialanalysis.ai/zh/models#intelligence",
-      "snapshotAt": "2026-12-28T00:08:04.322Z",
+      "snapshotAt": "2026-12-29T00:13:42.294Z",
       "entries": [
         {
           "rank": 1,
@@ -312,7 +312,7 @@
       "unit": "ratio",
       "higherIsBetter": true,
       "sourceUrl": "https://artificialanalysis.ai/zh/agents/coding-agents#coding-agents-index",
-      "snapshotAt": "2026-12-28T00:08:06.406Z",
+      "snapshotAt": "2026-12-29T00:13:47.149Z",
       "entries": [
         {
           "rank": 1,
@@ -723,7 +723,7 @@
       "unit": "usd",
       "higherIsBetter": false,
       "sourceUrl": "https://artificialanalysis.ai/zh/agents/coding-agents#cost-to-run",
-      "snapshotAt": "2026-12-28T00:08:09.693Z",
+      "snapshotAt": "2026-12-29T00:13:50.841Z",
       "entries": [
         {
           "rank": 1,
@@ -861,7 +861,7 @@
           "detail": null,
           "org": "Reflection",
           "orgSlug": "reflection",
-          "score": 0.2912,
+          "score": 0.2895,
           "rankDelta": 0,
           "url": "https://artificialanalysis.ai/zh/agents/coding-agents#cost-to-run"
         },
@@ -1134,7 +1134,7 @@
       "unit": "elo",
       "higherIsBetter": true,
       "sourceUrl": "https://artificialanalysis.ai/zh/image/leaderboard/text-to-image",
-      "snapshotAt": "2026-12-28T00:08:13.249Z",
+      "snapshotAt": "2026-12-29T00:13:59.651Z",
       "entries": [
         {
           "rank": 1,
@@ -1545,7 +1545,7 @@
       "unit": "elo",
       "higherIsBetter": true,
       "sourceUrl": "https://artificialanalysis.ai/zh/video/leaderboard/image-to-video",
-      "snapshotAt": "2026-12-28T00:08:16.720Z",
+      "snapshotAt": "2026-12-29T00:14:06.691Z",
       "entries": [
         {
           "rank": 1,
@@ -1956,7 +1956,7 @@
       "unit": "index",
       "higherIsBetter": true,
       "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
-      "snapshotAt": "2026-12-28",
+      "snapshotAt": "2026-12-29",
       "entries": [
         {
           "rank": 1,
@@ -2050,132 +2050,122 @@
         },
         {
           "rank": 10,
-          "name": "Ling 3.2 Flash",
-          "detail": null,
-          "org": "InclusionAI",
-          "orgSlug": "inclusionai",
-          "score": 29.5381,
-          "rankDelta": 0,
-          "url": "https://artificialanalysis.ai/models/ling-3-2-flash"
-        },
-        {
-          "rank": 11,
           "name": "ERNIE 5.5 Flash Preview",
           "detail": null,
           "org": "Baidu",
           "orgSlug": "baidu",
           "score": 28.9112,
-          "rankDelta": 0,
+          "rankDelta": 1,
           "url": "https://artificialanalysis.ai/models/ernie-5-5-flash"
         },
         {
-          "rank": 12,
+          "rank": 11,
           "name": "Inkling 2 Small",
           "detail": null,
           "org": "Thinking Machines",
           "orgSlug": "thinking machines",
           "score": 27.8827,
-          "rankDelta": 0,
+          "rankDelta": 1,
           "url": "https://artificialanalysis.ai/models/inkling-2-small"
         },
         {
-          "rank": 13,
+          "rank": 12,
           "name": "MiMo-V2.6-Pro",
           "detail": null,
           "org": "Xiaomi",
           "orgSlug": "xiaomi",
           "score": 27.4769,
-          "rankDelta": 0,
+          "rankDelta": 1,
           "url": "https://artificialanalysis.ai/models/mimo-v2-6-pro"
         },
         {
-          "rank": 14,
+          "rank": 13,
           "name": "GLM-5.3-Flash",
           "detail": "(max)",
           "org": "Zhipu",
           "orgSlug": "zhipu",
           "score": 25.8964,
-          "rankDelta": 0,
+          "rankDelta": 1,
           "url": "https://artificialanalysis.ai/models/glm-5-3-flash"
         },
         {
-          "rank": 15,
+          "rank": 14,
           "name": "Mistral Large 4",
           "detail": "(high)",
           "org": "Mistral",
           "orgSlug": "mistral",
           "score": 24.4039,
-          "rankDelta": 0,
+          "rankDelta": 1,
           "url": "https://artificialanalysis.ai/models/mistral-large-4"
         },
         {
-          "rank": 16,
+          "rank": 15,
           "name": "Qwen4 35B A3B",
           "detail": "(xhigh)",
           "org": "Alibaba",
           "orgSlug": "alibaba",
           "score": 23.9683,
-          "rankDelta": 0,
+          "rankDelta": 1,
           "url": "https://artificialanalysis.ai/models/qwen4-35b-a3b"
         },
         {
-          "rank": 17,
+          "rank": 16,
           "name": "Tencent Hy4 Flash",
           "detail": null,
           "org": "Tencent",
           "orgSlug": "tencent",
           "score": 22.2506,
-          "rankDelta": 0,
+          "rankDelta": 1,
           "url": "https://artificialanalysis.ai/models/tencent-hy4-flash"
         },
         {
-          "rank": 18,
+          "rank": 17,
           "name": "Inkling 2 Mini",
           "detail": null,
           "org": "Thinking Machines",
           "orgSlug": "thinking machines",
           "score": 19.008,
-          "rankDelta": 0,
+          "rankDelta": 1,
           "url": "https://artificialanalysis.ai/models/inkling-2-mini"
         },
         {
-          "rank": 19,
+          "rank": 18,
           "name": "Beam 1.0",
           "detail": null,
           "org": "Reflection",
           "orgSlug": "reflection",
           "score": 15.3988,
-          "rankDelta": 0,
+          "rankDelta": 1,
           "url": "https://artificialanalysis.ai/models/reflection-beam"
         },
         {
-          "rank": 20,
+          "rank": 19,
           "name": "Nemotron 3.5 Super VL",
           "detail": null,
           "org": "NVIDIA",
           "orgSlug": "nvidia",
           "score": 12.5096,
-          "rankDelta": 0,
+          "rankDelta": 1,
           "url": "https://artificialanalysis.ai/models/nemotron-3-5-super-vl"
         },
         {
-          "rank": 21,
+          "rank": 20,
           "name": "Command A+",
           "detail": null,
           "org": "Cohere",
           "orgSlug": "cohere",
           "score": 5.9083,
-          "rankDelta": 0,
+          "rankDelta": 1,
           "url": "https://artificialanalysis.ai/models/command-a-plus"
         },
         {
-          "rank": 22,
+          "rank": 21,
           "name": "North Mini Code",
           "detail": null,
           "org": "Cohere",
           "orgSlug": "cohere",
           "score": 3.2717,
-          "rankDelta": 0,
+          "rankDelta": 1,
           "url": "https://artificialanalysis.ai/models/north-mini-code"
         }
       ]
