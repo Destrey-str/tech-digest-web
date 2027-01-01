@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-31 15:53 Asia/Shanghai",
-  "dataAsOf": "2026-12-31",
+  "updatedAt": "2027-01-01 16:05 Asia/Shanghai",
+  "dataAsOf": "2027-01-01",
   "source": "Artificial Analysis",
-  "snapshotAt": "2026-12-31T00:04:35.649Z",
+  "snapshotAt": "2027-01-01T00:14:14.144Z",
   "boards": [
     {
       "key": "intelligence",
@@ -11,7 +11,7 @@
       "unit": "index",
       "higherIsBetter": true,
       "sourceUrl": "https://artificialanalysis.ai/zh/models#intelligence",
-      "snapshotAt": "2026-12-31T00:04:35.649Z",
+      "snapshotAt": "2027-01-01T00:14:14.144Z",
       "entries": [
         {
           "rank": 1,
@@ -45,183 +45,183 @@
         },
         {
           "rank": 4,
+          "name": "Grok 5",
+          "detail": "(max)",
+          "org": "SpaceX",
+          "orgSlug": "spacex",
+          "score": 59.6375,
+          "rankDelta": 0,
+          "url": "https://artificialanalysis.ai/models/grok-5"
+        },
+        {
+          "rank": 5,
           "name": "Gemini 4 Neon",
           "detail": "(xhigh)",
           "org": "Google",
           "orgSlug": "google",
           "score": 59.3905,
-          "rankDelta": 0,
+          "rankDelta": -1,
           "url": "https://artificialanalysis.ai/models/gemini-4-neon"
         },
         {
-          "rank": 5,
+          "rank": 6,
           "name": "Claude Sonnet 5.6",
           "detail": "(max)",
           "org": "Anthropic",
           "orgSlug": "anthropic",
           "score": 59.3084,
-          "rankDelta": 0,
+          "rankDelta": -1,
           "url": "https://artificialanalysis.ai/models/claude-sonnet-5-6"
         },
         {
-          "rank": 6,
+          "rank": 7,
           "name": "Gemini 4 Carbon",
           "detail": "(high)",
           "org": "Google",
           "orgSlug": "google",
           "score": 55.3159,
-          "rankDelta": 0,
+          "rankDelta": -1,
           "url": "https://artificialanalysis.ai/models/gemini-4-carbon"
         },
         {
-          "rank": 7,
+          "rank": 8,
           "name": "Gemini Helium",
           "detail": "(xhigh)",
           "org": "Google",
           "orgSlug": "google",
           "score": 55.3116,
-          "rankDelta": 0,
+          "rankDelta": -1,
           "url": "https://artificialanalysis.ai/models/gemini-helium"
         },
         {
-          "rank": 8,
+          "rank": 9,
           "name": "GPT-6.2 Sol",
           "detail": "(max)",
           "org": "OpenAI",
           "orgSlug": "openai",
           "score": 53.8089,
-          "rankDelta": 0,
+          "rankDelta": -1,
           "url": "https://artificialanalysis.ai/models/gpt-6-2-sol"
         },
         {
-          "rank": 9,
+          "rank": 10,
           "name": "GPT-6.1 Terra",
           "detail": "(max)",
           "org": "OpenAI",
           "orgSlug": "openai",
           "score": 47.0573,
-          "rankDelta": 0,
+          "rankDelta": -1,
           "url": "https://artificialanalysis.ai/models/gpt-6-1-terra"
         },
         {
-          "rank": 10,
+          "rank": 11,
           "name": "Muse Wonder Full",
           "detail": "(max)",
           "org": "Meta",
           "orgSlug": "meta",
           "score": 46.4893,
-          "rankDelta": 0,
+          "rankDelta": -1,
           "url": "https://artificialanalysis.ai/models/muse-wonder-full"
         },
         {
-          "rank": 11,
+          "rank": 12,
           "name": "MiniMax-M4",
           "detail": "(max)",
           "org": "MiniMax",
           "orgSlug": "minimax",
           "score": 43.3938,
-          "rankDelta": 0,
+          "rankDelta": -1,
           "url": "https://artificialanalysis.ai/models/minimax-m4"
         },
         {
-          "rank": 12,
+          "rank": 13,
           "name": "Kimi K3.1 Pro",
           "detail": "(max)",
           "org": "Moonshot",
           "orgSlug": "moonshot",
           "score": 43.1575,
-          "rankDelta": 0,
+          "rankDelta": -1,
           "url": "https://artificialanalysis.ai/models/kimi-k3-1-pro"
         },
         {
-          "rank": 13,
+          "rank": 14,
           "name": "Ling 3.3 Flash",
           "detail": null,
           "org": "InclusionAI",
           "orgSlug": "inclusionai",
           "score": 41.1037,
-          "rankDelta": 0,
+          "rankDelta": -1,
           "url": "https://artificialanalysis.ai/models/ling-3-3-flash"
         },
         {
-          "rank": 14,
+          "rank": 15,
           "name": "Muse Wonder",
           "detail": "(max)",
           "org": "Meta",
           "orgSlug": "meta",
           "score": 40.3103,
-          "rankDelta": 0,
+          "rankDelta": -1,
           "url": "https://artificialanalysis.ai/models/muse-wonder"
         },
         {
-          "rank": 15,
+          "rank": 16,
           "name": "DeepSeek V4.1 Flash 1214",
           "detail": "(max)",
           "org": "DeepSeek",
           "orgSlug": "deepseek",
           "score": 39.565,
-          "rankDelta": 0,
+          "rankDelta": -1,
           "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash"
         },
         {
-          "rank": 16,
+          "rank": 17,
           "name": "Qwen4 Max",
           "detail": null,
           "org": "Alibaba",
           "orgSlug": "alibaba",
           "score": 39.4395,
-          "rankDelta": 0,
+          "rankDelta": -1,
           "url": "https://artificialanalysis.ai/models/qwen4-max"
         },
         {
-          "rank": 17,
+          "rank": 18,
           "name": "Muse Ember 1.1",
           "detail": "(max)",
           "org": "Meta",
           "orgSlug": "meta",
           "score": 37.3732,
-          "rankDelta": 0,
+          "rankDelta": -1,
           "url": "https://artificialanalysis.ai/models/muse-ember-1-1"
         },
         {
-          "rank": 18,
+          "rank": 19,
           "name": "GLM-5.4",
           "detail": "(max)",
           "org": "Zhipu",
           "orgSlug": "zhipu",
           "score": 37.173,
-          "rankDelta": 0,
+          "rankDelta": -1,
           "url": "https://artificialanalysis.ai/models/glm-5-4"
         },
         {
-          "rank": 19,
+          "rank": 20,
           "name": "Mistral 5 Flash",
           "detail": "(max)",
           "org": "Mistral",
           "orgSlug": "mistral",
           "score": 36.7368,
-          "rankDelta": 0,
+          "rankDelta": -1,
           "url": "https://artificialanalysis.ai/models/mistral-5-0-flash"
         },
         {
-          "rank": 20,
+          "rank": 21,
           "name": "Amazon Ergo",
           "detail": null,
           "org": "Amazon",
           "orgSlug": "amazon",
           "score": 35.0743,
-          "rankDelta": 0,
+          "rankDelta": -1,
           "url": "https://artificialanalysis.ai/models/amazon-ergo"
-        },
-        {
-          "rank": 21,
-          "name": "Grok 4.7",
-          "detail": "(xhigh)",
-          "org": "xAI",
-          "orgSlug": "xai",
-          "score": 34.3926,
-          "rankDelta": 0,
-          "url": "https://artificialanalysis.ai/models/grok-4-7"
         },
         {
           "rank": 22,
@@ -312,7 +312,7 @@
       "unit": "ratio",
       "higherIsBetter": true,
       "sourceUrl": "https://artificialanalysis.ai/zh/agents/coding-agents#coding-agents-index",
-      "snapshotAt": "2026-12-31T00:04:38.057Z",
+      "snapshotAt": "2027-01-01T00:14:16.525Z",
       "entries": [
         {
           "rank": 1,
@@ -723,7 +723,7 @@
       "unit": "usd",
       "higherIsBetter": false,
       "sourceUrl": "https://artificialanalysis.ai/zh/agents/coding-agents#cost-to-run",
-      "snapshotAt": "2026-12-31T00:04:41.722Z",
+      "snapshotAt": "2027-01-01T00:14:20.387Z",
       "entries": [
         {
           "rank": 1,
@@ -1134,7 +1134,7 @@
       "unit": "elo",
       "higherIsBetter": true,
       "sourceUrl": "https://artificialanalysis.ai/zh/image/leaderboard/text-to-image",
-      "snapshotAt": "2026-12-31T00:04:45.415Z",
+      "snapshotAt": "2027-01-01T00:14:23.764Z",
       "entries": [
         {
           "rank": 1,
@@ -1223,7 +1223,7 @@
           "org": "Meta",
           "orgSlug": "meta",
           "score": 1186,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/zh/image/leaderboard/text-to-image"
         },
         {
@@ -1233,7 +1233,7 @@
           "org": "Black Forest Labs",
           "orgSlug": "black forest labs",
           "score": 1185,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/zh/image/leaderboard/text-to-image"
         },
         {
@@ -1243,7 +1243,7 @@
           "org": "Black Forest Labs",
           "orgSlug": "black forest labs",
           "score": 1183,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/zh/image/leaderboard/text-to-image"
         },
         {
@@ -1253,7 +1253,7 @@
           "org": "KlingAI",
           "orgSlug": "klingai",
           "score": 1178,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/zh/image/leaderboard/text-to-image"
         },
         {
@@ -1263,7 +1263,7 @@
           "org": "Google",
           "orgSlug": "google",
           "score": 1169,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/zh/image/leaderboard/text-to-image"
         },
         {
@@ -1273,17 +1273,17 @@
           "org": "Microsoft",
           "orgSlug": "microsoft",
           "score": 1169,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/zh/image/leaderboard/text-to-image"
         },
         {
           "rank": 15,
           "name": "Grok Imagine Image 2.0",
           "detail": null,
-          "org": "xAI",
-          "orgSlug": "xai",
+          "org": "SpaceX",
+          "orgSlug": "spacex",
           "score": 1166,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/zh/image/leaderboard/text-to-image"
         },
         {
@@ -1293,7 +1293,7 @@
           "org": "Microsoft",
           "orgSlug": "microsoft",
           "score": 1163,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/zh/image/leaderboard/text-to-image"
         },
         {
@@ -1303,7 +1303,7 @@
           "org": "Canva",
           "orgSlug": "canva",
           "score": 1157,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/zh/image/leaderboard/text-to-image"
         },
         {
@@ -1313,7 +1313,7 @@
           "org": "Google",
           "orgSlug": "google",
           "score": 1146,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/zh/image/leaderboard/text-to-image"
         },
         {
@@ -1323,7 +1323,7 @@
           "org": "ByteDance",
           "orgSlug": "bytedance",
           "score": 1134,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/zh/image/leaderboard/text-to-image"
         },
         {
@@ -1333,7 +1333,7 @@
           "org": "Meta",
           "orgSlug": "meta",
           "score": 1127,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/zh/image/leaderboard/text-to-image"
         },
         {
@@ -1343,7 +1343,7 @@
           "org": "Microsoft",
           "orgSlug": "microsoft",
           "score": 1124,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/zh/image/leaderboard/text-to-image"
         },
         {
@@ -1353,7 +1353,7 @@
           "org": "Microsoft",
           "orgSlug": "microsoft",
           "score": 1119,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/zh/image/leaderboard/text-to-image"
         },
         {
@@ -1363,7 +1363,7 @@
           "org": "Google",
           "orgSlug": "google",
           "score": 1118,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/zh/image/leaderboard/text-to-image"
         },
         {
@@ -1373,7 +1373,7 @@
           "org": "Microsoft",
           "orgSlug": "microsoft",
           "score": 1116,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/zh/image/leaderboard/text-to-image"
         },
         {
@@ -1383,7 +1383,7 @@
           "org": "Black Forest Labs",
           "orgSlug": "black forest labs",
           "score": 1115,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/zh/image/leaderboard/text-to-image"
         },
         {
@@ -1393,7 +1393,7 @@
           "org": "Google",
           "orgSlug": "google",
           "score": 1108,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/zh/image/leaderboard/text-to-image"
         },
         {
@@ -1403,7 +1403,7 @@
           "org": "ByteDance",
           "orgSlug": "bytedance",
           "score": 1105,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/zh/image/leaderboard/text-to-image"
         },
         {
@@ -1413,7 +1413,7 @@
           "org": "InclusionAI",
           "orgSlug": "inclusionai",
           "score": 1094,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/zh/image/leaderboard/text-to-image"
         },
         {
@@ -1423,7 +1423,7 @@
           "org": "Alibaba",
           "orgSlug": "alibaba",
           "score": 1093,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/zh/image/leaderboard/text-to-image"
         },
         {
@@ -1433,7 +1433,7 @@
           "org": "Alibaba",
           "orgSlug": "alibaba",
           "score": 1078,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/zh/image/leaderboard/text-to-image"
         },
         {
@@ -1443,7 +1443,7 @@
           "org": "MiniMax",
           "orgSlug": "minimax",
           "score": 1068,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/zh/image/leaderboard/text-to-image"
         },
         {
@@ -1453,7 +1453,7 @@
           "org": "MiniMax",
           "orgSlug": "minimax",
           "score": 1064,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/zh/image/leaderboard/text-to-image"
         },
         {
@@ -1463,7 +1463,7 @@
           "org": "Alibaba",
           "orgSlug": "alibaba",
           "score": 1057,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/zh/image/leaderboard/text-to-image"
         },
         {
@@ -1473,7 +1473,7 @@
           "org": "Alibaba",
           "orgSlug": "alibaba",
           "score": 1046,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/zh/image/leaderboard/text-to-image"
         },
         {
@@ -1483,7 +1483,7 @@
           "org": "Microsoft",
           "orgSlug": "microsoft",
           "score": 1039,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/zh/image/leaderboard/text-to-image"
         },
         {
@@ -1493,7 +1493,7 @@
           "org": "Black Forest Labs",
           "orgSlug": "black forest labs",
           "score": 1037,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/zh/image/leaderboard/text-to-image"
         },
         {
@@ -1503,7 +1503,7 @@
           "org": "Bria",
           "orgSlug": "bria",
           "score": 1036,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/zh/image/leaderboard/text-to-image"
         },
         {
@@ -1513,7 +1513,7 @@
           "org": "Krea",
           "orgSlug": "krea",
           "score": 1035,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/zh/image/leaderboard/text-to-image"
         },
         {
@@ -1523,7 +1523,7 @@
           "org": "Alibaba",
           "orgSlug": "alibaba",
           "score": 1033,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/zh/image/leaderboard/text-to-image"
         },
         {
@@ -1533,7 +1533,7 @@
           "org": "ByteDance",
           "orgSlug": "bytedance",
           "score": 1030,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/zh/image/leaderboard/text-to-image"
         }
       ]
@@ -1545,7 +1545,7 @@
       "unit": "elo",
       "higherIsBetter": true,
       "sourceUrl": "https://artificialanalysis.ai/zh/video/leaderboard/image-to-video",
-      "snapshotAt": "2026-12-31T00:04:57.909Z",
+      "snapshotAt": "2027-01-01T00:14:27.327Z",
       "entries": [
         {
           "rank": 1,
@@ -1841,8 +1841,8 @@
           "rank": 30,
           "name": "Grok Imagine Video 1.5",
           "detail": null,
-          "org": "xAI",
-          "orgSlug": "xai",
+          "org": "SpaceX",
+          "orgSlug": "spacex",
           "score": 1041,
           "rankDelta": 0,
           "url": "https://artificialanalysis.ai/zh/video/leaderboard/image-to-video"
@@ -1901,8 +1901,8 @@
           "rank": 36,
           "name": "Grok Imagine Video 1.5 Lite",
           "detail": null,
-          "org": "xAI",
-          "orgSlug": "xai",
+          "org": "SpaceX",
+          "orgSlug": "spacex",
           "score": 990,
           "rankDelta": 0,
           "url": "https://artificialanalysis.ai/zh/video/leaderboard/image-to-video"
@@ -1956,7 +1956,7 @@
       "unit": "index",
       "higherIsBetter": true,
       "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
-      "snapshotAt": "2026-12-31",
+      "snapshotAt": "2027-01-01",
       "entries": [
         {
           "rank": 1,
@@ -2030,7 +2030,7 @@
         },
         {
           "rank": 8,
-          "name": "Xing4.1-flash",
+          "name": "Xing4.1-Flash",
           "detail": null,
           "org": "China Telecom AI",
           "orgSlug": "china telecom ai",
@@ -2045,7 +2045,7 @@
           "org": "Tencent",
           "orgSlug": "tencent",
           "score": 32.2165,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/models/tencent-hy4"
         },
         {
@@ -2055,7 +2055,7 @@
           "org": "Meta",
           "orgSlug": "meta",
           "score": 30.9563,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/models/muse-glimmer-1-5"
         },
         {
@@ -2065,7 +2065,7 @@
           "org": "Baidu",
           "orgSlug": "baidu",
           "score": 28.9112,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/models/ernie-5-5-flash"
         },
         {
@@ -2075,7 +2075,7 @@
           "org": "Thinking Machines",
           "orgSlug": "thinking machines",
           "score": 27.8827,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/models/inkling-2-small"
         },
         {
@@ -2085,7 +2085,7 @@
           "org": "Xiaomi",
           "orgSlug": "xiaomi",
           "score": 27.4769,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/models/mimo-v2-6-pro"
         },
         {
@@ -2095,7 +2095,7 @@
           "org": "Zhipu",
           "orgSlug": "zhipu",
           "score": 25.8964,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/models/glm-5-3-flash"
         },
         {
@@ -2105,7 +2105,7 @@
           "org": "Mistral",
           "orgSlug": "mistral",
           "score": 24.4039,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/models/mistral-large-4"
         },
         {
@@ -2115,7 +2115,7 @@
           "org": "Alibaba",
           "orgSlug": "alibaba",
           "score": 23.9683,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/models/qwen4-35b-a3b"
         },
         {
@@ -2125,7 +2125,7 @@
           "org": "Tencent",
           "orgSlug": "tencent",
           "score": 22.2506,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/models/tencent-hy4-flash"
         },
         {
@@ -2135,7 +2135,7 @@
           "org": "Thinking Machines",
           "orgSlug": "thinking machines",
           "score": 19.008,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/models/inkling-2-mini"
         },
         {
@@ -2145,7 +2145,7 @@
           "org": "Reflection",
           "orgSlug": "reflection",
           "score": 15.3988,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/models/reflection-beam"
         },
         {
@@ -2155,7 +2155,7 @@
           "org": "NVIDIA",
           "orgSlug": "nvidia",
           "score": 12.5096,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/models/nemotron-3-5-super-vl"
         },
         {
@@ -2165,7 +2165,7 @@
           "org": "Cohere",
           "orgSlug": "cohere",
           "score": 5.9083,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/models/command-a-plus"
         },
         {
@@ -2175,7 +2175,7 @@
           "org": "Cohere",
           "orgSlug": "cohere",
           "score": 3.2717,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/models/north-mini-code"
         }
       ]
