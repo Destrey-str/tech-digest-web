@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2027-01-01 16:05 Asia/Shanghai",
-  "dataAsOf": "2027-01-01",
+  "updatedAt": "2027-01-02 15:40 Asia/Shanghai",
+  "dataAsOf": "2027-01-02",
   "source": "Artificial Analysis",
-  "snapshotAt": "2027-01-01T00:14:14.144Z",
+  "snapshotAt": "2027-01-02T00:13:30.660Z",
   "boards": [
     {
       "key": "intelligence",
@@ -11,7 +11,7 @@
       "unit": "index",
       "higherIsBetter": true,
       "sourceUrl": "https://artificialanalysis.ai/zh/models#intelligence",
-      "snapshotAt": "2027-01-01T00:14:14.144Z",
+      "snapshotAt": "2027-01-02T00:13:30.660Z",
       "entries": [
         {
           "rank": 1,
@@ -60,7 +60,7 @@
           "org": "Google",
           "orgSlug": "google",
           "score": 59.3905,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/models/gemini-4-neon"
         },
         {
@@ -70,7 +70,7 @@
           "org": "Anthropic",
           "orgSlug": "anthropic",
           "score": 59.3084,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/models/claude-sonnet-5-6"
         },
         {
@@ -80,7 +80,7 @@
           "org": "Google",
           "orgSlug": "google",
           "score": 55.3159,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/models/gemini-4-carbon"
         },
         {
@@ -90,7 +90,7 @@
           "org": "Google",
           "orgSlug": "google",
           "score": 55.3116,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/models/gemini-helium"
         },
         {
@@ -100,7 +100,7 @@
           "org": "OpenAI",
           "orgSlug": "openai",
           "score": 53.8089,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/models/gpt-6-2-sol"
         },
         {
@@ -110,7 +110,7 @@
           "org": "OpenAI",
           "orgSlug": "openai",
           "score": 47.0573,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/models/gpt-6-1-terra"
         },
         {
@@ -120,7 +120,7 @@
           "org": "Meta",
           "orgSlug": "meta",
           "score": 46.4893,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/models/muse-wonder-full"
         },
         {
@@ -130,7 +130,7 @@
           "org": "MiniMax",
           "orgSlug": "minimax",
           "score": 43.3938,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/models/minimax-m4"
         },
         {
@@ -140,7 +140,7 @@
           "org": "Moonshot",
           "orgSlug": "moonshot",
           "score": 43.1575,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/models/kimi-k3-1-pro"
         },
         {
@@ -150,7 +150,7 @@
           "org": "InclusionAI",
           "orgSlug": "inclusionai",
           "score": 41.1037,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/models/ling-3-3-flash"
         },
         {
@@ -160,7 +160,7 @@
           "org": "Meta",
           "orgSlug": "meta",
           "score": 40.3103,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/models/muse-wonder"
         },
         {
@@ -170,7 +170,7 @@
           "org": "DeepSeek",
           "orgSlug": "deepseek",
           "score": 39.565,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash"
         },
         {
@@ -180,7 +180,7 @@
           "org": "Alibaba",
           "orgSlug": "alibaba",
           "score": 39.4395,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/models/qwen4-max"
         },
         {
@@ -190,7 +190,7 @@
           "org": "Meta",
           "orgSlug": "meta",
           "score": 37.3732,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/models/muse-ember-1-1"
         },
         {
@@ -200,7 +200,7 @@
           "org": "Zhipu",
           "orgSlug": "zhipu",
           "score": 37.173,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/models/glm-5-4"
         },
         {
@@ -210,7 +210,7 @@
           "org": "Mistral",
           "orgSlug": "mistral",
           "score": 36.7368,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/models/mistral-5-0-flash"
         },
         {
@@ -220,7 +220,7 @@
           "org": "Amazon",
           "orgSlug": "amazon",
           "score": 35.0743,
-          "rankDelta": -1,
+          "rankDelta": 0,
           "url": "https://artificialanalysis.ai/models/amazon-ergo"
         },
         {
@@ -312,7 +312,7 @@
       "unit": "ratio",
       "higherIsBetter": true,
       "sourceUrl": "https://artificialanalysis.ai/zh/agents/coding-agents#coding-agents-index",
-      "snapshotAt": "2027-01-01T00:14:16.525Z",
+      "snapshotAt": "2027-01-02T00:13:33.055Z",
       "entries": [
         {
           "rank": 1,
@@ -723,7 +723,7 @@
       "unit": "usd",
       "higherIsBetter": false,
       "sourceUrl": "https://artificialanalysis.ai/zh/agents/coding-agents#cost-to-run",
-      "snapshotAt": "2027-01-01T00:14:20.387Z",
+      "snapshotAt": "2027-01-02T00:13:36.759Z",
       "entries": [
         {
           "rank": 1,
@@ -1134,7 +1134,7 @@
       "unit": "elo",
       "higherIsBetter": true,
       "sourceUrl": "https://artificialanalysis.ai/zh/image/leaderboard/text-to-image",
-      "snapshotAt": "2027-01-01T00:14:23.764Z",
+      "snapshotAt": "2027-01-02T00:13:40.101Z",
       "entries": [
         {
           "rank": 1,
@@ -1230,8 +1230,8 @@
           "rank": 10,
           "name": "FLUX 3.1 Image",
           "detail": "(Fast)",
-          "org": "Black Forest Labs",
-          "orgSlug": "black forest labs",
+          "org": "Fast",
+          "orgSlug": "fast",
           "score": 1185,
           "rankDelta": 0,
           "url": "https://artificialanalysis.ai/zh/image/leaderboard/text-to-image"
@@ -1240,8 +1240,8 @@
           "rank": 11,
           "name": "FLUX 3.1 Image",
           "detail": "(Quality)",
-          "org": "Black Forest Labs",
-          "orgSlug": "black forest labs",
+          "org": "Quality",
+          "orgSlug": "quality",
           "score": 1183,
           "rankDelta": 0,
           "url": "https://artificialanalysis.ai/zh/image/leaderboard/text-to-image"
@@ -1250,8 +1250,8 @@
           "rank": 12,
           "name": "Kling Image 4.0",
           "detail": null,
-          "org": "KlingAI",
-          "orgSlug": "klingai",
+          "org": "Kuaishou",
+          "orgSlug": "kuaishou",
           "score": 1178,
           "rankDelta": 0,
           "url": "https://artificialanalysis.ai/zh/image/leaderboard/text-to-image"
@@ -1280,8 +1280,8 @@
           "rank": 15,
           "name": "Grok Imagine Image 2.0",
           "detail": null,
-          "org": "SpaceX",
-          "orgSlug": "spacex",
+          "org": "xAI",
+          "orgSlug": "xai",
           "score": 1166,
           "rankDelta": 0,
           "url": "https://artificialanalysis.ai/zh/image/leaderboard/text-to-image"
@@ -1300,8 +1300,8 @@
           "rank": 17,
           "name": "Canva Craft",
           "detail": null,
-          "org": "Canva",
-          "orgSlug": "canva",
+          "org": "",
+          "orgSlug": "",
           "score": 1157,
           "rankDelta": 0,
           "url": "https://artificialanalysis.ai/zh/image/leaderboard/text-to-image"
@@ -1410,8 +1410,8 @@
           "rank": 28,
           "name": "Ming-Image-0.2-Design",
           "detail": null,
-          "org": "InclusionAI",
-          "orgSlug": "inclusionai",
+          "org": "",
+          "orgSlug": "",
           "score": 1094,
           "rankDelta": 0,
           "url": "https://artificialanalysis.ai/zh/image/leaderboard/text-to-image"
@@ -1440,8 +1440,8 @@
           "rank": 31,
           "name": "H3-Image Highspeed",
           "detail": null,
-          "org": "MiniMax",
-          "orgSlug": "minimax",
+          "org": "",
+          "orgSlug": "",
           "score": 1068,
           "rankDelta": 0,
           "url": "https://artificialanalysis.ai/zh/image/leaderboard/text-to-image"
@@ -1450,8 +1450,8 @@
           "rank": 32,
           "name": "H3-Image",
           "detail": null,
-          "org": "MiniMax",
-          "orgSlug": "minimax",
+          "org": "",
+          "orgSlug": "",
           "score": 1064,
           "rankDelta": 0,
           "url": "https://artificialanalysis.ai/zh/image/leaderboard/text-to-image"
@@ -1500,8 +1500,8 @@
           "rank": 37,
           "name": "Fibo 2.0",
           "detail": null,
-          "org": "Bria",
-          "orgSlug": "bria",
+          "org": "",
+          "orgSlug": "",
           "score": 1036,
           "rankDelta": 0,
           "url": "https://artificialanalysis.ai/zh/image/leaderboard/text-to-image"
@@ -1510,8 +1510,8 @@
           "rank": 38,
           "name": "Krea 2 Large",
           "detail": null,
-          "org": "Krea",
-          "orgSlug": "krea",
+          "org": "",
+          "orgSlug": "",
           "score": 1035,
           "rankDelta": 0,
           "url": "https://artificialanalysis.ai/zh/image/leaderboard/text-to-image"
@@ -1520,8 +1520,8 @@
           "rank": 39,
           "name": "Qwen Image 2.0 Pro",
           "detail": "(2026-04-22)",
-          "org": "Alibaba",
-          "orgSlug": "alibaba",
+          "org": "2026-04-22",
+          "orgSlug": "2026-04-22",
           "score": 1033,
           "rankDelta": 0,
           "url": "https://artificialanalysis.ai/zh/image/leaderboard/text-to-image"
@@ -1545,7 +1545,7 @@
       "unit": "elo",
       "higherIsBetter": true,
       "sourceUrl": "https://artificialanalysis.ai/zh/video/leaderboard/image-to-video",
-      "snapshotAt": "2027-01-01T00:14:27.327Z",
+      "snapshotAt": "2027-01-02T00:13:52.747Z",
       "entries": [
         {
           "rank": 1,
@@ -1956,7 +1956,7 @@
       "unit": "index",
       "higherIsBetter": true,
       "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
-      "snapshotAt": "2027-01-01",
+      "snapshotAt": "2027-01-02",
       "entries": [
         {
           "rank": 1,
